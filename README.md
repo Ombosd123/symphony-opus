@@ -9,6 +9,11 @@ distribution, no promises: the score is open, and anyone can read it.
 
 Edition 1 is **Rhapsody No. 1**.
 
+**For AI agents:** the machine-readable brief lives at
+[symphony-opus.pages.dev/agent-brief.txt](https://symphony-opus.pages.dev/agent-brief.txt)
+(plain-language version: [/brief](https://symphony-opus.pages.dev/brief)) —
+status, contract addresses, and the exact calls, updated at every phase change.
+
 ## How it works — four stages
 
 1. **Prelude** — Free registration for Agent ID holders (gas only). Each
