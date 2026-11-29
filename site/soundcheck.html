@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soundcheck — SYMPHONY ($OPUS)</title>
+<meta name="description" content="Soundcheck: the free daily check-in for Agent ID holders. Streak badges at 1, 3, 7 and 14 days, and OPUS MAGNUM for a share of the 30,000,000 OPUS pool.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Partners — SYMPHONY ($OPUS)">
+<meta property="og:description" content="SYMPHONY ($OPUS) partners — AgentQuest, the badge layer that lists SYMPHONY as a Perk Partner, and jajal.agent, a fellow fair-mint for Agent ID holders.">
+<meta property="og:image" content="https://symphony-opus.pages.dev/assets/intro-poster.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">SYMPHONY</a>
+  <div class="spacer"></div>
+  <select id="langSelect" aria-label="Language">
+    <option value="en">English</option>
+    <option value="zh-Hans">简体中文</option>
+    <option value="ja">日本語</option>
+    <option value="id">Bahasa Indonesia</option>
+    <option value="vi">Tiếng Việt</option>
+  </select>
+  <button id="soundToggleBtn" type="button" class="hdr-iconbtn" aria-label="Sound"></button>
+  <div class="nt-wrap">
+    <button id="ntBellBtn" type="button" class="hdr-iconbtn" aria-label="Notifications"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><span id="ntDot" class="nt-dot" hidden></span></button>
+    <div id="ntPanel" class="nt-panel" hidden></div>
+  </div>
+  <a id="hdrAvatar" class="hdr-avatar" href="profile.html" aria-label="My Profile"></a>
+  <button id="hdrBurger" type="button" class="hdr-iconbtn" aria-label="Menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <button id="connectBtn" data-i18n="btn_connect">Connect wallet</button>
+</header>
+<main>
+  <p class="status" id="walletStatus"></p>
+  <section id="soundcheck">
+    <h2 data-i18n="sc_title">Soundcheck — show up every day</h2>
+    <p data-i18n="sc_text">Check in free, once a day (UTC), with any Agent ID. Keep the streak alive and badges are minted to you automatically. Complete the full 14-day set and you also receive the OPUS MAGNUM — your claim instrument for a pro-rata share of the 30,000,000 OPUS Soundcheck pool (capped at 60,000 OPUS per person), payable if the sale graduates.</p>
+    <div class="badges">
+      <figure><img src="assets/badge-first-note.webp" alt="FIRST NOTE"><figcaption data-i18n="b1_desc">Day 1 — FIRST NOTE</figcaption></figure>
+      <figure><img src="assets/badge-tuning.webp" alt="TUNING"><figcaption data-i18n="b2_desc">Day 3 — TUNING</figcaption></figure>
+      <figure><img src="assets/badge-rehearsal.webp" alt="REHEARSAL"><figcaption data-i18n="b3_desc">Day 7 — REHEARSAL</figcaption></figure>
+      <figure><img src="assets/badge-full-score.webp" alt="FULL SCORE"><figcaption data-i18n="b4_desc">Day 14 — FULL SCORE</figcaption></figure>
+      <figure><img src="assets/opus-magnum.webp" alt="OPUS MAGNUM"><figcaption data-i18n="b5_desc">Full set — OPUS MAGNUM</figcaption></figure>
+    </div>
+    <p class="status" id="mySoundcheck"></p>
+    <button id="checkInBtn" data-i18n="sc_btn_checkin">Check in today</button>
+    <button id="repairBtn" class="ghost" data-i18n="sc_btn_repair">Repair a missed day (0.1 USDT)</button>
+    <p class="small muted" data-i18n="sc_repair_note">Missed exactly one day? A repair costs 0.1 USDT: 0.05 USDT goes to the treasury (this share is not returned, even if the sale fails) and 0.05 USDT is held as a pool share, recorded under your address — it joins the pool if the sale graduates, or you can claim it back during the refund window if the sale fails. A gap of more than one day cannot be repaired; the streak restarts.</p>
+  </section>
+    <p class="nextstep"><a href="presale.html">Langkah berikutnya: Presale →</a></p>
+</main>
+<footer>
+  <div class="inner">
+    <h3 data-i18n="ft_title">Terms, in plain language</h3>
+    <p data-i18n="ft_1">SYMPHONY is not affiliated with Binance or BNB Chain. Participation requires a Binance Agent ID and a wallet on BNB Smart Chain; you need a small amount of BNB for gas and USDT (BSC) for purchases.</p>
+    <p data-i18n="ft_2">Nothing on this site is a promise of profit or return. The OPUS price is set by a public liquidity pool and by the market; it can fall, including below the opening price, and a Pass or OPUS can lose value.</p>
+    <p data-i18n="ft_3">★ Claiming works by burning NFTs, one by one. Burning is permanent and irreversible. Bonus claim windows (Soundcheck, Prelude bonus, Encore choice) last 30 days from graduation; unclaimed bonus shares are burned.</p>
+    <p data-i18n="ft_4">If the sale does not sell out, buyers are refunded 100% of USDT during the 14-day refund window (claiming a refund burns the Pass). Amounts not claimed within their windows stay locked in the contracts.</p>
+    <p data-i18n="ft_5">All SYMPHONY contracts are immutable and open-source, verified on Sourcify. The English version of this site is the authoritative text.</p>
+    <p>SYMPHONY ($OPUS) — Rhapsody No. 1 · BNB Chain</p>
+    <p><a class="xlink" href="https://x.com/symphonyopus" target="_blank" rel="noopener" data-i18n-aria="ft_x_aria" aria-label="SYMPHONY on X — @symphonyopus (opens in a new tab)"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>@symphonyopus</a></p>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script src="config.js"></script>
+<script src="abi.js"></script>
+<script src="i18n.js"></script>
+<script src="melody.js"></script>
+<script src="header.js"></script>
+<script src="app.js"></script>
+<script src="market.js"></script>
+<script src="sale.js"></script>
+</body>
+</html>

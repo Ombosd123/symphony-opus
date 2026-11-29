@@ -29,7 +29,15 @@ function setText(id, txt) {
 const REF_PARAM = (() => {
   try {
     const r = new URLSearchParams(location.search).get("ref");
-    if (r && typeof ethers !== "undefined" && ethers.isAddress(r) && r.toLowerCase() !== ZERO) return r;
+    if (r && typeof ethers !== "undefined" && ethers.isAddress(r) && r.toLowerCase() !== ZERO) {
+      try { sessionStorage.setItem("symphony-ref", r); } catch (e) { /* storage unavailable */ }
+      return r;
+    }
+    // Since the site split into separate pages, a referral that
+    // arrived on any page is kept for the session, so it still
+    // reaches the register and sale forms on their own pages.
+    const s = sessionStorage.getItem("symphony-ref");
+    if (s && typeof ethers !== "undefined" && ethers.isAddress(s) && s.toLowerCase() !== ZERO) return s;
   } catch (e) { /* malformed URL — no referral */ }
   return null;
 })();

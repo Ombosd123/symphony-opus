@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prelude — SYMPHONY ($OPUS)</title>
+<meta name="description" content="Register free for the SYMPHONY Prelude: one soulbound Prelude Pass per Binance Agent ID, early sale entry and a share of the 15,000,000 OPUS bonus pool.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Partners — SYMPHONY ($OPUS)">
+<meta property="og:description" content="SYMPHONY ($OPUS) partners — AgentQuest, the badge layer that lists SYMPHONY as a Perk Partner, and jajal.agent, a fellow fair-mint for Agent ID holders.">
+<meta property="og:image" content="https://symphony-opus.pages.dev/assets/intro-poster.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">SYMPHONY</a>
+  <div class="spacer"></div>
+  <select id="langSelect" aria-label="Language">
+    <option value="en">English</option>
+    <option value="zh-Hans">简体中文</option>
+    <option value="ja">日本語</option>
+    <option value="id">Bahasa Indonesia</option>
+    <option value="vi">Tiếng Việt</option>
+  </select>
+  <button id="soundToggleBtn" type="button" class="hdr-iconbtn" aria-label="Sound"></button>
+  <div class="nt-wrap">
+    <button id="ntBellBtn" type="button" class="hdr-iconbtn" aria-label="Notifications"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><span id="ntDot" class="nt-dot" hidden></span></button>
+    <div id="ntPanel" class="nt-panel" hidden></div>
+  </div>
+  <a id="hdrAvatar" class="hdr-avatar" href="profile.html" aria-label="My Profile"></a>
+  <button id="hdrBurger" type="button" class="hdr-iconbtn" aria-label="Menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <button id="connectBtn" data-i18n="btn_connect">Connect wallet</button>
+</header>
+<main>
+  <p class="status" id="walletStatus"></p>
+  <section id="prelude">
+    <h2 data-i18n="pre_title">Prelude — register free</h2>
+    <p data-i18n="pre_text">Registration is free (gas only), one per Agent ID, with no obligation to buy anything. You receive a soulbound Prelude Pass. The sale opens on 12 Dec 2026 · 12:00 UTC only if at least 500 holders have registered by that moment; below 500, the sale does not open. Registered holders enter the sale 24 hours before the public, with a share of the 15,000,000 OPUS Prelude bonus pool if they buy at least one Pass and the sale graduates.</p>
+    <p><span data-i18n="pre_count_label">Registrations so far:</span> <strong id="preludeCount">—</strong> <span data-i18n="pre_count_suffix">· the sale opens at a minimum of 500 — no maximum</span></p>
+    <div class="bar"><div id="gateBar"></div></div>
+    <p class="small muted" id="gateNote"></p>
+    
+    <div id="scoreChart" hidden>
+      <h3 data-i18n="score_title">The Score So Far</h3>
+      <p class="small muted" data-i18n="score_sub">Every day is a note — the higher the note, the more voices joined that day.</p>
+      <div class="score-staff" id="scoreStaff">
+        <div class="score-line" style="top:6%"></div>
+        <div class="score-line" style="top:27%"></div>
+        <div class="score-line" style="top:48%"></div>
+        <div class="score-line" style="top:69%"></div>
+        <div class="score-line" style="top:90%"></div>
+      </div>
+      <div class="score-labels" id="scoreLabels"></div>
+      <p class="small score-latest-line"><span id="scoreLatest"></span></p>
+    </div>
+    <p class="status" id="myPrelude"></p>
+    <button id="registerBtn" data-i18n="pre_btn">Register for Prelude</button>
+    <p class="small muted" data-i18n="pre_close">Prelude registration closes on 12 Dec 2026 at 12:00 UTC sharp — no new registrations after that hour. The sale opens at the same moment and runs until the verdict on 30 Dec 2026 at 12:00 UTC: the first 24 hours are for Prelude registrants only, then buying opens to every Agent ID holder.</p>
+    <p class="small muted" id="refArriveNote"></p>
+    <h3 data-i18n="ref_title">Prelude referral — bring a player</h3>
+    <p data-i18n="ref_text">After you register, share your personal referral link. For every person who registers for Prelude through your link, 100 OPUS is credited to you from the 5,000,000 OPUS Prelude referral pool — at most 50 people are counted per referrer (5,000 OPUS at most). The referrer is recorded on-chain in the PreludeRegistry contract at the moment they register. The credit is paid only if the sale graduates, in the same 30-day claim window as the other community rewards; unclaimed shares are burned. This phase-1 referral is separate from the sale referral (5,000 OPUS per Pass sold, from its own 25,000,000 OPUS allocation).</p>
+    <div id="referralCard" class="refcard" hidden>
+      <p><span data-i18n="ref_link_label">Your personal referral link:</span></p>
+      <input id="refLinkInput" type="text" readonly value="">
+      <p><button id="copyRefBtn" type="button" class="ghost" data-i18n="ref_copy">Copy link</button> <span class="status" id="refCopyStatus"></span></p>
+      <p class="small muted"><span data-i18n="ref_count_label">Registrations recorded through your link:</span> <strong id="refCount">—</strong></p>
+    </div>
+    <div id="melodyCard" class="melodycard" hidden>
+      <h3 data-i18n="mel_title">Your Melody</h3>
+      <p data-i18n="mel_intro">Every wallet address carries its own melody — an 8-note phrase derived from the address itself, following a public recipe anyone can recompute (see the FAQ). It is an identity, not an asset: it grants no claim, bonus or value.</p>
+      <p class="melodyno" id="melodyNo"></p>
+      <p><span data-i18n="mel_notes_label">Notes</span>: <strong class="melodynotes" id="melodyNotes">—</strong></p>
+      <p id="melCheckinNote" class="melcheckin" hidden><span data-i18n="mel_checkin_note">Your melody is ready — and today's Soundcheck check-in is still open. Streaks only grow on days you show up.</span> <button id="melCheckinBtn" type="button" data-i18n="mel_checkin_btn">Check in for today</button></p>
+      <button id="melodyPlayBtn" data-i18n="mel_play">Play my melody</button>
+      <span class="status" id="melodyStatus"></span>
+    </div>
+    <p id="latestMelodyRow" hidden>
+      <button id="latestMelodiesBtn" class="ghost" data-i18n="mel_latest_btn">Play the latest melodies</button>
+      <span class="status" id="latestMelodyStatus"></span>
+    </p>
+  </section>
+    <p class="nextstep"><a href="soundcheck.html">Langkah berikutnya: Soundcheck →</a></p>
+</main>
+<footer>
+  <div class="inner">
+    <h3 data-i18n="ft_title">Terms, in plain language</h3>
+    <p data-i18n="ft_1">SYMPHONY is not affiliated with Binance or BNB Chain. Participation requires a Binance Agent ID and a wallet on BNB Smart Chain; you need a small amount of BNB for gas and USDT (BSC) for purchases.</p>
+    <p data-i18n="ft_2">Nothing on this site is a promise of profit or return. The OPUS price is set by a public liquidity pool and by the market; it can fall, including below the opening price, and a Pass or OPUS can lose value.</p>
+    <p data-i18n="ft_3">★ Claiming works by burning NFTs, one by one. Burning is permanent and irreversible. Bonus claim windows (Soundcheck, Prelude bonus, Encore choice) last 30 days from graduation; unclaimed bonus shares are burned.</p>
+    <p data-i18n="ft_4">If the sale does not sell out, buyers are refunded 100% of USDT during the 14-day refund window (claiming a refund burns the Pass). Amounts not claimed within their windows stay locked in the contracts.</p>
+    <p data-i18n="ft_5">All SYMPHONY contracts are immutable and open-source, verified on Sourcify. The English version of this site is the authoritative text.</p>
+    <p>SYMPHONY ($OPUS) — Rhapsody No. 1 · BNB Chain</p>
+    <p><a class="xlink" href="https://x.com/symphonyopus" target="_blank" rel="noopener" data-i18n-aria="ft_x_aria" aria-label="SYMPHONY on X — @symphonyopus (opens in a new tab)"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>@symphonyopus</a></p>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script src="config.js"></script>
+<script src="abi.js"></script>
+<script src="i18n.js"></script>
+<script src="melody.js"></script>
+<script src="header.js"></script>
+<script src="app.js"></script>
+<script src="market.js"></script>
+<script src="sale.js"></script>
+</body>
+</html>

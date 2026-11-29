@@ -556,3 +556,6 @@ main section { animation: symphonyRise 0.7s ease both; }
 .vf-cname { display: block; font-weight: bold; color: var(--gold2); }
 .vf-contract code { font-size: .8rem; word-break: break-all; color: var(--text); }
 .vf-links { display: block; margin-top: 2px; }
+
+.nextstep { text-align: center; margin-top: 28px; }
+.nextstep a { display: inline-block; padding: 12px 24px; border: 1px solid #f0d47a; border-radius: 999px; color: var(--gold2); font-weight: bold; text-decoration: none; }

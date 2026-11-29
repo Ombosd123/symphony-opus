@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market — SYMPHONY ($OPUS)</title>
+<meta name="description" content="The official SYMPHONY Pass market: opens only after a sell-out, 5% seller fee to the open treasury, only unclaimed Passes, floor at 80% of the price paid.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Partners — SYMPHONY ($OPUS)">
+<meta property="og:description" content="SYMPHONY ($OPUS) partners — AgentQuest, the badge layer that lists SYMPHONY as a Perk Partner, and jajal.agent, a fellow fair-mint for Agent ID holders.">
+<meta property="og:image" content="https://symphony-opus.pages.dev/assets/intro-poster.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">SYMPHONY</a>
+  <div class="spacer"></div>
+  <select id="langSelect" aria-label="Language">
+    <option value="en">English</option>
+    <option value="zh-Hans">简体中文</option>
+    <option value="ja">日本語</option>
+    <option value="id">Bahasa Indonesia</option>
+    <option value="vi">Tiếng Việt</option>
+  </select>
+  <button id="soundToggleBtn" type="button" class="hdr-iconbtn" aria-label="Sound"></button>
+  <div class="nt-wrap">
+    <button id="ntBellBtn" type="button" class="hdr-iconbtn" aria-label="Notifications"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><span id="ntDot" class="nt-dot" hidden></span></button>
+    <div id="ntPanel" class="nt-panel" hidden></div>
+  </div>
+  <a id="hdrAvatar" class="hdr-avatar" href="profile.html" aria-label="My Profile"></a>
+  <button id="hdrBurger" type="button" class="hdr-iconbtn" aria-label="Menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <button id="connectBtn" data-i18n="btn_connect">Connect wallet</button>
+</header>
+<main>
+  <p class="status" id="walletStatus"></p>
+  <section id="market">
+    <h2><span data-i18n="mk_title">Market</span> <span class="soon" id="mkSoon" data-i18n="mk_soon">Coming Soon</span></h2>
+    <p data-i18n="mk_text">The official SYMPHONY market is the only way a Pass can change hands. Passes are semi-soulbound — free transfers are not possible, and a Pass cannot be listed on third-party marketplaces. The market opens only once the sale has sold out — all 5,000 Passes — and stays open until the verdict on 30 Dec 2026, 12:00 UTC, when it closes. If the sale does not sell out, the market never opens.</p>
+    <div id="mkBanner" class="mk-banner" hidden>
+      <strong id="mkBannerTitle"></strong>
+      <span id="mkBannerNote"></span>
+    </div>
+    <div id="mkApp" hidden>
+      <div class="mk-tabs">
+        <button id="mkTabBuy" type="button" class="mk-tab active"></button>
+        <button id="mkTabSell" type="button" class="mk-tab"></button>
+      </div>
+      <div class="mk-controls">
+        <div class="mk-dd">
+          <button id="mkTierBtn" type="button" class="mk-dd-btn"></button>
+          <div id="mkTierMenu" class="mk-menu" hidden></div>
+        </div>
+        <div class="mk-dd">
+          <button id="mkSortBtn" type="button" class="mk-dd-btn"></button>
+          <div id="mkSortMenu" class="mk-menu" hidden></div>
+        </div>
+      </div>
+      <p id="mkCount" class="small muted"></p>
+      <div id="mkGrid" class="mk-grid"></div>
+      <button id="mkMore" type="button" class="mk-more" hidden></button>
+      <p id="mkStatus" class="status"></p>
+      <p id="mkSellNote" class="small muted mk-sell-note" hidden></p>
+    </div>
+    <ul>
+      <li data-i18n="mk_r1">Only Passes that have not been claimed can be traded. Payment is in USDT.</li>
+      <li data-i18n="mk_r2">Buyers must hold a Binance Agent ID.</li>
+      <li data-i18n="mk_r3">Sellers set their own price, with a minimum floor of 80% of what that Pass cost: Tier 1 minimum 0.8 USDT, Tier 2 minimum 1.2 USDT, Tier 3 minimum 1.6 USDT.</li>
+      <li data-i18n="mk_r4">A 5% fee is taken from the seller's proceeds only when a sale completes, and it goes to the TreasuryVault.</li>
+      <li data-i18n="mk_r5">OPUS MAGNUM can also be traded here once the market opens, at a freely set price.</li>
+      <li data-i18n="mk_r6">If the sale fails, the market never opens, and refunds follow the current holder of each Pass.</li>
+      <li data-i18n="mk_r7">When it opens, the market page will show each Pass's reference claim value (claim amount × pool price) as information only — it is not a price guide.</li>
+    </ul>
+  </section>
+    <p class="nextstep"><a href="index.html">← Kembali ke Beranda</a></p>
+</main>
+<footer>
+  <div class="inner">
+    <h3 data-i18n="ft_title">Terms, in plain language</h3>
+    <p data-i18n="ft_1">SYMPHONY is not affiliated with Binance or BNB Chain. Participation requires a Binance Agent ID and a wallet on BNB Smart Chain; you need a small amount of BNB for gas and USDT (BSC) for purchases.</p>
+    <p data-i18n="ft_2">Nothing on this site is a promise of profit or return. The OPUS price is set by a public liquidity pool and by the market; it can fall, including below the opening price, and a Pass or OPUS can lose value.</p>
+    <p data-i18n="ft_3">★ Claiming works by burning NFTs, one by one. Burning is permanent and irreversible. Bonus claim windows (Soundcheck, Prelude bonus, Encore choice) last 30 days from graduation; unclaimed bonus shares are burned.</p>
+    <p data-i18n="ft_4">If the sale does not sell out, buyers are refunded 100% of USDT during the 14-day refund window (claiming a refund burns the Pass). Amounts not claimed within their windows stay locked in the contracts.</p>
+    <p data-i18n="ft_5">All SYMPHONY contracts are immutable and open-source, verified on Sourcify. The English version of this site is the authoritative text.</p>
+    <p>SYMPHONY ($OPUS) — Rhapsody No. 1 · BNB Chain</p>
+    <p><a class="xlink" href="https://x.com/symphonyopus" target="_blank" rel="noopener" data-i18n-aria="ft_x_aria" aria-label="SYMPHONY on X — @symphonyopus (opens in a new tab)"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>@symphonyopus</a></p>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script src="config.js"></script>
+<script src="abi.js"></script>
+<script src="i18n.js"></script>
+<script src="melody.js"></script>
+<script src="header.js"></script>
+<script src="app.js"></script>
+<script src="market.js"></script>
+<script src="sale.js"></script>
+</body>
+</html>

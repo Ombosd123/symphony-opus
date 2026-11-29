@@ -12,6 +12,9 @@
 <meta property="og:image" content="https://symphony-opus.pages.dev/assets/intro-poster.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
+<script>
+(function(){var m={"#prelude":"prelude.html","#soundcheck":"soundcheck.html","#presale":"presale.html","#sale":"sale.html","#market":"market.html"};if(new URLSearchParams(location.search).get("ref")){location.replace("prelude.html"+location.search);return;}if(m[location.hash])location.replace(m[location.hash]);})();
+</script>
 </head>
 <body>
 <header>
@@ -100,161 +103,11 @@
     <p class="small muted" data-i18n="os_note">OPUS is a plain ERC-20: no transfer tax, no re-minting, no hidden admin keys.</p>
   </section>
 
-  <section id="prelude">
-    <h2 data-i18n="pre_title">Prelude — register free</h2>
-    <p data-i18n="pre_text">Registration is free (gas only), one per Agent ID, with no obligation to buy anything. You receive a soulbound Prelude Pass. The sale opens on 12 Dec 2026 · 12:00 UTC only if at least 500 holders have registered by that moment; below 500, the sale does not open. Registered holders enter the sale 24 hours before the public, with a share of the 15,000,000 OPUS Prelude bonus pool if they buy at least one Pass and the sale graduates.</p>
-    <p><span data-i18n="pre_count_label">Registrations so far:</span> <strong id="preludeCount">—</strong> <span data-i18n="pre_count_suffix">· the sale opens at a minimum of 500 — no maximum</span></p>
-    <div class="bar"><div id="gateBar"></div></div>
-    <p class="small muted" id="gateNote"></p>
-    <div id="scoreChart" hidden>
-      <h3 data-i18n="score_title">The Score So Far</h3>
-      <p class="small muted" data-i18n="score_sub">Every day is a note — the higher the note, the more voices joined that day.</p>
-      <div class="score-staff" id="scoreStaff">
-        <div class="score-line" style="top:6%"></div>
-        <div class="score-line" style="top:27%"></div>
-        <div class="score-line" style="top:48%"></div>
-        <div class="score-line" style="top:69%"></div>
-        <div class="score-line" style="top:90%"></div>
-      </div>
-      <div class="score-labels" id="scoreLabels"></div>
-      <p class="small score-latest-line"><span id="scoreLatest"></span></p>
-    </div>
-    <p class="status" id="myPrelude"></p>
-    <button id="registerBtn" data-i18n="pre_btn">Register for Prelude</button>
-    <p class="small muted" data-i18n="pre_close">Prelude registration closes on 12 Dec 2026 at 12:00 UTC sharp — no new registrations after that hour. The sale opens at the same moment and runs until the verdict on 30 Dec 2026 at 12:00 UTC: the first 24 hours are for Prelude registrants only, then buying opens to every Agent ID holder.</p>
-    <p class="small muted" id="refArriveNote"></p>
-    <h3 data-i18n="ref_title">Prelude referral — bring a player</h3>
-    <p data-i18n="ref_text">After you register, share your personal referral link. For every person who registers for Prelude through your link, 100 OPUS is credited to you from the 5,000,000 OPUS Prelude referral pool — at most 50 people are counted per referrer (5,000 OPUS at most). The referrer is recorded on-chain in the PreludeRegistry contract at the moment they register. The credit is paid only if the sale graduates, in the same 30-day claim window as the other community rewards; unclaimed shares are burned. This phase-1 referral is separate from the sale referral (5,000 OPUS per Pass sold, from its own 25,000,000 OPUS allocation).</p>
-    <div id="referralCard" class="refcard" hidden>
-      <p><span data-i18n="ref_link_label">Your personal referral link:</span></p>
-      <input id="refLinkInput" type="text" readonly value="">
-      <p><button id="copyRefBtn" type="button" class="ghost" data-i18n="ref_copy">Copy link</button> <span class="status" id="refCopyStatus"></span></p>
-      <p class="small muted"><span data-i18n="ref_count_label">Registrations recorded through your link:</span> <strong id="refCount">—</strong></p>
-    </div>
-    <div id="melodyCard" class="melodycard" hidden>
-      <h3 data-i18n="mel_title">Your Melody</h3>
-      <p data-i18n="mel_intro">Every wallet address carries its own melody — an 8-note phrase derived from the address itself, following a public recipe anyone can recompute (see the FAQ). It is an identity, not an asset: it grants no claim, bonus or value.</p>
-      <p class="melodyno" id="melodyNo"></p>
-      <p><span data-i18n="mel_notes_label">Notes</span>: <strong class="melodynotes" id="melodyNotes">—</strong></p>
-      <p id="melCheckinNote" class="melcheckin" hidden><span data-i18n="mel_checkin_note">Your melody is ready — and today's Soundcheck check-in is still open. Streaks only grow on days you show up.</span> <button id="melCheckinBtn" type="button" data-i18n="mel_checkin_btn">Check in for today</button></p>
-      <button id="melodyPlayBtn" data-i18n="mel_play">Play my melody</button>
-      <span class="status" id="melodyStatus"></span>
-    </div>
-    <p id="latestMelodyRow" hidden>
-      <button id="latestMelodiesBtn" class="ghost" data-i18n="mel_latest_btn">Play the latest melodies</button>
-      <span class="status" id="latestMelodyStatus"></span>
-    </p>
-  </section>
 
-  <section id="soundcheck">
-    <h2 data-i18n="sc_title">Soundcheck — show up every day</h2>
-    <p data-i18n="sc_text">Check in free, once a day (UTC), with any Agent ID. Keep the streak alive and badges are minted to you automatically. Complete the full 14-day set and you also receive the OPUS MAGNUM — your claim instrument for a pro-rata share of the 30,000,000 OPUS Soundcheck pool (capped at 60,000 OPUS per person), payable if the sale graduates.</p>
-    <div class="badges">
-      <figure><img src="assets/badge-first-note.webp" alt="FIRST NOTE"><figcaption data-i18n="b1_desc">Day 1 — FIRST NOTE</figcaption></figure>
-      <figure><img src="assets/badge-tuning.webp" alt="TUNING"><figcaption data-i18n="b2_desc">Day 3 — TUNING</figcaption></figure>
-      <figure><img src="assets/badge-rehearsal.webp" alt="REHEARSAL"><figcaption data-i18n="b3_desc">Day 7 — REHEARSAL</figcaption></figure>
-      <figure><img src="assets/badge-full-score.webp" alt="FULL SCORE"><figcaption data-i18n="b4_desc">Day 14 — FULL SCORE</figcaption></figure>
-      <figure><img src="assets/opus-magnum.webp" alt="OPUS MAGNUM"><figcaption data-i18n="b5_desc">Full set — OPUS MAGNUM</figcaption></figure>
-    </div>
-    <p class="status" id="mySoundcheck"></p>
-    <button id="checkInBtn" data-i18n="sc_btn_checkin">Check in today</button>
-    <button id="repairBtn" class="ghost" data-i18n="sc_btn_repair">Repair a missed day (0.1 USDT)</button>
-    <p class="small muted" data-i18n="sc_repair_note">Missed exactly one day? A repair costs 0.1 USDT: 0.05 USDT goes to the treasury (this share is not returned, even if the sale fails) and 0.05 USDT is held as a pool share, recorded under your address — it joins the pool if the sale graduates, or you can claim it back during the refund window if the sale fails. A gap of more than one day cannot be repaired; the streak restarts.</p>
-  </section>
 
-  <section id="presale">
-    <h2 data-i18n="ps_title">Presale — direct OPUS</h2>
-    <p data-i18n="ps_text">Alongside the Pass sale there is a small direct presale of 5,000,000 OPUS at $0.0001 per OPUS — openly the most expensive way in, priced as an anchor so the Pass tiers speak for themselves. It opens only once Tier 1 (Overture) is sold out, is capped at 50 USDT per wallet, and its proceeds split 90/10 exactly like the main sale. Nothing is sold before 12 Dec 2026, 12:00 UTC. The moment you buy, REST — a non-transferable receipt token — lands in your wallet for the full amount of OPUS you are owed; if the sale graduates, that OPUS is delivered automatically when the pool opens and the REST is burned by the contract. Nothing to claim, nothing to do.</p>
-    <table>
-      <tr><th data-i18n="th_tier">Tier</th><th data-i18n="th_price">Price</th><th data-i18n="th_opus">OPUS per Pass</th></tr>
-      <tr><td>1 — Overture (Pass 1–1,500)</td><td>1 USDT</td><td>68,100</td></tr>
-      <tr><td>2 — Crescendo (Pass 1,501–4,500)</td><td>1.5 USDT</td><td>68,100</td></tr>
-      <tr><td>3 — Finale (Pass 4,501–5,000)</td><td>2 USDT</td><td>68,100</td></tr>
-    </table>
-    <p class="small muted" data-i18n="ps_openval_note">The pool is seeded with 159,500,000 OPUS and 6,300 USDT. SYMPHONY publishes the quantities and the rules — the opening price is simply the ratio that seeding implies, and the market moves it from the first trade, down as well as up.</p>
-    <p><span data-i18n="ps_your_status">Your Prelude status:</span> <span id="myPreludePresale">—</span></p>
-    <p><span data-i18n="pre_count_label">Registrations so far:</span> <strong id="preludeCountPresale">—</strong> <span data-i18n="pre_count_suffix">· the sale opens at a minimum of 500 — no maximum</span></p>
-    <div class="bar"><div id="gateBarPresale"></div></div>
-    <div id="presaleWidget" hidden>
-      <p id="psState"></p>
-      <div class="sl-controls" id="psControls" hidden>
-        <label><span data-i18n="ps_amount">USDT amount</span>
-          <input id="psAmount" type="number" min="1" max="50" step="1" value="10">
-        </label>
-        <strong id="psYouGet"></strong>
-        <button id="psBuyBtn" data-i18n="ps_buy">Buy OPUS</button>
-      </div>
-      <p class="small" id="psYours"></p>
-      <p class="status" id="psStatus"></p>
-    </div>
-  </section>
 
-  <section id="sale">
-    <h2 data-i18n="sale_title">The sale — Rhapsody No. 1 · Season 1</h2>
-    <p data-i18n="sale_text">5,000 Mint Passes, max 10 per wallet, paid in USDT. The sale opens Saturday 12 Dec 2026, 12:00 UTC — the first 24 hours are for Prelude registrants only, then it opens to every Agent ID holder. Minting runs 18 days, until the verdict on Wednesday 30 Dec 2026, 12:00 UTC. If all 5,000 Passes have sold by then, the sale has graduated: the pool is seeded (159,500,000 OPUS + 6,300 USDT on PancakeSwap V2, LP burned) and all burn-to-claim opens. If the Passes sell out early, minting simply stops — the pool and claims still wait for the verdict. If even one Pass remains unsold at the verdict, the sale fails and all buyers are refunded 100%.</p>
-    <div class="tiers">
-      <figure><img src="assets/pass-tier1-overture.webp" alt="Overture Pass"><figcaption>Overture — 1 USDT → 68,100 OPUS</figcaption></figure>
-      <figure><img src="assets/pass-tier2-crescendo.webp" alt="Crescendo Pass"><figcaption>Crescendo — 1.5 USDT → 68,100 OPUS</figcaption></figure>
-      <figure><img src="assets/pass-tier3-finale.webp" alt="Finale Pass"><figcaption>Finale — 2 USDT → 68,100 OPUS</figcaption></figure>
-    </div>
-    <p id="slStateNote"></p>
-    <div id="saleWidget" hidden>
-      <div class="bar"><div id="slBar"></div></div>
-      <p class="small" id="slProgress"></p>
-      <p id="slTierLine"></p>
-      <div class="sl-controls">
-        <label><span data-i18n="sl_qty">Passes</span>
-          <input id="slQty" type="number" min="1" max="10" step="1" value="1">
-        </label>
-        <strong id="slTotal"></strong>
-        <button id="slBuyBtn" data-i18n="sl_buy">Buy Passes</button>
-      </div>
-      <p class="small muted" id="slRefNote"></p>
-      <p class="small" id="slYours"></p>
-      <p class="status" id="slStatus"></p>
-    </div>
-    <p data-i18n="sale_claims">Claiming OPUS means burning the NFT, one at a time: burn a Pass and choose Premiere (100% at once) or Encore (50% at once, 50% vesting over 60 days, plus an Encore bonus and — on your first Encore claim — a soulbound SCHERZO key NFT: exactly one per wallet, never transferable, the key to a guaranteed Overture seat in Scherzo (the second movement · Season 2, planned) if it opens). ★ Burning is permanent — a burned NFT is destroyed and cannot be recovered.</p>
-    <p data-i18n="sale_vers">Every purchase also mints VERS to your wallet on the spot — a companion token with no pool and no price: 10 VERS for every 1 USDT paid (10 / 15 / 20 per Pass by tier). VERS is freely transferable, and its only promised use lies ahead: if Scherzo (the second movement · Season 2, planned) opens, VERS converts 1:1 into VERT, Scherzo's activity score. It is our promise of a next movement, held in your wallet.</p>
-  </section>
 
-  <section id="market">
-    <h2><span data-i18n="mk_title">Market</span> <span class="soon" id="mkSoon" data-i18n="mk_soon">Coming Soon</span></h2>
-    <p data-i18n="mk_text">The official SYMPHONY market is the only way a Pass can change hands. Passes are semi-soulbound — free transfers are not possible, and a Pass cannot be listed on third-party marketplaces. The market opens only once the sale has sold out — all 5,000 Passes — and stays open until the verdict on 30 Dec 2026, 12:00 UTC, when it closes. If the sale does not sell out, the market never opens.</p>
-    <div id="mkBanner" class="mk-banner" hidden>
-      <strong id="mkBannerTitle"></strong>
-      <span id="mkBannerNote"></span>
-    </div>
-    <div id="mkApp" hidden>
-      <div class="mk-tabs">
-        <button id="mkTabBuy" type="button" class="mk-tab active"></button>
-        <button id="mkTabSell" type="button" class="mk-tab"></button>
-      </div>
-      <div class="mk-controls">
-        <div class="mk-dd">
-          <button id="mkTierBtn" type="button" class="mk-dd-btn"></button>
-          <div id="mkTierMenu" class="mk-menu" hidden></div>
-        </div>
-        <div class="mk-dd">
-          <button id="mkSortBtn" type="button" class="mk-dd-btn"></button>
-          <div id="mkSortMenu" class="mk-menu" hidden></div>
-        </div>
-      </div>
-      <p id="mkCount" class="small muted"></p>
-      <div id="mkGrid" class="mk-grid"></div>
-      <button id="mkMore" type="button" class="mk-more" hidden></button>
-      <p id="mkStatus" class="status"></p>
-      <p id="mkSellNote" class="small muted mk-sell-note" hidden></p>
-    </div>
-    <ul>
-      <li data-i18n="mk_r1">Only Passes that have not been claimed can be traded. Payment is in USDT.</li>
-      <li data-i18n="mk_r2">Buyers must hold a Binance Agent ID.</li>
-      <li data-i18n="mk_r3">Sellers set their own price, with a minimum floor of 80% of what that Pass cost: Tier 1 minimum 0.8 USDT, Tier 2 minimum 1.2 USDT, Tier 3 minimum 1.6 USDT.</li>
-      <li data-i18n="mk_r4">A 5% fee is taken from the seller's proceeds only when a sale completes, and it goes to the TreasuryVault.</li>
-      <li data-i18n="mk_r5">OPUS MAGNUM can also be traded here once the market opens, at a freely set price.</li>
-      <li data-i18n="mk_r6">If the sale fails, the market never opens, and refunds follow the current holder of each Pass.</li>
-      <li data-i18n="mk_r7">When it opens, the market page will show each Pass's reference claim value (claim amount × pool price) as information only — it is not a price guide.</li>
-    </ul>
-  </section>
+
 
   <section id="more">
     <h2 data-i18n="more_title">More</h2>
@@ -262,24 +115,6 @@
     <p><a href="faq.html" data-i18n="more_faq">Read the full FAQ — every answer is a fact from the contracts.</a></p>
   </section>
 
-  <section id="contact">
-    <h2 data-i18n="cs_title">Contact us</h2>
-    <p data-i18n="cs_text">Questions about SYMPHONY? Send a message — replies go to the email address you enter.</p>
-    <form id="csForm" method="POST" action="https://api.web3forms.com/submit">
-      <input type="hidden" name="access_key" id="csAccessKey" value="">
-      <input type="hidden" name="subject" value="SYMPHONY website contact">
-      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
-      <label data-i18n="cs_name">Your name</label>
-      <input type="text" name="name" required>
-      <label data-i18n="cs_email">Your email</label>
-      <input type="email" name="email" required>
-      <label data-i18n="cs_message">Message</label>
-      <textarea name="message" rows="5" required></textarea>
-      <div class="cf-turnstile" id="turnstileBox" data-sitekey=""></div>
-      <button type="submit" data-i18n="cs_send">Send message</button>
-      <p class="status" id="csStatus"></p>
-    </form>
-  </section>
 </main>
 <footer>
   <div class="inner">
