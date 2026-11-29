@@ -527,8 +527,8 @@ main section { animation: symphonyRise 0.7s ease both; }
 .hdr-drawer a.d-item:hover { background: var(--card); }
 .hdr-drawer a.d-item.active { background: var(--card); color: var(--gold2); }
 .hdr-drawer a.d-item::before { content: ""; width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg); flex: none; opacity: .85; }
-.nt-wrap { position: relative; }
-.nt-panel { position: absolute; top: calc(100% + 10px); right: 0; width: min(360px, 92vw); max-height: 70vh; overflow-y: auto; background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; z-index: 60; box-shadow: 0 18px 40px rgba(0, 0, 0, .45); }
+.nt-wrap { position: static; }
+.nt-panel { position: absolute; top: calc(100% + 8px); right: 12px; width: min(360px, 92vw); max-height: 70vh; overflow-y: auto; background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; z-index: 60; box-shadow: 0 18px 40px rgba(0, 0, 0, .45); }
 .nt-panel h3 { margin: 0 0 6px; color: var(--gold2); }
 .nt-panel h4 { color: var(--muted); text-transform: uppercase; letter-spacing: .12em; font-size: .7rem; margin: 12px 0 4px; }
 .nt-panel ul { list-style: none; margin: 0; padding: 0; }
