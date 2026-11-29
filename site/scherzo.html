@@ -16,20 +16,6 @@
 <body>
 <header>
   <a class="logo" href="index.html">SYMPHONY</a>
-  <nav>
-    <a href="profile.html" data-i18n="nav_profile">My Profile</a>
-    <a href="index.html#prelude" data-i18n="nav_prelude">Prelude</a>
-    <a href="index.html#soundcheck" data-i18n="nav_soundcheck">Soundcheck</a>
-    <a href="index.html#presale" data-i18n="nav_presale">Presale</a>
-    <a href="index.html#sale" data-i18n="nav_sale">Sale</a>
-    <a href="index.html#market" data-i18n="nav_market">Market</a>
-    <a href="leaderboard.html" data-i18n="nav_leaderboard">Leaderboard</a>
-    <a href="songbook.html" data-i18n="nav_songbook">Songbook</a>
-    <a href="roadmap.html" data-i18n="nav_roadmap">Roadmap</a>
-    <a href="scherzo.html" data-i18n="nav_scherzo">Scherzo</a>
-    <a href="faq.html" data-i18n="nav_faq">FAQ</a>
-    <a href="index.html#contact" data-i18n="nav_contact">Contact</a>
-  </nav>
   <div class="spacer"></div>
   <select id="langSelect" aria-label="Language">
     <option value="en">English</option>
@@ -38,7 +24,13 @@
     <option value="id">Bahasa Indonesia</option>
     <option value="vi">Tiếng Việt</option>
   </select>
-  <button id="soundToggleBtn" type="button" class="ghost">🔊 Sound on</button>
+  <button id="soundToggleBtn" type="button" class="hdr-iconbtn" aria-label="Sound"></button>
+  <div class="nt-wrap">
+    <button id="ntBellBtn" type="button" class="hdr-iconbtn" aria-label="Notifications"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><span id="ntDot" class="nt-dot" hidden></span></button>
+    <div id="ntPanel" class="nt-panel" hidden></div>
+  </div>
+  <a id="hdrAvatar" class="hdr-avatar" href="profile.html" aria-label="My Profile"></a>
+  <button id="hdrBurger" type="button" class="hdr-iconbtn" aria-label="Menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </header>
 <main>
   <section>
@@ -63,5 +55,6 @@
 <script src="config.js"></script>
 <script src="i18n.js"></script>
 <script src="melody.js"></script>
+<script src="header.js"></script>
 </body>
 </html>

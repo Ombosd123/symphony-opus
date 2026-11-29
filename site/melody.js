@@ -554,8 +554,17 @@
   function renderSoundToggle() {
     if (!soundBtn) return;
     const on = soundEnabled();
-    soundBtn.textContent = (on ? "🔊 " : "🔇 ") + T(on ? "snd_on" : "snd_off");
+    // Icon only (Awa, 2026-11-30): a speaker with sound waves when
+    // on; the same speaker crossed by a red slash when off. No text.
+    soundBtn.innerHTML =
+      '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">' +
+      '<path d="M4 9.5v5h3.5L13 19V5L7.5 9.5H4z" fill="currentColor" stroke="none"/>' +
+      (on
+        ? '<path d="M16 9.2a4.2 4.2 0 0 1 0 5.6"/><path d="M18.3 6.9a7.6 7.6 0 0 1 0 10.2"/>'
+        : '<line x1="3.5" y1="3.5" x2="20.5" y2="20.5" stroke="#e5484d" stroke-width="2.4"/>') +
+      "</svg>";
     soundBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    soundBtn.setAttribute("aria-label", T(on ? "snd_on" : "snd_off"));
   }
   if (soundBtn) soundBtn.addEventListener("click", () => setSoundEnabled(!soundEnabled()));
   document.addEventListener("symphony-lang-changed", renderSoundToggle);
