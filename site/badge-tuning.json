@@ -1,6 +1,6 @@
 {
   "name": "SYMPHONY Soundcheck — TUNING",
-  "description": "Awarded at a 3-day Soundcheck check-in streak. Soulbound forever; never tradable, never burned.",
+  "description": "Awarded at a 3-day Soundcheck check-in streak. A streak day may be a check-in or a single paid repair of one missed day (0.1 USDT); repairs emit a public StreakRepaired event, so any streak can be decomposed on-chain. Soulbound forever; never tradable, never burned.",
   "image": "https://symphony-opus.pages.dev/assets/badge-tuning.webp",
   "attributes": [
     {

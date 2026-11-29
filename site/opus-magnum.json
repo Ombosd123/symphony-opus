@@ -1,6 +1,6 @@
 {
   "name": "SYMPHONY — OPUS MAGNUM",
-  "description": "Awarded for completing the full 14-day Soundcheck set. This is the claim instrument for a pro-rata share of the 30,000,000 OPUS Soundcheck pool (cap 60,000 OPUS per person), payable only if the sale graduates. Claiming burns this NFT.",
+  "description": "Awarded for completing the full 14-day Soundcheck set. A streak day may be a check-in or a single paid repair of one missed day (0.1 USDT); repairs emit a public StreakRepaired event, so any streak can be decomposed on-chain. This is the claim instrument for a pro-rata share of the 30,000,000 OPUS Soundcheck pool (cap 60,000 OPUS per person), payable only if the sale graduates. Claiming burns this NFT.",
   "image": "https://symphony-opus.pages.dev/assets/opus-magnum.webp",
   "attributes": [
     {
