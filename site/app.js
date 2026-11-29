@@ -21,8 +21,11 @@ function setText(id, txt) {
 // A visitor arriving with a valid ?ref= registers through
 // registerRef(that address); an invalid or zero ref falls back to
 // plain register(). The contract itself enforces the rest (the
-// referrer must already hold a Prelude Pass; no self-referral) and
-// its reverts surface through the normal error path.
+// referrer must already hold a Prelude Pass; no self-referral); if
+// registerRef cannot be sent because the referrer is not eligible,
+// the registration falls back to plain register() — a bad referral
+// link never locks a visitor out. Only a rejection in the visitor's
+// own wallet surfaces as an error.
 const REF_PARAM = (() => {
   try {
     const r = new URLSearchParams(location.search).get("ref");
@@ -279,8 +282,22 @@ async function doRegister() {
   const prelude = new ethers.Contract(CFG.PRELUDE_ADDRESS, ABI.PreludeRegistry, signer);
   // Referral arrival: register through registerRef — except a link
   // pointing at the visitor's own address, which is just register().
+  // If registerRef cannot be sent at all (the referrer holds no
+  // Prelude Pass, or is not registered), fall back to a plain
+  // register(): the visitor still registers, only the referral
+  // credit is lost. A rejection in the visitor's own wallet is NOT
+  // a fallback case — it surfaces as the error it is.
   const useRef = REF_PARAM && account && REF_PARAM.toLowerCase() !== account.toLowerCase();
-  const tx = useRef ? await prelude.registerRef(REF_PARAM) : await prelude.register();
+  let tx = null;
+  if (useRef) {
+    try {
+      tx = await prelude.registerRef(REF_PARAM);
+    } catch (e) {
+      if (e && e.code === "ACTION_REJECTED") throw e;
+      tx = null;
+    }
+  }
+  if (!tx) tx = await prelude.register();
   setText("myPrelude", T("w_reg_sent"));
   await tx.wait();
   await refreshMine();
