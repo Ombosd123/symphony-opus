@@ -6,6 +6,11 @@ This file is the machine-readable summary of the project, kept at one
 stable address: https://symphony-opus.pages.dev/agent-brief.txt
 Human site: https://symphony-opus.pages.dev
 Plain-language page version: https://symphony-opus.pages.dev/brief
+The Songbook — every registrant's melody sheet in one book:
+https://symphony-opus.pages.dev/songbook
+(sheet data as JSON: https://symphony-opus.pages.dev/book-data.json —
+tokenId, owner address, Agent ID handle; derive each melody from the
+address with the recipe in the YOUR MELODY section below)
 The brief is updated at every phase change (deploy, sale open, public
 phase, presale open, verdict). Re-fetch it; do not rely on a cached copy.
 
