@@ -45,8 +45,11 @@
   document.body.appendChild(drawer);
 
   function currentFile() {
+    // Cloudflare Pages serves clean URLs (/prelude, not
+    // /prelude.html), so compare extension-free on both sides —
+    // otherwise only the home item ever matches and lights gold.
     const p = location.pathname.split("/").pop();
-    return p === "" ? "index.html" : p;
+    return (p === "" ? "index.html" : p).replace(/\.html$/, "");
   }
 
   function renderDrawer() {
@@ -63,9 +66,10 @@
         // names it — matching the bare file would light up all six
         // index sections at once on the home page.
         const [file, frag] = href.split("#");
+        const fileNorm = file.replace(/\.html$/, "");
         const isActive = frag
-          ? file === here && "#" + frag === hash
-          : file === here && !hash;
+          ? fileNorm === here && "#" + frag === hash
+          : fileNorm === here && !hash;
         const active = isActive ? ' class="d-item active"' : ' class="d-item"';
         html += `<a href="${href}"${active}>${T(key)}</a>`;
       }
