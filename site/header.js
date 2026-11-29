@@ -28,7 +28,7 @@
     { title: "hdr_community", items: [
       ["leaderboard.html", "nav_leaderboard"], ["songbook.html", "nav_songbook"]] },
     { title: "hdr_project", items: [
-      ["roadmap.html", "nav_roadmap"], ["scherzo.html", "nav_scherzo"],
+      ["partner.html", "nav_partner"], ["roadmap.html", "nav_roadmap"], ["scherzo.html", "nav_scherzo"],
       ["faq.html", "nav_faq"], ["index.html#contact", "nav_contact"]] },
   ];
 
