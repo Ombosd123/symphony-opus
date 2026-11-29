@@ -37,6 +37,10 @@
     <h2 data-i18n="sb_title">The Songbook</h2>
     <p class="muted" data-i18n="sb_intro">Every registrant is one sheet in this book. Each melody is derived from its owner's address by the public recipe — recompute it anywhere, or press play and hear the orchestra assemble, one sheet at a time.</p>
     <p><strong id="sbCount"></strong></p>
+    <div class="sb-one">
+      <button id="sbPlayAllBtn" type="button">▶ Play the One Song</button>
+      <p class="sb-one-status" id="sbOneStatus"></p>
+    </div>
     <input id="sbSearch" type="search" data-i18n-ph="sb_search_ph" placeholder="Search by name or sheet number…" autocomplete="off">
     <div id="sbBook"></div>
     <div id="sbPager" class="sb-pager" hidden>

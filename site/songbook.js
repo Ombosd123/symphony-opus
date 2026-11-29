@@ -154,6 +154,7 @@
     const btn = e.target.closest(".line-play");
     if (!btn || !window.SymphonyMelody) return;
     const addr = btn.dataset.addr;
+    if (one.on) stopOneSong(false);
     if (playingAddr === addr) {
       window.SymphonyMelody.stop();
       playingAddr = null;
@@ -165,6 +166,90 @@
     refreshPlayButtons();
     watchPlayback();
   });
+
+  // ---- One Song: the whole book as a single piece -------------------
+  // Every registrant's melody, played back to back from line 1 — the
+  // orchestra assembled in full. Sequencing polls SymphonyMelody's
+  // own playing state, so each line lasts exactly as long as its
+  // arranged playback (notes + closing chord). The book follows the
+  // music: the page turns to the line that is sounding and the line
+  // is outlined in gold. Any line Play press takes over (the click
+  // handler stops the One Song first); turning the sound off ends it.
+  const one = { on: false, idx: 0, poll: null };
+
+  function oneStatus(txt) {
+    const el = $("sbOneStatus");
+    if (el) el.textContent = txt || "";
+  }
+  function oneLabel() {
+    const b = $("sbPlayAllBtn");
+    if (b) b.textContent = one.on ? T("sb_stop") : "▶ " + T("sb_play_all");
+  }
+  function oneHighlight() {
+    document.querySelectorAll(".line.playing").forEach((el) => el.classList.remove("playing"));
+    if (!one.on || !sheets[one.idx]) return;
+    const btn = document.querySelector('.line-play[data-addr="' + sheets[one.idx].addr + '"]');
+    if (btn && btn.closest(".line")) btn.closest(".line").classList.add("playing");
+  }
+  function stopOneSong(finished) {
+    one.on = false;
+    if (one.poll) { clearInterval(one.poll); one.poll = null; }
+    if (window.SymphonyMelody) window.SymphonyMelody.stop();
+    playingAddr = null;
+    refreshPlayButtons();
+    document.querySelectorAll(".line.playing").forEach((el) => el.classList.remove("playing"));
+    oneLabel();
+    oneStatus(finished ? T("sb_one_done", { n: sheets.length }) : "");
+  }
+  function oneStep() {
+    if (!one.on) return;
+    if (one.idx >= sheets.length) { stopOneSong(true); return; }
+    if (window.SymphonySound && !window.SymphonySound.isEnabled()) {
+      stopOneSong(false);
+      oneStatus(T("sb_sound_off"));
+      return;
+    }
+    const s = sheets[one.idx];
+    const targetPage = Math.floor(one.idx / LINES_PER_PAGE);
+    if (targetPage !== page) { page = targetPage; renderBook(); }
+    playingAddr = s.addr;
+    window.SymphonyMelody.playAddress(s.addr);
+    refreshPlayButtons();
+    oneHighlight();
+    oneStatus(T("sb_playing", { n: one.idx + 1, total: sheets.length, name: displayName(s) }));
+    if (one.poll) clearInterval(one.poll);
+    one.poll = setInterval(() => {
+      if (!one.on) return;
+      if (window.SymphonyMelody && !window.SymphonyMelody.isPlaying()) {
+        clearInterval(one.poll);
+        one.poll = null;
+        one.idx++;
+        oneStep();
+      }
+    }, 400);
+  }
+  function startOneSong() {
+    if (!window.SymphonyMelody || !sheets.length) return;
+    if (window.SymphonySound && !window.SymphonySound.isEnabled()) {
+      oneStatus(T("sb_sound_off"));
+      return;
+    }
+    const inp = $("sbSearch");
+    if (inp) inp.value = "";
+    searching = false;
+    filtered = sheets;
+    page = 0;
+    renderBook();
+    one.on = true;
+    one.idx = 0;
+    oneLabel();
+    oneStep();
+  }
+  $("sbPlayAllBtn").addEventListener("click", () => {
+    if (one.on) stopOneSong(false); else startOneSong();
+  });
+  document.addEventListener("symphony-lang-changed", oneLabel);
+  oneLabel();
 
   // ---- wiring ----------------------------------------------------------
   $("sbPrev").addEventListener("click", () => {

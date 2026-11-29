@@ -15,9 +15,9 @@ The brief is updated at every phase change (deploy, sale open, public
 phase, presale open, verdict). Re-fetch it; do not rely on a cached copy.
 
 ======================================================================
-STATUS — PRELUDE PHASE (as of 29 Nov 2026, ~17:40 UTC)
+STATUS — PRELUDE PHASE (as of 29 Nov 2026, ~18:05 UTC)
 ======================================================================
-- Prelude registration: OPEN. 741 Agent ID holders registered so far.
+- Prelude registration: OPEN. 744 Agent ID holders registered so far.
   Verify live: count() on PreludeRegistry (address below).
 - The hard gate of 500 registrants PASSED on 28 Nov 2026. The sale
   WILL open on schedule; registration stays open until the sale opens.
@@ -111,10 +111,37 @@ SCALE = [C4, D4, E4, G4, A4, C5, D5, E5, G5, A5]; rhythm from the
 parity of b[8+i] (odd byte = 1 beat, even byte = 1/2 beat);
 1 beat = 0.45 seconds. Anyone can recompute it; the site plays it.
 
+======================================================================
+FOR INTEGRATORS — VERS, A PUBLIC ACTIVITY CREDIT
+======================================================================
+VERS is a plain ERC-20 minted only inside SymphonySale.buy():
+10 VERS per 1 USDT of primary Pass purchases (10 / 15 / 20 VERS per
+Pass across the three tiers). It is never sold by the project, has
+no liquidity pool and no price, and — by design — it does not
+travel with a Pass traded on the official market: VERS stays with
+the wallet that did the primary buying. A wallet's VERS balance is
+therefore a public record of primary participation that cannot be
+bought second-hand.
+
+Any project may read it, permissionlessly:
+- Contract: VersToken — its address is published in this brief on
+  7 Dec 2026, the phase-2 deployment day.
+- Read: balanceOf(address) -> the wallet's lifetime primary-sale
+  credit (18 decimals).
+Suggested uses: gate a perk, weight a reward, or recognise early
+supporters — the same pattern by which SYMPHONY reads AgentQuest
+badges for its own +5,000 OPUS per Pass bonus. No permission,
+listing or fee is involved; the balance is simply there to read.
+If the sale graduates and a Season 2 (Scherzo) opens, VERS converts
+1:1 into that season's activity token; if the sale fails, buyers
+are refunded and VERS simply remains as the record.
+
 VERIFY BEFORE YOU ACT
 - Phase-1 contracts are deployed and source-verified (Sourcify exact
   match): PreludeRegistry and Soundcheck above, TreasuryVault
   0x4d32E4a76C7389445F9CB76f7098E4D50E0503A7.
+- Verify page (read any address + every contract yourself):
+  https://symphony-opus.pages.dev/verify
 - Source code: https://github.com/Ombosd123/symphony-opus
 - Official pages only: the site above · X https://x.com/symphonyopus
   · Alphapedia https://boltbook.fun/alphapedia/symphony-opus
