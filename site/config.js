@@ -34,6 +34,17 @@ window.SYMPHONY_CONFIG = {
   CHAIN_ID: 56,
   CHAIN_NAME: "BNB Smart Chain",
   READ_RPC: "https://bsc-dataseed.binance.org",
+  // Endpoints that can actually serve eth_getLogs — READ_RPC
+  // (bsc-dataseed) refuses it at every range, single block
+  // included (verified 29 Nov 2026). The market page scans event
+  // logs ONLY through these, in order; each entry carries the
+  // largest block span that endpoint accepts for a topic-filtered
+  // query. Plain contract reads keep using READ_RPC.
+  LOG_RPCS: [
+    { url: "https://bsc-rpc.publicnode.com", chunk: 10000 },
+    { url: "https://bsc.48.club", chunk: 5000 },
+    { url: "https://bsc-mainnet.public.blastapi.io", chunk: 5000 },
+  ],
 
   // --- Fixed schedule (UTC) ---
   SALE_OPEN_TS: 1797076800, // Sat 12 Dec 2026, 12:00 UTC

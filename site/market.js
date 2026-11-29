@@ -91,6 +91,7 @@
   const state = {
     open: false,
     loaded: false,
+    loadError: false, // an event-log scan no endpoint could serve
     listings: [], // buy view: {id, kind, tokenId, tier, priceWei, floorWei}
     view: "buy", // "buy" | "sell" — one frame, one shared header
     tier: "ALL",
@@ -335,7 +336,7 @@
     if (els.count) els.count.textContent = T("mk_showing", { x: visible.length, y: view.length });
     clearEl(els.grid);
     if (!visible.length) {
-      els.grid.appendChild(emptyNote(T("mk_empty")));
+      els.grid.appendChild(emptyNote(T(state.loadError ? "mk_load_error" : "mk_empty")));
     } else {
       for (const l of visible) els.grid.appendChild(cardFor(l));
     }
@@ -377,7 +378,7 @@
     if (els.count) els.count.textContent = T("mk_showing_sell", { x: visible.length, y: view.length });
     clearEl(els.grid);
     if (!visible.length) {
-      els.grid.appendChild(emptyNote(T("mk_sell_empty")));
+      els.grid.appendChild(emptyNote(T(state.loadError ? "mk_load_error" : "mk_sell_empty")));
     } else {
       for (const it of visible) els.grid.appendChild(cardForSell(it));
     }
@@ -456,6 +457,53 @@
     }
   }
 
+  // ---------- event-log scans ----------
+  // READ_RPC (bsc-dataseed) refuses eth_getLogs at every range, so
+  // event scans run ONLY through CFG.LOG_RPCS — logs-capable
+  // endpoints, each with the largest block span it accepts. A scan
+  // walks the range on the first endpoint that answers; when an
+  // endpoint fails mid-range the scan continues from the same
+  // block on the next endpoint, so a finished scan has no gaps and
+  // no duplicates. When NO endpoint can finish the range the scan
+  // throws, and the callers turn that into a visible load error —
+  // never the old behaviour of rendering an incomplete scan as an
+  // empty market.
+  const logProviders = (Array.isArray(CFG.LOG_RPCS) ? CFG.LOG_RPCS : [])
+    .filter((e) => e && typeof e.url === "string" && e.url.startsWith("https://"))
+    .map((e) => ({ url: e.url, chunk: Math.max(500, Number(e.chunk) || 5000) }));
+  if (!logProviders.length && typeof CFG.READ_RPC === "string") {
+    logProviders.push({ url: CFG.READ_RPC, chunk: 5000 });
+  }
+  const logContracts = {}; // "address|url" -> Contract on a log endpoint
+  function logContract(address, abi, url) {
+    const key = address.toLowerCase() + "|" + url;
+    if (!logContracts[key]) {
+      logContracts[key] = new ethers.Contract(address, abi, new ethers.JsonRpcProvider(url));
+    }
+    return logContracts[key];
+  }
+  const sleepMs = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function scanEvents(address, abi, eventName, from, to) {
+    const found = [];
+    let cursor = from;
+    for (const ep of logProviders) {
+      const contract = logContract(address, abi, ep.url);
+      while (cursor <= to) {
+        const end = Math.min(to, cursor + ep.chunk - 1);
+        let evs = null;
+        for (let attempt = 0; attempt < 3 && evs === null; attempt++) {
+          try { evs = await contract.queryFilter(eventName, cursor, end); }
+          catch (e) { if (attempt < 2) await sleepMs(700); }
+        }
+        if (evs === null) break; // endpoint exhausted — fail over
+        for (const e of evs) found.push(e);
+        cursor = end + 1;
+      }
+      if (cursor > to) return found;
+    }
+    throw new Error("log scan incomplete: no endpoint could serve the full range");
+  }
+
   // ---------- on-chain reads (buy view) ----------
   async function loadListings() {
     const rpc = new ethers.JsonRpcProvider(CFG.READ_RPC);
@@ -470,13 +518,18 @@
     const deployBlock = Number(CFG.MARKET_DEPLOY_BLOCK || 0);
     const from = deployBlock > 0 ? deployBlock : head;
     const ids = new Set();
-    const CHUNK = 50000;
-    for (let start = from; start <= head; start += CHUNK) {
-      const end = Math.min(head, start + CHUNK - 1);
-      try {
-        const evs = await market.queryFilter("Listed", start, end);
-        for (const e of evs) ids.add(Number(e.args[0]));
-      } catch (e) { /* chunk unavailable on this RPC — skip it */ }
+    state.loadError = false;
+    try {
+      const evs = await scanEvents(CFG.MARKET_ADDRESS, MARKET_ABI, "Listed", from, head);
+      for (const e of evs) ids.add(Number(e.args[0]));
+    } catch (e) {
+      // No log endpoint could serve the scan: surface a visible
+      // load error instead of a false "no listings" state.
+      state.loadError = true;
+      state.listings = [];
+      state.loaded = true;
+      render();
+      return;
     }
     const pass = deployed(CFG.PASS_ADDRESS)
       ? new ethers.Contract(CFG.PASS_ADDRESS, PASS_ABI, rpc) : null;
@@ -528,6 +581,7 @@
     if (state.mineLoading || !state.account) return;
     if (!deployed(CFG.MARKET_ADDRESS) || typeof ethers === "undefined") return;
     state.mineLoading = true;
+    state.loadError = false;
     try {
       const acct = state.account;
       const rpc = new ethers.JsonRpcProvider(CFG.READ_RPC);
@@ -539,18 +593,14 @@
       const head = await rpc.getBlockNumber();
       const deployBlock = Number(CFG.MARKET_DEPLOY_BLOCK || 0);
       const from = deployBlock > 0 ? deployBlock : head;
-      const CHUNK = 50000;
       const items = [];
 
       // 1. my active listings
       const listedIds = new Set();
-      for (let start = from; start <= head; start += CHUNK) {
-        const end = Math.min(head, start + CHUNK - 1);
-        try {
-          const evs = await market.queryFilter("Listed", start, end);
-          for (const e of evs) listedIds.add(Number(e.args[0]));
-        } catch (e) { /* chunk unavailable — skip it */ }
-      }
+      try {
+        const evs = await scanEvents(CFG.MARKET_ADDRESS, MARKET_ABI, "Listed", from, head);
+        for (const e of evs) listedIds.add(Number(e.args[0]));
+      } catch (e) { state.loadError = true; }
       for (const id of [...listedIds].sort((a, b) => a - b)) {
         try {
           const l = await market.listings(id);
@@ -573,17 +623,14 @@
       // 2. my unlisted Passes
       if (pass) {
         const candidates = new Set();
-        for (let start = from; start <= head; start += CHUNK) {
-          const end = Math.min(head, start + CHUNK - 1);
-          try {
-            const evs = await pass.queryFilter("Transfer", start, end);
-            for (const e of evs) {
-              const f = String(e.args[0]).toLowerCase();
-              const t = String(e.args[1]).toLowerCase();
-              if (f === acct || t === acct) candidates.add(Number(e.args[2]));
-            }
-          } catch (e) { /* chunk unavailable — skip it */ }
-        }
+        try {
+          const evs = await scanEvents(CFG.PASS_ADDRESS, PASS_ABI, "Transfer", from, head);
+          for (const e of evs) {
+            const f = String(e.args[0]).toLowerCase();
+            const t = String(e.args[1]).toLowerCase();
+            if (f === acct || t === acct) candidates.add(Number(e.args[2]));
+          }
+        } catch (e) { state.loadError = true; }
         for (const tokenId of [...candidates].sort((a, b) => a - b)) {
           try {
             const owner = String(await pass.ownerOf(tokenId)).toLowerCase();
