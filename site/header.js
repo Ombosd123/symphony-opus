@@ -49,12 +49,22 @@
 
   function renderDrawer() {
     const here = currentFile();
+    const hash = location.hash || "";
     let html = `<div class="d-head"><span class="d-logo">SYMPHONY</span>` +
       `<button type="button" class="hdr-iconbtn" id="hdrDrawerClose" aria-label="Close">✕</button></div>`;
     for (const g of GROUPS) {
       html += `<h4>${T(g.title)}</h4>`;
       for (const [href, key] of g.items) {
-        const active = href.split("#")[0] === here ? ' class="d-item active"' : ' class="d-item"';
+        // Exactly one item may be highlighted (Awa, 2026-11-30): all
+        // menu text is white; only the nav that is actually open is
+        // gold. A section link counts as open only when the URL hash
+        // names it — matching the bare file would light up all six
+        // index sections at once on the home page.
+        const [file, frag] = href.split("#");
+        const isActive = frag
+          ? file === here && "#" + frag === hash
+          : file === here && !hash;
+        const active = isActive ? ' class="d-item active"' : ' class="d-item"';
         html += `<a href="${href}"${active}>${T(key)}</a>`;
       }
     }
