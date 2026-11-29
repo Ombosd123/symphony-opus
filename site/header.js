@@ -83,6 +83,7 @@
   const panel = $("ntPanel");
   const dot = $("ntDot");
   let updates = [];
+  let activity = [];
 
   function langText(item) {
     const lang = window.symphonyLang || "en";
@@ -108,6 +109,9 @@
       const unreadDot = u.date > seen ? '<span class="nt-unread-dot"></span>' : "";
       html += `<li>${unreadDot}${langText(u)}<span class="nt-date">${u.date}</span></li>`;
     }
+    html += `</ul><h4>${T("nt_activity")}</h4><ul>`;
+    if (!activity.length) html += `<li>${T("nt_empty")}</li>`;
+    for (const a of activity) html += `<li>${a}</li>`;
     html += "</ul>";
     panel.innerHTML = html;
     const markBtn = $("ntMarkAll");
@@ -149,6 +153,17 @@
     .then((r) => (r.ok ? r.json() : []))
     .then((list) => { updates = Array.isArray(list) ? list : []; refreshDot(); })
     .catch(() => { updates = []; });
+  fetch("book-data.json", { cache: "no-cache" })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      if (!data || !Array.isArray(data.sheets)) return;
+      activity = data.sheets.slice(-3).reverse().map((sh) => {
+        const name = sh.name ? (sh.name.includes(".") ? sh.name : sh.name + ".ai") : sh.addr.slice(0, 6) + "…" + sh.addr.slice(-4);
+        return T("nt_registered", { name, n: sh.id });
+      });
+    })
+    .catch(() => {});
+
   // ---------- avatar ----------
   const avatar = $("hdrAvatar");
   function setAccount(address, name) {
