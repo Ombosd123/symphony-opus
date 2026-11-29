@@ -182,6 +182,18 @@
     <p><span data-i18n="ps_your_status">Your Prelude status:</span> <span id="myPreludePresale">—</span></p>
     <p><span data-i18n="pre_count_label">Registrations so far:</span> <strong id="preludeCountPresale">—</strong> <span data-i18n="pre_count_suffix">· the sale opens at a minimum of 500 — no maximum</span></p>
     <div class="bar"><div id="gateBarPresale"></div></div>
+    <div id="presaleWidget" hidden>
+      <p id="psState"></p>
+      <div class="sl-controls" id="psControls" hidden>
+        <label><span data-i18n="ps_amount">USDT amount</span>
+          <input id="psAmount" type="number" min="1" max="50" step="1" value="10">
+        </label>
+        <strong id="psYouGet"></strong>
+        <button id="psBuyBtn" data-i18n="ps_buy">Buy OPUS</button>
+      </div>
+      <p class="small" id="psYours"></p>
+      <p class="status" id="psStatus"></p>
+    </div>
   </section>
 
   <section id="sale">
@@ -191,6 +203,22 @@
       <figure><img src="assets/pass-tier1-overture.webp" alt="Overture Pass"><figcaption>Overture — 1 USDT → 68,100 OPUS</figcaption></figure>
       <figure><img src="assets/pass-tier2-crescendo.webp" alt="Crescendo Pass"><figcaption>Crescendo — 1.5 USDT → 68,100 OPUS</figcaption></figure>
       <figure><img src="assets/pass-tier3-finale.webp" alt="Finale Pass"><figcaption>Finale — 2 USDT → 68,100 OPUS</figcaption></figure>
+    </div>
+    <p id="slStateNote"></p>
+    <div id="saleWidget" hidden>
+      <div class="bar"><div id="slBar"></div></div>
+      <p class="small" id="slProgress"></p>
+      <p id="slTierLine"></p>
+      <div class="sl-controls">
+        <label><span data-i18n="sl_qty">Passes</span>
+          <input id="slQty" type="number" min="1" max="10" step="1" value="1">
+        </label>
+        <strong id="slTotal"></strong>
+        <button id="slBuyBtn" data-i18n="sl_buy">Buy Passes</button>
+      </div>
+      <p class="small muted" id="slRefNote"></p>
+      <p class="small" id="slYours"></p>
+      <p class="status" id="slStatus"></p>
     </div>
     <p data-i18n="sale_claims">Claiming OPUS means burning the NFT, one at a time: burn a Pass and choose Premiere (100% at once) or Encore (50% at once, 50% vesting over 60 days, plus an Encore bonus and — on your first Encore claim — a soulbound SCHERZO key NFT: exactly one per wallet, never transferable, the key to a guaranteed Overture seat in Scherzo (the second movement · Season 2, planned) if it opens). ★ Burning is permanent — a burned NFT is destroyed and cannot be recovered.</p>
     <p data-i18n="sale_vers">Every purchase also mints VERS to your wallet on the spot — a companion token with no pool and no price: 10 VERS for every 1 USDT paid (10 / 15 / 20 per Pass by tier). VERS is freely transferable, and its only promised use lies ahead: if Scherzo (the second movement · Season 2, planned) opens, VERS converts 1:1 into VERT, Scherzo's activity score. It is our promise of a next movement, held in your wallet.</p>
@@ -301,6 +329,7 @@
 <script src="melody.js"></script>
 <script src="app.js"></script>
 <script src="market.js"></script>
+<script src="sale.js"></script>
 <script src="intro.js"></script>
 </body>
 </html>

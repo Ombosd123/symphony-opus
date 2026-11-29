@@ -484,3 +484,12 @@ main section { animation: symphonyRise 0.7s ease both; }
 .lbaddr { display: block; font-size: 11px; color: var(--muted); }
 .melcheckin { border: 1px solid var(--gold); border-radius: 8px; padding: 10px 12px; }
 .melcheckin button { margin-left: 8px; }
+
+/* ---- sale + presale purchase widgets (sale.js) ---- */
+.sl-controls { display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap; margin: 12px 0 4px; }
+.sl-controls label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+.sl-controls input { width: 110px; }
+.sl-controls strong { font-size: 18px; color: var(--gold2); padding-bottom: 9px; }
+#slStateNote:empty { display: none; }
+#saleWidget { margin-top: 14px; }
+#presaleWidget { margin-top: 14px; }
