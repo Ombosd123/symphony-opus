@@ -229,6 +229,13 @@
   // header.js also runs on pages that do not load it.
   const HDR_CFG = window.SYMPHONY_CONFIG || {};
   async function ethCall(to, data) {
+    // Endpoint rotation lives in config.js (window.SymphonyRead),
+    // so the panel survives any single RPC endpoint failing; the
+    // direct single-endpoint fetch below stays only as a fallback
+    // in case the helper itself is unavailable.
+    if (window.SymphonyRead && window.SymphonyRead.rawCall) {
+      return window.SymphonyRead.rawCall(to, data);
+    }
     const res = await fetch(HDR_CFG.READ_RPC, {
       method: "POST",
       headers: { "content-type": "application/json" },

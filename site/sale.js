@@ -150,8 +150,10 @@
   // ================= primary sale =================
   async function refreshSale() {
     if (!deployed(CFG.SALE_ADDRESS) || typeof ethers === "undefined") return;
-    try {
-      const rpc = new ethers.JsonRpcProvider(CFG.READ_RPC);
+    // Failover across the read pool (window.SymphonyRead): the
+    // visible load error below now means every endpoint failed,
+    // not just the first one tried.
+    const okRead = await window.SymphonyRead.attempt(async (rpc) => {
       const sale = new ethers.Contract(CFG.SALE_ADDRESS, SALE_ABI, rpc);
       const [sold, opened, grad, fail] = await Promise.all([
         sale.totalSold(), sale.openedAt(), sale.graduated(), sale.failed(),
@@ -161,7 +163,6 @@
       state.graduated = grad;
       state.failed = fail;
       state.loaded = true;
-      state.loadError = false;
       const acct = pageAccount();
       if (acct) {
         try {
@@ -172,9 +173,8 @@
           }
         } catch (e) { /* display only — the buy flow re-reads everything */ }
       }
-    } catch (e) {
-      state.loadError = true;
-    }
+    });
+    state.loadError = !okRead;
     renderSale();
   }
 
@@ -334,8 +334,7 @@
   // ================= direct presale =================
   async function refreshPresale() {
     if (!deployed(CFG.PRESALE_ADDRESS) || typeof ethers === "undefined") return;
-    try {
-      const rpc = new ethers.JsonRpcProvider(CFG.READ_RPC);
+    const okRead = await window.SymphonyRead.attempt(async (rpc) => {
       const presale = new ethers.Contract(CFG.PRESALE_ADDRESS, PRESALE_ABI, rpc);
       state.psOpen = await presale.isOpen();
       if (!state.loaded && deployed(CFG.SALE_ADDRESS)) {
@@ -350,10 +349,8 @@
         } catch (e) { /* display only */ }
       }
       state.psLoaded = true;
-      state.psLoadError = false;
-    } catch (e) {
-      state.psLoadError = true;
-    }
+    });
+    state.psLoadError = !okRead;
     renderPresale();
   }
 

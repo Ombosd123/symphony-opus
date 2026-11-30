@@ -20,14 +20,8 @@
   const ABI = window.SYMPHONY_ABI || {};
   const T = (key, vars) => (window.t ? window.t(key, vars) : key);
   const $ = (id) => document.getElementById(id);
-  let provider = null;
   let currentAddr = null;
   let playPoll = null;
-
-  function rpc() {
-    if (!provider) provider = new ethers.JsonRpcProvider(CFG.READ_RPC);
-    return provider;
-  }
 
   // ---- staff rendering (same geometry as the Songbook) ----
   const PC_STEP = { 0: 0, 2: 1, 4: 2, 5: 3, 7: 4, 9: 5, 11: 6 };
@@ -80,8 +74,10 @@
     }
     const addr = ethers.getAddress(raw);
     setStatus(T("vf_checking"));
-    try {
-      const p = rpc();
+    // Failover across the read pool (window.SymphonyRead); the
+    // visible error below now appears only when every endpoint
+    // failed, never because the first one hiccuped.
+    const okRead = await window.SymphonyRead.attempt(async (p) => {
       const registry = new ethers.Contract(CFG.AGENT_ID_REGISTRY,
         ["function handleOf(address) view returns (string)"], p);
       const prelude = new ethers.Contract(CFG.PRELUDE_ADDRESS, ABI.PreludeRegistry, p);
@@ -107,7 +103,8 @@
       currentAddr = addr;
       $("vfResult").hidden = false;
       setStatus("");
-    } catch (e) {
+    });
+    if (!okRead) {
       $("vfResult").hidden = true;
       setStatus(T("vf_error"));
     }

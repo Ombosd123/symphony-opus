@@ -34,12 +34,25 @@ window.SYMPHONY_CONFIG = {
   CHAIN_ID: 56,
   CHAIN_NAME: "BNB Smart Chain",
   READ_RPC: "https://bsc-dataseed.binance.org",
+  // Read pool for plain contract views, in failover order —
+  // consumed by window.SymphonyRead at the bottom of this file.
+  // The counter failure of 29 Nov 2026 was a single-endpoint
+  // failure: READ_RPC alone hiccuped and there was nothing behind
+  // it, so the counters silently sat at "—". READ_RPC stays as
+  // the head of the pool; the other endpoints are the same hosts
+  // the log pool below already uses.
+  READ_RPCS: [
+    "https://bsc-dataseed.binance.org",
+    "https://bsc-rpc.publicnode.com",
+    "https://bsc.48.club",
+    "https://bsc-mainnet.public.blastapi.io",
+  ],
   // Endpoints that can actually serve eth_getLogs — READ_RPC
   // (bsc-dataseed) refuses it at every range, single block
   // included (verified 29 Nov 2026). The market page scans event
   // logs ONLY through these, in order; each entry carries the
   // largest block span that endpoint accepts for a topic-filtered
-  // query. Plain contract reads keep using READ_RPC.
+  // query.
   LOG_RPCS: [
     { url: "https://bsc-rpc.publicnode.com", chunk: 10000 },
     { url: "https://bsc.48.club", chunk: 5000 },
@@ -59,3 +72,60 @@ window.SYMPHONY_CONFIG = {
   // Cloudflare Turnstile site key for the contact form (spam protection).
   TURNSTILE_SITE_KEY: "0x4AAAAAAGNKTfR0LzWODpoe",
 };
+
+// ---------- shared read failover (window.SymphonyRead) ----------
+// Every public read on the site goes through the READ_RPCS pool
+// instead of a single endpoint, so one endpoint's hiccup no longer
+// blanks a counter or a widget:
+//   attempt(fn) — runs fn(provider) against each endpoint in
+//     order: one full pass, a short backoff, then a second pass.
+//     Resolves true when some endpoint carried the reads to
+//     completion, false when every endpoint failed (callers then
+//     keep their previous honest fallback: "—", a snapshot, or a
+//     visible error). A fresh provider is built per try so a
+//     poisoned network-detection cache can never defeat a retry.
+//   rawCall(to, data) — the same rotation for a raw JSON-RPC
+//     eth_call, for header.js, which also runs on pages that
+//     never load ethers.
+// The pool always starts with READ_RPC, so anything that
+// overrides READ_RPC keeps steering the reads.
+window.SymphonyRead = (function () {
+  const CFG = window.SYMPHONY_CONFIG || {};
+  const seen = new Set();
+  const urls = [];
+  for (const u of [CFG.READ_RPC].concat(CFG.READ_RPCS || [])) {
+    if (typeof u === "string" && u && !seen.has(u)) { seen.add(u); urls.push(u); }
+  }
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function attempt(fn) {
+    for (let pass = 0; pass < 2; pass++) {
+      for (const url of urls) {
+        try { await fn(new ethers.JsonRpcProvider(url)); return true; }
+        catch (e) { /* try the next endpoint */ }
+      }
+      if (pass === 0 && urls.length) await sleep(700);
+    }
+    return false;
+  }
+  async function rawCall(to, data) {
+    let lastErr = null;
+    for (let pass = 0; pass < 2; pass++) {
+      for (const url of urls) {
+        try {
+          const res = await fetch(url, {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_call", params: [{ to, data }, "latest"] }),
+          });
+          if (!res.ok) throw new Error("rpc " + res.status);
+          const j = await res.json();
+          if (!j || !j.result || j.result === "0x") throw new Error("rpc empty");
+          return j.result;
+        } catch (e) { lastErr = e; }
+      }
+      if (pass === 0 && urls.length) await sleep(700);
+    }
+    throw lastErr || new Error("rpc unavailable");
+  }
+  return { urls, attempt, rawCall };
+})();

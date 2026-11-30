@@ -106,38 +106,42 @@
 
   async function loadYou() {
     if (!account || !window.ethers) return;
-    const p = new ethers.JsonRpcProvider(CFG.READ_RPC);
-    try {
+    // Failover across the read pool (window.SymphonyRead): the
+    // name read is the probe — if it throws, the whole load
+    // retries against the next endpoint. If every endpoint
+    // fails, the name stays unknown exactly as before.
+    const okRead = await window.SymphonyRead.attempt(async (p) => {
       if (youCache.name === undefined && CFG.AGENT_ID_REGISTRY) {
         const reg = new ethers.Contract(CFG.AGENT_ID_REGISTRY,
           ["function handleOf(address) view returns (string)"], p);
         youCache.name = (await reg.handleOf(account)) || "";
       }
-    } catch (e) { youCache.name = ""; }
-    try {
-      if (tab === "soundcheck" && !youCache.soundcheck) {
-        const sc = new ethers.Contract(CFG.SOUNDCHECK_ADDRESS, ABI.Soundcheck, p);
-        youCache.soundcheck = {
-          streak: Number(await sc.streakOf(account)),
-          total: Number(await sc.totalCheckInsOf(account)),
-        };
-      } else if (tab === "referral" && !youCache.referral) {
-        const pre = new ethers.Contract(CFG.PRELUDE_ADDRESS, ABI.PreludeRegistry, p);
-        youCache.referral = { refs: Number(await pre.referralCount(account)) };
-      } else if (tab === "holder" && !youCache.holder && CFG.PASS_ADDRESS) {
-        const pass = new ethers.Contract(CFG.PASS_ADDRESS, ERC20_BAL, p);
-        const passes = Number(await pass.balanceOf(account));
-        let vers = "0";
-        if (CFG.VERS_ADDRESS) {
-          const v = new ethers.Contract(CFG.VERS_ADDRESS, ERC20_BAL, p);
-          vers = fmt18(await v.balanceOf(account));
+      try {
+        if (tab === "soundcheck" && !youCache.soundcheck) {
+          const sc = new ethers.Contract(CFG.SOUNDCHECK_ADDRESS, ABI.Soundcheck, p);
+          youCache.soundcheck = {
+            streak: Number(await sc.streakOf(account)),
+            total: Number(await sc.totalCheckInsOf(account)),
+          };
+        } else if (tab === "referral" && !youCache.referral) {
+          const pre = new ethers.Contract(CFG.PRELUDE_ADDRESS, ABI.PreludeRegistry, p);
+          youCache.referral = { refs: Number(await pre.referralCount(account)) };
+        } else if (tab === "holder" && !youCache.holder && CFG.PASS_ADDRESS) {
+          const pass = new ethers.Contract(CFG.PASS_ADDRESS, ERC20_BAL, p);
+          const passes = Number(await pass.balanceOf(account));
+          let vers = "0";
+          if (CFG.VERS_ADDRESS) {
+            const v = new ethers.Contract(CFG.VERS_ADDRESS, ERC20_BAL, p);
+            vers = fmt18(await v.balanceOf(account));
+          }
+          youCache.holder = { passes, vers };
+        } else if (tab === "presale" && !youCache.presale && CFG.REST_ADDRESS) {
+          const rest = new ethers.Contract(CFG.REST_ADDRESS, ERC20_BAL, p);
+          youCache.presale = { rest: Number(fmt18(await rest.balanceOf(account))) };
         }
-        youCache.holder = { passes, vers };
-      } else if (tab === "presale" && !youCache.presale && CFG.REST_ADDRESS) {
-        const rest = new ethers.Contract(CFG.REST_ADDRESS, ERC20_BAL, p);
-        youCache.presale = { rest: Number(fmt18(await rest.balanceOf(account))) };
-      }
-    } catch (e) { /* a failed read leaves the connect prompt in place */ }
+      } catch (e) { /* a failed read leaves the connect prompt in place */ }
+    });
+    if (!okRead && youCache.name === undefined) youCache.name = "";
     renderYou();
   }
 

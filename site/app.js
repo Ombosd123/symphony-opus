@@ -147,8 +147,12 @@ async function renderScoreChart(n) {
 // ---------- public reads (no wallet) ----------
 async function refreshPublic() {
   if (!deployed(CFG.PRELUDE_ADDRESS) || typeof ethers === "undefined") return;
-  try {
-    const rpc = new ethers.JsonRpcProvider(CFG.READ_RPC);
+  // Failover across the read pool (window.SymphonyRead): a single
+  // endpoint hiccup no longer leaves the counters at "—" — they
+  // stay at "—" only when every endpoint fails. The read repeats
+  // every minute (see the interval below), so a recovered endpoint
+  // is picked up without a page reload.
+  await window.SymphonyRead.attempt(async (rpc) => {
     const prelude = new ethers.Contract(CFG.PRELUDE_ADDRESS, ABI.PreludeRegistry, rpc);
     const n = Number(await prelude.count());
     setText("preludeCount", String(n));
@@ -166,18 +170,23 @@ async function refreshPublic() {
     // registration order). Passes are soulbound, so ownerOf(tokenId)
     // is the registrant; burned passes revert and are skipped. With
     // no registrations yet the provider stays null and the button
-    // remains hidden (graceful degradation before launch).
+    // remains hidden (graceful degradation before launch). The
+    // provider re-runs the failover for its own reads, so it never
+    // depends on the endpoint that happened to serve the counter.
     if (window.SymphonyMelody) window.SymphonyMelody.setLatestProvider(n > 0 ? async () => {
       const addrs = [];
-      for (let tid = n; tid >= Math.max(1, n - 9); tid--) {
-        try { addrs.push(await prelude.ownerOf(tid)); } catch (e) { /* burned — skip */ }
-      }
+      await window.SymphonyRead.attempt(async (rpc2) => {
+        const prelude2 = new ethers.Contract(CFG.PRELUDE_ADDRESS, ABI.PreludeRegistry, rpc2);
+        addrs.length = 0;
+        for (let tid = n; tid >= Math.max(1, n - 9); tid--) {
+          try { addrs.push(await prelude2.ownerOf(tid)); } catch (e) { /* burned — skip */ }
+        }
+      });
       return addrs;
     } : null);
-  } catch (e) {
-    /* read RPC unavailable — counters stay at — */
-  }
+  });
 }
+setInterval(refreshPublic, 60000);
 
 // ---------- wallet ----------
 let provider = null;
