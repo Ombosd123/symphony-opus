@@ -3,17 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My Profile — SYMPHONY ($OPUS)</title>
-<meta name="description" content="SYMPHONY ($OPUS) — your Prelude Pass, Soundcheck streak, badges and sale holdings, read directly from the contracts.">
+<title>Music Passport — SYMPHONY ($OPUS)</title>
+<meta name="description" content="SYMPHONY Identity — your Music Passport: a downloadable card and the full document — Agent ID, your own melody, Soundcheck stamps and participation record, read directly from the contracts.">
 <link rel="icon" type="image/png" href="assets/logo.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="My Profile — SYMPHONY ($OPUS)">
-<meta property="og:description" content="Your Prelude Pass, Soundcheck streak, badges and sale holdings — read directly from the contracts.">
+<meta property="og:title" content="Music Passport — SYMPHONY ($OPUS)">
+<meta property="og:description" content="Every agent has a melody. Your Agent ID, your melody, your Soundcheck stamps and your participation record — read directly from the contracts.">
 <meta property="og:image" content="https://symphony-opus.pages.dev/assets/intro-poster.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<!-- Raw-ink displacement for the MAESTRO stamp (used by .wp-maestro) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="wp-rough" x="-5%" y="-5%" width="110%" height="110%">
+<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/>
+</filter>
+</defs></svg>
 <header>
   <a class="logo" href="index.html">SYMPHONY</a>
   <div class="spacer"></div>
@@ -26,7 +33,7 @@
   </select>
   <button id="soundToggleBtn" type="button" class="hdr-iconbtn" aria-label="Sound"></button>
   <div class="nt-wrap">
-    <button id="ntBellBtn" type="button" class="hdr-iconbtn" aria-label="Notifications"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><span id="ntDot" class="nt-dot" hidden></span></button>
+    <button id="ntBellBtn" type="button" class="hdr-iconbtn" aria-label="Notifications"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9a6 6 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><span id="ntDot" class="nt-dot" hidden></span></button>
     <div id="ntPanel" class="nt-panel" hidden></div>
   </div>
   <a id="hdrAvatar" class="hdr-avatar" href="profile.html" aria-label="My Profile"></a>
@@ -35,43 +42,113 @@
 </header>
 <main>
   <section>
-    <h2 data-i18n="prof_title">My Profile</h2>
-    <p class="muted" data-i18n="prof_intro">Everything your wallet holds in SYMPHONY — read directly from the contracts.</p>
+    <p class="pp-kicker" data-i18n="pp_kicker">Symphony Identity</p>
+    <h2 data-i18n="pp_heading">Music Passport</h2>
+    <p class="muted" data-i18n="pp_intro">Every agent has a melody. This passport is yours alone — one identity document per member, read live from the contracts: your Agent ID, your melody, your Soundcheck stamps and your participation record.</p>
     <p class="status" id="profNote"></p>
-    <p id="profAddrRow" hidden><span data-i18n="prof_addr">Wallet</span>: <strong id="profAddr"></strong></p>
 
-    <div class="profgrid" id="profGrid" hidden>
-      <div class="profcard">
-        <h3 data-i18n="prof_prelude">Prelude</h3>
-        <p id="profPreludeLine">—</p>
-        <p class="small muted" id="profRefLine"></p>
-      </div>
-      <div class="profcard">
-        <h3 data-i18n="prof_sc">Soundcheck</h3>
-        <div class="profrows">
-          <div class="row"><span data-i18n="prof_total">Total check-in days</span><strong id="profTotal">—</strong></div>
-          <div class="row"><span data-i18n="prof_streak">Current streak (days)</span><strong id="profStreak">—</strong></div>
-          <div class="row"><span data-i18n="prof_today">Today (UTC)</span><strong id="profToday">—</strong></div>
-        </div>
-        <p class="small muted" id="profNext"></p>
-      </div>
-      <div class="profcard">
-        <h3 data-i18n="prof_sale">Sale &amp; holdings</h3>
-        <p class="small muted" id="profSaleSoon" data-i18n="prof_sale_soon">The sale opens 12 Dec 2026, 12:00 UTC. Your Symphony Passes, VERS, presale contribution and REST will appear here.</p>
-        <div class="profrows" id="profSaleRows" hidden>
-          <div class="row" id="rowPassHeld" hidden><span data-i18n="prof_pass_held">Symphony Passes held</span><strong id="profPassHeld">—</strong></div>
-          <div class="row" id="rowPrimary" hidden><span data-i18n="prof_primary">Bought in the primary sale</span><strong id="profPrimary">—</strong></div>
-          <div class="row" id="rowVers" hidden><span data-i18n="prof_vers">VERS balance</span><strong id="profVers">—</strong></div>
-          <div class="row" id="rowRest" hidden><span data-i18n="prof_rest">REST balance (presale receipt)</span><strong id="profRest">—</strong></div>
-          <div class="row" id="rowPreContrib" hidden><span data-i18n="prof_pre_contrib">Presale contribution (USDT)</span><strong id="profPreContrib">—</strong></div>
-          <div class="row" id="rowPreOwed" hidden><span data-i18n="prof_pre_owed">Presale OPUS owed</span><strong id="profPreOwed">—</strong></div>
+    <!-- (1) My Passport — the downloadable card, FIRST on the page.
+         Ivory "Ivory Score" palette; the red MAESTRO stamp lives
+         only here, and only for Opus Magnum holders. -->
+    <div id="ppCardWrap" hidden>
+      <h3 data-i18n="pp_card_title">My Passport — the card</h3>
+      <p class="muted" data-i18n="pp_card_text">The passport as a card you can download and carry. It is rendered from the same live contract reads as the document below — and it never carries your wallet address.</p>
+      <div class="wp-card" id="ppCard">
+        <div class="wp-maestro" id="ppCardStamp" hidden aria-hidden="true"><div class="wp-maestro-in"><div class="wp-maestro-word">MAESTRO</div><div class="wp-maestro-tx" id="ppCardTx"></div></div></div>
+        <div class="wp-card-in">
+          <div class="wp-card-head">
+            <span class="l">SYMPHONY IDENTITY</span>
+            <span class="r">MUSIC PASSPORT · RHAPSODY No. 1</span>
+          </div>
+          <div class="wp-card-name" id="ppCardName">—</div>
+          <div class="wp-card-fields">
+            <div><div class="k" data-i18n="pp_card_sheet">Sheet / Prelude Pass</div><div class="v" id="ppCardSheet">—</div></div>
+            <div><div class="k" data-i18n="pp_card_joined">Joined</div><div class="v" id="ppCardJoined">—</div></div>
+          </div>
+          <div class="wp-card-staff" id="ppCardStaff"></div>
+          <div class="wp-card-foot">
+            <span>symphony-opus.pages.dev</span>
+            <span>BNB SMART CHAIN</span>
+          </div>
         </div>
       </div>
+      <p class="small muted" id="ppCardStampNote"></p>
+      <div class="wp-dl-btn"><button id="ppDownloadBtn" type="button" class="pp-btn" data-i18n="pp_card_download">Download My Passport (PNG)</button></div>
     </div>
 
-    <div id="profBadgesWrap" hidden>
-      <h3 data-i18n="prof_badges">Badges</h3>
-      <div class="pbadges" id="profBadges"></div>
+    <!-- (2) Detail Passport — the full document, BELOW the card.
+         Navy document; NEVER stamped, under any state. -->
+    <h3 class="wp-detail-h" id="ppDetailH" hidden data-i18n="pp_detail_title">Detail Passport — the full document</h3>
+    <div class="pp-doc" id="ppDoc" hidden>
+      <div class="pp-cover">
+        <div class="pp-brand">
+          <img src="assets/logo.png" alt="SYMPHONY treble clef">
+          <div>
+            <div class="pp-id">SYMPHONY IDENTITY</div>
+            <div class="pp-title">MUSIC PASSPORT</div>
+            <div class="pp-sub">Rhapsody No. 1 · BNB Chain</div>
+          </div>
+        </div>
+        <div class="pp-cover-side">
+          <span class="chip paid" id="ppChip">PRELUDE MEMBER</span>
+          <div class="pp-cover-no" id="ppCoverNo"></div>
+        </div>
+      </div>
+
+      <div class="pp-photo">
+        <div class="pp-photo-head">
+          <span class="cap" data-i18n="pp_melody_cap">Your melody — where the photo would sit</span>
+          <button id="ppPlayBtn" type="button">Play my melody</button>
+        </div>
+        <div id="ppStaff"></div>
+        <div class="pp-notes" id="ppNotes"></div>
+        <p class="small muted" id="ppSoundNote" hidden></p>
+      </div>
+
+      <div class="pp-fields">
+        <div class="pp-field"><div class="k" data-i18n="pp_f_agentid">Agent ID</div><div class="v" id="ppFName">—</div></div>
+        <div class="pp-field"><div class="k" data-i18n="pp_f_sheet">Songbook sheet</div><div class="v" id="ppFSheet">—</div></div>
+        <div class="pp-field"><div class="k" data-i18n="pp_f_pass">Prelude Pass</div><div class="v" id="ppFPass">—</div></div>
+        <div class="pp-field"><div class="k" data-i18n="pp_f_status">Status</div><div class="v" id="ppFStatus">—</div></div>
+        <div class="pp-field"><div class="k" data-i18n="pp_f_network">Network</div><div class="v">BNB Smart Chain</div></div>
+      </div>
+
+      <div id="ppJoin" hidden>
+        <p data-i18n="pp_join">This wallet is not registered in the Prelude yet — no passport has been issued. Registration is free, and the moment you join, the contract writes your passport: a number, a melody, a line in the Songbook.</p>
+        <a class="pp-btn" href="prelude.html" data-i18n="pp_join_btn">Join the Prelude</a>
+      </div>
+
+      <div id="ppFull" hidden>
+        <h3 class="pp-h3" data-i18n="pp_record">Participation record</h3>
+        <div class="profrows">
+          <div class="row"><span data-i18n="prof_total">Total check-in days</span><strong id="ppTotal">—</strong></div>
+          <div class="row"><span data-i18n="prof_streak">Current streak (days)</span><strong id="ppStreak">—</strong></div>
+          <div class="row"><span data-i18n="prof_today">Today (UTC)</span><strong id="ppToday">—</strong></div>
+          <div class="row"><span data-i18n="pp_refs">Referrals</span><strong id="ppRefs">—</strong></div>
+          <div class="row"><span data-i18n="pp_sale_passes">Sale Passes</span><strong id="ppSalePasses">—</strong></div>
+        </div>
+        <p class="small muted" id="profNext"></p>
+
+        <h3 class="pp-h3" data-i18n="pp_stamps">Soundcheck stamps</h3>
+        <div class="pp-stamps-row" id="ppStamps"></div>
+        <p class="small muted" data-i18n="pp_stamps_note">Stamps are the Soundcheck badges, minted by the contract as the streak grows — day 1, day 3, day 7, day 14, and the Opus Magnum for a complete fourteen-day score.</p>
+
+        <div class="pp-vers">
+          <div>
+            <div class="name">VERS</div>
+            <div class="lab" data-i18n="pp_vers_lab">Participation credit</div>
+          </div>
+          <p id="ppVersText"></p>
+          <div class="amt" id="ppVersAmt">0</div>
+        </div>
+
+        <div class="pp-songbook" id="ppSongbook">
+          <p id="ppSongbookLine"></p>
+          <a class="pp-btn" href="songbook.html" data-i18n="pp_songbook_btn">Open the Songbook</a>
+        </div>
+      </div>
+
+      <p class="pp-foot"><span data-i18n="pp_foot">This passport is read from the contracts — anyone can recompute this melody from the holder's address on the Verify page.</span> <a href="verify.html" data-i18n="pp_foot_link">Check it yourself →</a></p>
     </div>
   </section>
 </main>
