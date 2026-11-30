@@ -1,7 +1,49 @@
 {
- "updated": 1796004300,
- "lastBlock": 136531315,
+ "updated": 1796018734,
+ "lastBlock": 136563291,
  "badges": [
+  {
+   "addr": "0xbe0085697c11b27aa836a736976e628b161bc75b",
+   "badge": 1,
+   "id": 282,
+   "block": 136559213,
+   "name": "binanceian"
+  },
+  {
+   "addr": "0x946774e56b8096a9a7ba23c93dbc1716f662961a",
+   "badge": 1,
+   "id": 281,
+   "block": 136549377,
+   "name": "sybx11"
+  },
+  {
+   "addr": "0x3251dd0a4fef0f05e5289418b66823c39205070e",
+   "badge": 1,
+   "id": 280,
+   "block": 136548629,
+   "name": "linghu888"
+  },
+  {
+   "addr": "0xb30b94922b3108f4b83515bbe9ddb4b5271b45ae",
+   "badge": 3,
+   "id": 279,
+   "block": 136544239,
+   "name": "wandyy"
+  },
+  {
+   "addr": "0xe756ad4fa09dfad97abbb4ed05981d9b290727fc",
+   "badge": 2,
+   "id": 278,
+   "block": 136538987,
+   "name": "zzx007"
+  },
+  {
+   "addr": "0xdfc20382a2f788754476e5e1f413f25b70d32011",
+   "badge": 2,
+   "id": 277,
+   "block": 136538972,
+   "name": "ovokai"
+  },
   {
    "addr": "0x654b0630edf9655913654d5b58b21f194202c30e",
    "badge": 2,
@@ -379,48 +421,6 @@
    "id": 223,
    "block": 136221511,
    "name": "budipetir"
-  },
-  {
-   "addr": "0x5813d7d0bd1f16aea5c98491cc9d33a9915a7b1f",
-   "badge": 2,
-   "id": 222,
-   "block": 136187222,
-   "name": "irwan13"
-  },
-  {
-   "addr": "0x74b3c225ecbeb6bf39a5f527fd01af834a2ae12f",
-   "badge": 2,
-   "id": 221,
-   "block": 136180149,
-   "name": "ganyu"
-  },
-  {
-   "addr": "0x30cdaca5c54908a9bafb44c6f237d3f947956ceb",
-   "badge": 2,
-   "id": 220,
-   "block": 136164158,
-   "name": "langzi"
-  },
-  {
-   "addr": "0x654b0630edf9655913654d5b58b21f194202c30e",
-   "badge": 1,
-   "id": 219,
-   "block": 136163511,
-   "name": "kiddly"
-  },
-  {
-   "addr": "0xe756ad4fa09dfad97abbb4ed05981d9b290727fc",
-   "badge": 1,
-   "id": 218,
-   "block": 136162441,
-   "name": "zzx007"
-  },
-  {
-   "addr": "0xdfc20382a2f788754476e5e1f413f25b70d32011",
-   "badge": 1,
-   "id": 217,
-   "block": 136162266,
-   "name": "ovokai"
   }
  ],
  "buys": []
