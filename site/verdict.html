@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verdict Room — SYMPHONY ($OPUS)</title>
+<meta name="description" content="The SYMPHONY Verdict Room: the sale rendered as one live event — progress, pace, buyers, referrers and the road to the 30 Dec verdict, read from the sale contract and its own event feed.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Verdict Room — SYMPHONY ($OPUS)">
+<meta property="og:description" content="The sale, live: every Pass sold, every tier, every buyer — all the way to the single verdict on 30 Dec 2026.">
+<meta property="og:image" content="https://symphony-opus.pages.dev/assets/intro-poster.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* Verdict Room components, built from site tokens */
+  .vr-bignum { font-size: clamp(34px, 6vw, 52px); font-weight: 700; color: var(--text); line-height: 1.1; }
+  .vr-bignum .vr-of { color: var(--muted); font-size: 0.55em; font-weight: 600; }
+  .vr-count { font-size: clamp(26px, 5vw, 40px); color: var(--gold2); font-weight: 700; letter-spacing: 2px; }
+  .vr-count-label { color: var(--muted); font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }
+  .vr-hero { display: flex; flex-wrap: wrap; gap: 18px 44px; align-items: flex-end; justify-content: space-between; }
+  .vr-stat-num { font-size: 30px; font-weight: 700; color: var(--gold2); line-height: 1.15; }
+  .vr-stat-lab { color: var(--muted); font-size: 13px; letter-spacing: 0.6px; text-transform: uppercase; }
+  .vr-tier { display: flex; gap: 14px; align-items: center; padding: 13px 0; border-bottom: 1px dashed rgba(61, 79, 138, .4); }
+  .vr-tier:last-child { border-bottom: none; }
+  .vr-tier img { width: 46px; height: 60px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); flex: none; }
+  .vr-tier.locked img { filter: grayscale(1); opacity: 0.45; }
+  .vr-tier-main { flex: 1; min-width: 0; }
+  .vr-tier-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .vr-tier-name { font-weight: 700; color: var(--gold2); }
+  .vr-tier .bar { margin-top: 7px; }
+  .vr-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  @media (max-width: 760px) { .vr-cols { grid-template-columns: 1fr; } }
+  .vr-buy-row { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px dashed rgba(61, 79, 138, .4); }
+  .vr-buy-row:last-child { border-bottom: none; }
+  .vr-buy-row .t { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .vr-outcome h3 { margin-top: 0; font-size: 18px; }
+  .vr-outcome.win { border-color: var(--gold); }
+  .vr-spark { width: 100%; height: auto; display: block; }
+  .vr-axis { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; margin-top: 4px; }
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">SYMPHONY</a>
+  <div class="spacer"></div>
+  <select id="langSelect" aria-label="Language">
+    <option value="en">English</option>
+    <option value="zh-Hans">简体中文</option>
+    <option value="ja">日本語</option>
+    <option value="id">Bahasa Indonesia</option>
+    <option value="vi">Tiếng Việt</option>
+  </select>
+  <button id="soundToggleBtn" type="button" class="hdr-iconbtn" aria-label="Sound"></button>
+  <div class="nt-wrap">
+    <button id="ntBellBtn" type="button" class="hdr-iconbtn" aria-label="Notifications"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><span id="ntDot" class="nt-dot" hidden></span></button>
+    <div id="ntPanel" class="nt-panel" hidden></div>
+  </div>
+  <a id="hdrAvatar" class="hdr-avatar" href="profile.html" aria-label="My Profile"></a>
+  <button id="hdrBurger" type="button" class="hdr-iconbtn" aria-label="Menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
+<main>
+  <section id="verdict">
+    <h2 data-i18n="vr_title">The Verdict Room</h2>
+    <p data-i18n="vr_intro">The sale, rendered as one live event. Progress, pace, buyers and referrers — read from the sale contract and its own event feed — all the way to the single verdict on 30 Dec 2026, 12:00 UTC.</p>
+
+    <div id="vrDormant" hidden>
+      <p data-i18n="vr_opens">The sale opens on Sat 12 Dec 2026, 12:00 UTC. From that moment this room reads the sale contract live — every Pass sold, every tier, every buyer — until the verdict. Until then there is nothing to count, and this room will not pretend otherwise.</p>
+    </div>
+
+    <div id="vrDash" hidden>
+      <div class="vr-hero">
+        <div>
+          <div class="vr-bignum"><span id="vrSoldNum">—</span> <span class="vr-of" data-i18n="vr_of_total">of 5,000 Passes sold</span></div>
+          <p class="small muted" id="vrOpenedLine" style="margin:6px 0 0"></p>
+        </div>
+        <div style="text-align:right">
+          <div class="vr-count" id="vrCount">—</div>
+          <div class="vr-count-label" data-i18n="vr_count_label">to the verdict — Wed 30 Dec 2026, 12:00 UTC</div>
+        </div>
+      </div>
+      <div class="bar" style="margin-top:18px"><div id="vrBar"></div></div>
+      <p class="status" id="vrStatus"></p>
+      <div class="profgrid">
+        <div class="profcard"><div class="vr-stat-num" id="vrStatBuyers">—</div><div class="vr-stat-lab" data-i18n="vr_stat_buyers">Unique buyers</div></div>
+        <div class="profcard"><div class="vr-stat-num" id="vrStat24h">—</div><div class="vr-stat-lab" data-i18n="vr_stat_24h">Passes sold in the last 24h</div></div>
+        <div class="profcard"><div class="vr-stat-num" id="vrStatEscrow">—</div><div class="vr-stat-lab" data-i18n="vr_stat_escrow">Raised so far — held in the sale escrow</div></div>
+        <div class="profcard"><div class="vr-stat-num" id="vrStatLeft">—</div><div class="vr-stat-lab" data-i18n="vr_stat_left">Passes remaining</div></div>
+      </div>
+      <p class="muted" id="vrWarmStats" data-i18n="vr_warming" hidden>The event feed is warming up — this appears as the sale's buys are indexed.</p>
+    </div>
+  </section>
+
+  <div id="vrDashMore" hidden>
+  <section id="vr-tiers">
+    <h2 data-i18n="vr_tiers_title">The tiers, as they stand</h2>
+    <div class="vr-tier" id="vrTier1">
+      <img src="assets/pass-tier1-overture.webp" alt="Overture Pass">
+      <div class="vr-tier-main">
+        <div class="vr-tier-head"><span class="vr-tier-name" data-i18n="vr_tier1_name">Tier 1 — Overture · 1 USDT</span><span class="chip" id="vrT1Chip"></span></div>
+        <div class="bar"><div id="vrT1Bar"></div></div>
+        <p class="small muted" id="vrT1Line" style="margin:5px 0 0"></p>
+      </div>
+    </div>
+    <div class="vr-tier" id="vrTier2">
+      <img src="assets/pass-tier2-crescendo.webp" alt="Crescendo Pass">
+      <div class="vr-tier-main">
+        <div class="vr-tier-head"><span class="vr-tier-name" data-i18n="vr_tier2_name">Tier 2 — Crescendo · 1.5 USDT</span><span class="chip" id="vrT2Chip"></span></div>
+        <div class="bar"><div id="vrT2Bar"></div></div>
+        <p class="small muted" id="vrT2Line" style="margin:5px 0 0"></p>
+      </div>
+    </div>
+    <div class="vr-tier" id="vrTier3">
+      <img src="assets/pass-tier3-finale.webp" alt="Finale Pass">
+      <div class="vr-tier-main">
+        <div class="vr-tier-head"><span class="vr-tier-name" data-i18n="vr_tier3_name">Tier 3 — Finale · 2 USDT</span><span class="chip" id="vrT3Chip"></span></div>
+        <div class="bar"><div id="vrT3Bar"></div></div>
+        <p class="small muted" id="vrT3Line" style="margin:5px 0 0"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="vr-pace">
+    <h2 data-i18n="vr_pace_title">The pace — last 24 hours, hour by hour</h2>
+    <div id="vrPaceWrap">
+      <svg class="vr-spark" id="vrSpark" viewBox="0 0 720 118" role="img" aria-label="Passes sold per hour over the last 24 hours">
+        <defs>
+          <linearGradient id="vgrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f0d47a"/><stop offset="1" stop-color="#a37f1d"/>
+          </linearGradient>
+        </defs>
+        <g id="vrSparkBars"></g>
+        <line x1="0" y1="110" x2="720" y2="110" stroke="#2a3a6e" stroke-width="1"/>
+      </svg>
+      <div class="vr-axis"><span data-i18n="vr_pace_axis_24">24h ago</span><span data-i18n="vr_pace_axis_12">12h ago</span><span data-i18n="vr_pace_axis_now">now</span></div>
+      <p id="vrPaceProj"></p>
+      <p class="small muted" data-i18n="vr_pace_note">Hourly sales are read from the sale's own events.</p>
+    </div>
+    <p class="muted" id="vrWarmPace" data-i18n="vr_warming" hidden>The event feed is warming up — this appears as the sale's buys are indexed.</p>
+  </section>
+
+  <section id="vr-people">
+    <h2 data-i18n="vr_people_title">Who is moving the score</h2>
+    <div class="vr-cols">
+      <div>
+        <h3 data-i18n="vr_ref_title">Top referrers</h3>
+        <div id="vrRefWrap">
+          <table>
+            <thead><tr><th>#</th><th data-i18n="vr_ref_col_ref">Referrer</th><th data-i18n="vr_ref_col_passes">Passes referred</th><th data-i18n="vr_ref_col_opus">OPUS accrued</th></tr></thead>
+            <tbody id="vrRefBody"></tbody>
+          </table>
+          <p class="small muted" data-i18n="vr_ref_note">Referral OPUS (5,000 per Pass referred) is claimed after graduation, and only if the sale graduates.</p>
+        </div>
+        <p class="muted" id="vrWarmRef" data-i18n="vr_warming" hidden>The event feed is warming up — this appears as the sale's buys are indexed.</p>
+      </div>
+      <div>
+        <h3 data-i18n="vr_buyers_title">Latest buyers</h3>
+        <div id="vrBuyersList"></div>
+        <p class="muted" id="vrWarmBuyers" data-i18n="vr_warming" hidden>The event feed is warming up — this appears as the sale's buys are indexed.</p>
+        <p class="small muted" data-i18n="vr_buyers_note">Buyers only — this room never lists sellers.</p>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <section id="vr-outcomes">
+    <h2 data-i18n="vr_outcomes_title">Two endings — the contract already knows both</h2>
+    <div class="partner-cards">
+      <div class="partner-card vr-outcome win">
+        <h3 data-i18n="vr_win_title">If all 5,000 sell → GRADUATION</h3>
+        <p data-i18n="vr_win_text">At the verdict the sale finalizes as graduated. The pool is seeded — 159,500,000 OPUS + 6,300 USDT on PancakeSwap V2, LP burned — and burn-to-claim opens: Premiere (100% at once) or Encore (50% now, 50% over 60 days, plus the key). The official Pass market opens. Referral and badge bonuses become claimable.</p>
+      </div>
+      <div class="partner-card vr-outcome">
+        <h3 data-i18n="vr_lose_title">If even one Pass is left → 100% REFUNDS</h3>
+        <p data-i18n="vr_lose_text">The sale fails, and that is a designed ending, not a collapse. Every buyer claims a full 100% USDT refund from this same escrow during the 14-day refund window — claiming burns the Pass. No pool is seeded, no OPUS is claimed, and the money never left the contract while the outcome was undecided.</p>
+      </div>
+    </div>
+  </section>
+  <p class="nextstep"><a href="sale.html" data-i18n="vr_next">Buy in the sale →</a></p>
+</main>
+<footer>
+  <div class="inner">
+    <h3 data-i18n="ft_title">Terms, in plain language</h3>
+    <p data-i18n="ft_1">SYMPHONY is not affiliated with Binance or BNB Chain. Participation requires a Binance Agent ID and a wallet on BNB Smart Chain; you need a small amount of BNB for gas and USDT (BSC) for purchases.</p>
+    <p data-i18n="ft_2">Nothing on this site is a promise of profit or return. The OPUS price is set by a public liquidity pool and by the market; it can fall, including below the opening price, and a Pass or OPUS can lose value.</p>
+    <p data-i18n="ft_3">★ Claiming works by burning NFTs, one by one. Burning is permanent and irreversible. Bonus claim windows (Soundcheck, Prelude bonus, Encore choice) last 30 days from graduation; unclaimed bonus shares are burned.</p>
+    <p data-i18n="ft_4">If the sale does not sell out, buyers are refunded 100% of USDT during the 14-day refund window (claiming a refund burns the Pass). Amounts not claimed within their windows stay locked in the contracts.</p>
+    <p data-i18n="ft_5">All SYMPHONY contracts are immutable and open-source, verified on Sourcify. The English version of this site is the authoritative text.</p>
+    <p>SYMPHONY ($OPUS) — Rhapsody No. 1 · BNB Chain</p>
+    <p><a class="xlink" href="https://x.com/symphonyopus" target="_blank" rel="noopener" data-i18n-aria="ft_x_aria" aria-label="SYMPHONY on X — @symphonyopus (opens in a new tab)"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>@symphonyopus</a></p>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script src="config.js"></script>
+<script src="i18n.js"></script>
+<script src="header.js"></script>
+<script src="verdict.js"></script>
+</body>
+</html>

@@ -188,6 +188,37 @@ async function refreshPublic() {
 }
 setInterval(refreshPublic, 60000);
 
+// ---------- homepage sale strip ----------
+// A slim live line directly under the hero, present ONLY while the
+// sale is actually running: the sale address published (7 Dec),
+// now inside [SALE_OPEN_TS, SALE_END_TS), and a totalSold read that
+// actually succeeded through the read pool. Any doubt — no address,
+// outside the window, every endpoint dead — and the strip simply
+// does not exist: the homepage never shows a wrong number.
+async function refreshStrip() {
+  const strip = $("saleStrip");
+  if (!strip) return;
+  if (!deployed(CFG.SALE_ADDRESS) || typeof ethers === "undefined") { strip.hidden = true; return; }
+  const now = Math.floor(Date.now() / 1000);
+  if (now < CFG.SALE_OPEN_TS || now >= CFG.SALE_END_TS) { strip.hidden = true; return; }
+  let sold = null;
+  await window.SymphonyRead.attempt(async (rpc) => {
+    const sale = new ethers.Contract(CFG.SALE_ADDRESS, ["function totalSold() view returns (uint256)"], rpc);
+    sold = Number(await sale.totalSold());
+  });
+  if (sold === null) { strip.hidden = true; return; }
+  const diff = CFG.SALE_END_TS - Math.floor(Date.now() / 1000);
+  setText("saleStripText", T("strip_text", {
+    n: String(sold).replace(/\B(?=(\d{3})+(?!\d))/g, ","),
+    d: Math.floor(diff / 86400),
+    h: Math.floor((diff % 86400) / 3600),
+  }));
+  strip.hidden = false;
+}
+refreshStrip();
+setInterval(refreshStrip, 60000);
+document.addEventListener("symphony-lang-changed", refreshStrip);
+
 // ---------- wallet ----------
 let provider = null;
 let signer = null;

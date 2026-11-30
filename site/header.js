@@ -26,7 +26,7 @@
     { title: "hdr_main", items: [
       ["index.html", "nav_home"], ["profile.html", "nav_profile"], ["prelude.html", "nav_prelude"],
       ["soundcheck.html", "nav_soundcheck"], ["presale.html", "nav_presale"],
-      ["sale.html", "nav_sale"], ["market.html", "nav_market"]] },
+      ["sale.html", "nav_sale"], ["verdict.html", "nav_verdict"], ["market.html", "nav_market"]] },
     { title: "hdr_community", items: [
       ["leaderboard.html", "nav_leaderboard"], ["songbook.html", "nav_songbook"]] },
     { title: "hdr_project", items: [

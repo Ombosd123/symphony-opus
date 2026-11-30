@@ -559,3 +559,10 @@ main section { animation: symphonyRise 0.7s ease both; }
 
 .nextstep { text-align: center; margin-top: 28px; }
 .nextstep a { display: inline-block; padding: 12px 24px; border: 1px solid #f0d47a; border-radius: 999px; color: var(--gold2); font-weight: bold; text-decoration: none; }
+
+/* Homepage sale strip — a slim live line under the hero, shown only
+   while the sale runs (app.js decides; hidden by default). */
+.sale-strip { max-width: 1060px; margin: 0 auto; padding: 0 18px; }
+.sale-strip a { display: flex; flex-wrap: wrap; gap: 4px 14px; justify-content: space-between; align-items: center; background: var(--card); border: 1px solid var(--gold); border-radius: 999px; padding: 10px 20px; color: var(--text); text-decoration: none; font-weight: 600; }
+.sale-strip a:hover { border-color: var(--gold2); }
+.sale-strip .sale-strip-link { color: var(--gold2); white-space: nowrap; }
