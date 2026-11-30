@@ -467,7 +467,7 @@ contract SymphonySale {
         // dibayar, dicetak langsung untuk pembeli. Fail-soft bila
         // belum terikat — pola yang sama dengan bonus badge.
         if (address(vers) != address(0)) {
-            vers.mint(msg.sender, totalPrice * 10);
+            try vers.mint(msg.sender, totalPrice * 10) {} catch {}
         }
         emit PassBought(msg.sender, count, totalPrice, referrer);
     }
@@ -617,7 +617,7 @@ contract SymphonySale {
         // mint (yang akan revert di kontrak kunci), sehingga klaim
         // Encore yang sah tidak pernah gagal karena kunci.
         if (address(scherzoKey) != address(0) && !scherzoKey.hasKey(msg.sender)) {
-            scherzoKey.mintKey(msg.sender);
+            try scherzoKey.mintKey(msg.sender) {} catch {}
         }
         require(opus.transfer(msg.sender, immediate), "SymphonySale: immediate transfer failed");
         _payBadgeBonus(tokenId);
