@@ -207,7 +207,7 @@
       if (!data) return;
       const disp = (x) => (x.name
         ? (x.name.includes(".") ? x.name : x.name + ".ai")
-        : (x.addr ? x.addr.slice(0, 6) + "…" + x.addr.slice(-4) : ""));
+        : "—");
       if (Array.isArray(data.badges)) {
         badgeLines = data.badges.slice(0, 3).map((x) =>
           T("nt_badge", { name: disp(x), badge: BADGE_NAMES[x.badge] || "" }));

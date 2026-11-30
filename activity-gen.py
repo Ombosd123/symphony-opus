@@ -37,7 +37,10 @@ CHUNK = 10000
 CAP = 60
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "site", "activity-data.json")
-NAMES_CACHE = os.path.join(HERE, "agent-names.json")
+# The names cache lives OUTSIDE the repo on purpose (compliance,
+# Binance Agent ID rule): it is an address->name map and must never
+# be committed or published. Generators share it via this path.
+NAMES_CACHE = os.path.join(HERE, "..", "agent-names.json")
 
 TOPIC_BADGE = "0x" + Web3.keccak(text="BadgeMinted(address,uint8,uint256)").hex()
 SEL_HANDLE = Web3.keccak(text="handleOf(address)")[:4].hex()
@@ -123,6 +126,16 @@ def main():
         buys = state.get("buys", [])
     except Exception:
         badges, last, buys = [], START_BLOCK - 1, []
+    # Compliance (Binance Agent ID rule): published rows never carry
+    # wallet addresses — scrub any an older file still holds.
+    for x in badges:
+        x.pop("addr", None)
+    # DESIGN CONSTRAINT for the 7 Dec buys extension (set 1 Dec 2026):
+    # buys rows must NEVER carry full wallet addresses. Unique-buyer
+    # counts are computed here, generator-side, and published as
+    # aggregates; feed rows carry name + amount + time only.
+    # (verdict.js still expects buys[].addr for its unique-buyer Set —
+    # reconcile that when the buys scanner is built on 7 Dec.)
     head = block_number()
     if head <= last:
         print(f"activity-gen: already at head {head}, nothing to scan")
@@ -149,6 +162,7 @@ def main():
     for x in fresh:
         x["name"] = names.get(x["addr"], "")
         del x["log"]
+        del x["addr"]  # internal join key only — never published
     merged = fresh + badges
     merged.sort(key=lambda x: -x["block"])
     state = {"updated": int(time.time()), "lastBlock": head,

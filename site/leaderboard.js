@@ -78,15 +78,9 @@
         rank.textContent = String(i + 1);
         tr.appendChild(rank);
         const player = document.createElement("td");
-        if (r.name) {
-          player.textContent = r.name + ".ai";
-          const sub = document.createElement("span");
-          sub.className = "lbaddr";
-          sub.textContent = shortAddr(r.addr);
-          player.appendChild(sub);
-        } else {
-          player.textContent = shortAddr(r.addr);
-        }
+        // Names + stats only — board rows carry no addresses at
+        // all (compliance, Binance Agent ID rule).
+        player.textContent = r.name ? r.name + ".ai" : "—";
         tr.appendChild(player);
         for (const v of b.cells(r)) {
           const td = document.createElement("td");

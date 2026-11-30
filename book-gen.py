@@ -37,7 +37,10 @@ PRELUDE = "0xeA2FC84d8B87cB8CbCd27bda65761625BB7dB678"
 REGISTRY = "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F"  # SPACE ID Agent ID
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "site", "book-data.json")
-NAMES_CACHE = os.path.join(HERE, "agent-names.json")
+# The names cache lives OUTSIDE the repo on purpose (compliance,
+# Binance Agent ID rule): it is an address->name map and must never
+# be committed or published. Generators share it via this path.
+NAMES_CACHE = os.path.join(HERE, "..", "agent-names.json")
 
 SEL = {
     "count": Web3.keccak(text="count()")[:4].hex(),

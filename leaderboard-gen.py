@@ -30,7 +30,10 @@ REGISTRY = "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F"  # SPACE ID Agent ID
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "site", "leaderboard-data.json")
 LEDGER = os.path.join(HERE, "..", "agents-forward.json")
-NAMES_CACHE = os.path.join(HERE, "agent-names.json")
+# The names cache lives OUTSIDE the repo on purpose (compliance,
+# Binance Agent ID rule): it is an address->name map and must never
+# be committed or published. Generators share it via this path.
+NAMES_CACHE = os.path.join(HERE, "..", "agent-names.json")
 
 SEL = {
     "count": Web3.keccak(text="count()")[:4].hex(),
@@ -240,6 +243,15 @@ def main():
         for r in board:
             if names.get(r["addr"]):
                 r["name"] = names[r["addr"]]
+
+    # Compliance (Binance Agent ID rule): the published file must
+    # never pair a name with a wallet address. Addresses are an
+    # internal join key only — strip them from every board row
+    # before writing, holder/presale included, so those boards are
+    # born clean when they open after the phase-2 deploy.
+    for board in (checkin, referral, holder or [], presale or []):
+        for r in board:
+            r.pop("addr", None)
 
     data = {
         "updated": int(time.time()),

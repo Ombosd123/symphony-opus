@@ -1,3 +1,6 @@
+# Compliance (Binance Agent ID rule): the generators' address->name
+# cache lives outside this repo and must never be committed.
+agent-names.json
 node_modules/
 preview-capture/
 artifacts/
