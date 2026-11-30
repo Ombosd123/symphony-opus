@@ -23,6 +23,7 @@ window.SYMPHONY_CONFIG = {
   PASS_ADDRESS: "", // SymphonyPass
   MARKET_ADDRESS: "", // SymphonyMarket
   MARKET_DEPLOY_BLOCK: 0, // SymphonyMarket deployment block — the Listed-event scan starts here
+  SALE_DEPLOY_BLOCK: 0, // SymphonySale deployment block — the passport's PassBought/PassMinted scans start here (fill after deploy)
   PRELUDE_DEPLOY_BLOCK: 135078488, // PreludeRegistry deployment block — the Registered-event scan starts here
   SOUNDCHECK_DEPLOY_BLOCK: 135078923, // Soundcheck deployment block — the BadgeMinted-event scan starts here
   VERS_ADDRESS: "", // VersToken

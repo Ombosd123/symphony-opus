@@ -1,9 +1,15 @@
 // profile.js — SYMPHONY Identity: the Music Passport page.
 // Page order (locked design): (1) My Passport — the downloadable
-// ivory card, (2) Detail Passport — the full navy document below.
-// The document is NEVER stamped; the red MAESTRO stamp lives only
-// on the card, and only for Opus Magnum holders, carrying a
-// fragment of the holder's own Magnum mint transaction.
+// card, (2) Detail Passport — the full navy document below. The
+// document is NEVER stamped; the red ink stamp lives only on the
+// card. Two classes share the one document design: Prelude
+// registrants (ivory card, Sheet number) and public-sale buyers
+// (slate card, Sale Pass number, anchored on their purchase
+// record in SymphonySale — never on the Pass balance, since
+// Passes burn at claim). The stamp is one ladder for both:
+// MAESTRO (Opus Magnum held) above COMPOSER (ten primary Passes
+// bought in the sale itself), each carrying a fragment of the
+// holder's own qualifying transaction.
 // Read-only: every value comes from public contract views and
 // event logs over the read/log RPC pools. The visitor's wallet is
 // used only to learn its address — this page never asks for a
@@ -17,10 +23,17 @@
   const BADGE_DAYS = [0, 1, 3, 7, 14];
   const STAMP_ROTS = [-7, 4, -3, 5, -5];
   const ERC20_BAL = ["function balanceOf(address) view returns (uint256)"];
+  const SALE_VIEWS = [
+    "function primaryPurchases(address) view returns (uint256)",
+    "function referralAccrued(address) view returns (uint256)",
+  ];
+  const SALE_EVENTS = ["event PassBought(address indexed buyer, uint256 count, uint256 totalPaid, address referrer)"];
+  const PASS_EVENTS = ["event PassMinted(address indexed to, uint256 tokenId, uint8 tier, uint256 paid)"];
   const HANDLE_OF = ["function handleOf(address) view returns (string)"];
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const PRELUDE_DEPLOY = Number(CFG.PRELUDE_DEPLOY_BLOCK) || 135078488;
   const SOUNDCHECK_DEPLOY = Number(CFG.SOUNDCHECK_DEPLOY_BLOCK) || 135078923;
+  const SALE_DEPLOY = Number(CFG.SALE_DEPLOY_BLOCK) || 0;
 
   let account = null;
   let lastData = null; // cached reads, re-rendered on language change
@@ -175,6 +188,48 @@
     return null;
   }
 
+  // Collect-ALL variant of the scan above, for event series the
+  // page must sum or order (the sale purchase record). Same
+  // backward adaptive chunks per endpoint; stopWhen(collected)
+  // ends the walk early once the caller has everything it needs
+  // (e.g. the bought counts reach the primaryPurchases total).
+  // Returns { evs, provider } from the endpoint that served, or
+  // null when no endpoint could serve the range.
+  async function scanUserEvents(address, abi, makeFilter, fromBlock, stopWhen) {
+    for (const ep of logProviders) {
+      const contract = logContract(address, abi, ep.url);
+      let head;
+      try { head = await contract.runner.provider.getBlockNumber(); }
+      catch (e) { continue; }
+      if (head < fromBlock) return { evs: [], provider: contract.runner.provider };
+      let chunk = 500000;
+      let cursor = head;
+      let failed = false;
+      const collected = [];
+      while (cursor >= fromBlock) {
+        const start = Math.max(fromBlock, cursor - chunk + 1);
+        let evs = null;
+        for (let attempt = 0; attempt < 2 && evs === null; attempt++) {
+          try { evs = await contract.queryFilter(makeFilter(contract), start, cursor); }
+          catch (e) { if (attempt === 0) await sleepMs(500); }
+        }
+        if (evs === null) {
+          if (chunk > 5000) { chunk = Math.max(5000, Math.floor(chunk / 5)); continue; }
+          failed = true; break;
+        }
+        for (const e of evs) collected.push(e);
+        if (stopWhen && stopWhen(collected)) return { evs: collected, provider: contract.runner.provider };
+        cursor = start - 1;
+      }
+      if (!failed) return { evs: collected, provider: contract.runner.provider };
+    }
+    return null;
+  }
+  const cmpEv = (a, b) =>
+    (a.blockNumber - b.blockNumber) ||
+    ((a.transactionIndex || 0) - (b.transactionIndex || 0)) ||
+    ((a.index || 0) - (b.index || 0));
+
   async function loadSongbook(passNo) {
     try {
       const res = await fetch("book-data.json", { cache: "no-store" });
@@ -240,6 +295,19 @@
         d.magnum = await sc.hasMagnum(account);
         scOk = true;
       } catch (e) { d.total = 0; d.streak = 0; d.checkedToday = false; }
+      // The sale's purchase record — the public passport's anchor
+      // and the COMPOSER rung of the stamp ladder. Read only when
+      // the sale address is configured; while it is empty this
+      // branch stays completely dormant and invisible.
+      d.primaryCount = 0;
+      d.refAccrued = null;
+      if (CFG.SALE_ADDRESS) {
+        try {
+          const sale = new ethers.Contract(CFG.SALE_ADDRESS, SALE_VIEWS, p);
+          d.primaryCount = Number(await sale.primaryPurchases(account));
+          try { d.refAccrued = await sale.referralAccrued(account); } catch (e) { d.refAccrued = null; }
+        } catch (e) { d.primaryCount = 0; }
+      }
       // Phase-2 values the passport shows: Symphony Passes held
       // (the record's sale line) and the VERS ribbon balance. Each
       // appears only when its contract address is configured.
@@ -268,8 +336,10 @@
     }
     // Enrichment reads — each degrades on its own, never the page:
     // the Songbook line (book-data.json, by Sheet number), the
-    // joined date (the holder's Registered event), and — only for
-    // Magnum holders — the Magnum mint transaction for the stamp.
+    // joined date (the holder's Registered event), the Magnum
+    // mint transaction (the MAESTRO stamp, for BOTH classes —
+    // Soundcheck is open to every member), and the sale purchase
+    // record (the public passport + the COMPOSER stamp).
     if (d.registered && d.passNo) {
       d.songbook = await loadSongbook(d.passNo);
       try {
@@ -281,15 +351,58 @@
           if (blk) d.joinedTs = Number(blk.timestamp);
         }
       } catch (e) { /* joined date stays "—" */ }
-      if (d.magnum) {
+    }
+    if (d.magnum) {
+      try {
+        const mint = await scanUserEvent(
+          CFG.SOUNDCHECK_ADDRESS, ABI.Soundcheck,
+          (c) => c.filters.BadgeMinted(account, 5), SOUNDCHECK_DEPLOY);
+        if (mint) d.magnumTx = mint.ev.transactionHash;
+      } catch (e) { /* the stamp still lands, without its TX line */ }
+    }
+    if (CFG.SALE_ADDRESS && (d.primaryCount || 0) > 0) {
+      // PassBought is the purchase record: per-buy counts and tx
+      // hashes — the cumulative total, and the purchase where it
+      // first reaches ten (the COMPOSER qualifying transaction).
+      try {
+        const buys = await scanUserEvents(
+          CFG.SALE_ADDRESS, SALE_EVENTS,
+          (c) => c.filters.PassBought(account), SALE_DEPLOY,
+          (evs) => evs.reduce((a, e) => a + Number(e.args.count), 0) >= d.primaryCount);
+        if (buys && buys.evs.length) {
+          const chrono = buys.evs.slice().sort(cmpEv);
+          let run = 0;
+          for (const e of chrono) {
+            run += Number(e.args.count);
+            if (run >= 10) { d.compTx = e.transactionHash; break; }
+          }
+        }
+      } catch (e) { /* the COMPOSER stamp degrades to no TX line */ }
+      // PassBought carries no tokenIds, so the first Pass number
+      // and the first purchase date come from the matching
+      // PassMinted events on SymphonyPass (primary mints only —
+      // market transfers never mint).
+      if (CFG.PASS_ADDRESS) {
         try {
-          const mint = await scanUserEvent(
-            CFG.SOUNDCHECK_ADDRESS, ABI.Soundcheck,
-            (c) => c.filters.BadgeMinted(account, 5), SOUNDCHECK_DEPLOY);
-          if (mint) d.magnumTx = mint.ev.transactionHash;
-        } catch (e) { /* the stamp still lands, without its TX line */ }
+          const mints = await scanUserEvents(
+            CFG.PASS_ADDRESS, PASS_EVENTS,
+            (c) => c.filters.PassMinted(account), SALE_DEPLOY,
+            (evs) => evs.length >= d.primaryCount);
+          if (mints && mints.evs.length) {
+            let first = mints.evs[0];
+            for (const e of mints.evs) if (e.args.tokenId < first.args.tokenId) first = e;
+            d.saleFirstId = Number(first.args.tokenId);
+            try {
+              const blk = await mints.provider.getBlock(first.blockNumber);
+              if (blk) d.saleJoinedTs = Number(blk.timestamp);
+            } catch (e) { /* joined date stays "—" */ }
+          }
+        } catch (e) { /* number/date stay "—"; the passport still issues */ }
       }
     }
+    d.passportClass = d.registered ? "prelude"
+      : (CFG.SALE_ADDRESS && (d.primaryCount || 0) > 0 ? "public" : null);
+    d.issued = !!d.passportClass;
     lastData = d;
     setText("profNote", "");
     render();
@@ -310,28 +423,54 @@
     return div;
   }
 
+  // The unified stamp ladder (both passport classes): MAESTRO
+  // for a completed fourteen-day score, else COMPOSER for a full
+  // primary score — ten Passes bought in the sale itself (market
+  // purchases never counted). The higher rank is the one struck.
+  function stampRank(d) {
+    if (d.magnum) return { word: "MAESTRO", tx: d.magnumTx };
+    if ((d.primaryCount || 0) >= 10) return { word: "COMPOSER", tx: d.compTx };
+    return null;
+  }
+
   function renderCard(d, notes) {
-    const on = !!d.registered;
+    const on = !!d.issued;
     show("ppCardWrap", on);
     if (!on) return;
+    const pub = d.passportClass === "public";
+    const card = $("ppCard");
+    if (card) card.classList.toggle("slate", pub);
     setText("ppCardName", displayName(d));
-    setText("ppCardSheet", d.passNo ? T("pp_card_no", { n: d.passNo }) : "—");
-    setText("ppCardJoined", d.joinedTs ? fmtDate(d.joinedTs) : "—");
+    const status = $("ppCardStatus");
+    if (status) {
+      status.hidden = !pub;
+      if (pub) status.textContent = T("pp_chip_public");
+    }
+    setText("ppCardSheetK", pub ? T("pp_card_salepass") : T("pp_card_sheet"));
+    setText("ppCardSheet", pub
+      ? (d.saleFirstId ? T("pp_card_no", { n: d.saleFirstId }) : "—")
+      : (d.passNo ? T("pp_card_no", { n: d.passNo }) : "—"));
+    const joinedTs = pub ? d.saleJoinedTs : d.joinedTs;
+    setText("ppCardJoined", joinedTs ? fmtDate(joinedTs) : "—");
     const staff = $("ppCardStaff");
     if (staff) staff.innerHTML = notes ? cardStaffSvg(notes) : "";
+    const rank = stampRank(d);
     const stamp = $("ppCardStamp");
     if (stamp) {
-      stamp.hidden = !d.magnum;
-      if (d.magnum) {
+      stamp.hidden = !rank;
+      if (rank) {
+        setText("ppCardWord", rank.word);
         const txEl = $("ppCardTx");
-        const frag = txFragment(d.magnumTx);
+        const frag = txFragment(rank.tx);
         if (txEl) {
           txEl.textContent = frag ? "TX " + frag : "";
           txEl.style.display = frag ? "" : "none";
         }
       }
     }
-    setText("ppCardStampNote", d.magnum ? T("pp_card_stamp") : T("pp_card_nostamp"));
+    setText("ppCardStampNote", rank
+      ? (rank.word === "MAESTRO" ? T("pp_card_stamp") : T("pp_card_stamp_composer"))
+      : (pub ? T("pp_card_nostamp_public") : T("pp_card_nostamp")));
   }
 
   function render() {
@@ -341,16 +480,21 @@
     renderCard(d, notes);
     show("ppDetailH", true);
     show("ppDoc", true);
-    const issued = !!d.registered;
+    const issued = !!d.issued;
+    const pub = d.passportClass === "public";
     // Cover
     const chip = $("ppChip");
     if (chip) {
-      chip.textContent = issued ? T("pp_chip_member") : T("pp_chip_pre");
+      chip.textContent = issued
+        ? (pub ? T("pp_chip_public") : T("pp_chip_member"))
+        : T("pp_chip_pre");
       chip.className = issued ? "chip paid" : "chip verdict";
     }
-    setText("ppCoverNo", issued && d.passNo
-      ? T("pp_cover_no", { n: d.passNo })
-      : T("pp_cover_no_none"));
+    setText("ppCoverNo", !issued
+      ? T("pp_cover_no_none")
+      : pub
+        ? (d.saleFirstId ? T("pp_cover_no", { n: d.saleFirstId }) : T("pp_cover_no_none"))
+        : (d.passNo ? T("pp_cover_no", { n: d.passNo }) : T("pp_cover_no_none")));
     // Melody — derived from the viewer's OWN address (public recipe).
     const staff = $("ppStaff");
     if (staff) staff.innerHTML = notes ? staffSvg(notes) : "";
@@ -358,11 +502,21 @@
     refreshPlayLabel();
     // Identity fields
     setText("ppFName", displayName(d));
-    setText("ppFSheet", issued && d.passNo ? T("sb_sheet_of", { n: d.passNo }) : "—");
-    setText("ppFPass", issued && d.passNo ? T("pp_pass_val", { n: d.passNo }) : "—");
-    setText("ppFStatus", !issued
-      ? T("pp_status_no")
-      : (d.hasPass ? T("pp_status_reg") : T("pp_status_held_no")));
+    if (pub) {
+      setText("ppFSheetK", T("pp_f_salepass"));
+      setText("ppFSheet", d.saleFirstId ? T("pp_salepass_val", { n: d.saleFirstId }) : "—");
+      setText("ppFPassK", T("pp_f_bought"));
+      setText("ppFPass", String(d.primaryCount || 0));
+      setText("ppFStatus", T("pp_status_public"));
+    } else {
+      setText("ppFSheetK", T("pp_f_sheet"));
+      setText("ppFSheet", issued && d.passNo ? T("sb_sheet_of", { n: d.passNo }) : "—");
+      setText("ppFPassK", T("pp_f_pass"));
+      setText("ppFPass", issued && d.passNo ? T("pp_pass_val", { n: d.passNo }) : "—");
+      setText("ppFStatus", !issued
+        ? T("pp_status_no")
+        : (d.hasPass ? T("pp_status_reg") : T("pp_status_held_no")));
+    }
     // Pre-issue vs full document
     show("ppJoin", !issued);
     show("ppFull", issued);
@@ -371,9 +525,18 @@
     setText("ppTotal", String(d.total));
     setText("ppStreak", String(d.streak));
     setText("ppToday", d.checkedToday ? T("prof_today_done") : T("prof_today_pending"));
-    setText("ppRefs", d.refs === null || d.refs === undefined ? "—" : String(d.refs));
+    if (pub) {
+      // Sale referrals: referralAccrued is OPUS at 5,000 per Pass
+      // referred — the row reads as Passes referred.
+      setText("ppRefs", d.refAccrued !== null && d.refAccrued !== undefined
+        ? String(d.refAccrued / (5000n * 10n ** 18n)) : "—");
+    } else {
+      setText("ppRefs", d.refs === null || d.refs === undefined ? "—" : String(d.refs));
+    }
     const s = d.sale || {};
-    setText("ppSalePasses", s.passHeld !== undefined ? String(s.passHeld) : T("pp_sale_none"));
+    setText("ppSalePasses", pub
+      ? String(d.primaryCount || 0)
+      : (s.passHeld !== undefined ? String(s.passHeld) : T("pp_sale_none")));
     let nextTxt = "";
     for (let t = 1; t <= 4; t++) {
       if (!d.badges[t]) { nextTxt = T("prof_next", { name: BADGE_NAMES[t], d: BADGE_DAYS[t] }); break; }
@@ -399,13 +562,22 @@
       setText("ppVersAmt", "—");
       setText("ppVersText", T("pp_vers_note"));
     }
-    // Songbook line — from book-data.json by Sheet number
+    // Songbook line — Prelude members only; a public member gets
+    // the honest replacement line instead (no Songbook button).
     const sb = $("ppSongbook");
     if (sb) {
-      const hasSheet = issued && d.passNo > 0;
-      sb.hidden = !hasSheet;
-      if (hasSheet && d.songbook) {
-        setText("ppSongbookLine", T("pp_songbook", { p: d.songbook.page, n: d.songbook.sheet }));
+      const sbBtn = $("ppSongbookBtn");
+      if (pub) {
+        sb.hidden = false;
+        setText("ppSongbookLine", T("pp_songbook_public"));
+        if (sbBtn) sbBtn.style.display = "none"; // .pp-btn sets display, so [hidden] alone would not hide it
+      } else {
+        if (sbBtn) sbBtn.style.display = "";
+        const hasSheet = issued && d.passNo > 0;
+        sb.hidden = !hasSheet;
+        if (hasSheet && d.songbook) {
+          setText("ppSongbookLine", T("pp_songbook", { p: d.songbook.page, n: d.songbook.sheet }));
+        }
       }
     }
   }
@@ -414,19 +586,25 @@
   // live reads at click time. NO wallet address is ever drawn. ----
   function drawCardCanvas(d, notes) {
     const W = 1200, H = 750;
+    const pub = d.passportClass === "public";
+    // One locked card, two papers: ivory for the Prelude class,
+    // slate-blue for the public class.
+    const PAL = pub
+      ? { g0: "#d6dfea", g1: "#c7d3e0", g2: "#b9c9da", gold: "#926c20", name: "#1c2434", val: "#1c2434", foot: "#5e6a7c", frameIn: "rgba(28,36,52,0.55)" }
+      : { g0: "#f8f3e4", g1: "#f6f0e2", g2: "#f2ead3", gold: "#97834f", name: "#241f14", val: "#26221a", foot: "#7d6c42", frameIn: "rgba(38,34,26,0.55)" };
     const cv = document.createElement("canvas");
     cv.width = W; cv.height = H;
     const ctx = cv.getContext("2d");
     const grad = ctx.createLinearGradient(0, 0, W * 0.4, H);
-    grad.addColorStop(0, "#f8f3e4"); grad.addColorStop(0.6, "#f6f0e2"); grad.addColorStop(1, "#f2ead3");
+    grad.addColorStop(0, PAL.g0); grad.addColorStop(0.6, PAL.g1); grad.addColorStop(1, PAL.g2);
     ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
     ctx.strokeStyle = "rgba(150,116,40,0.8)"; ctx.lineWidth = 1.5;
     ctx.strokeRect(10, 10, W - 20, H - 20);
-    ctx.strokeStyle = "rgba(38,34,26,0.55)"; ctx.lineWidth = 1;
+    ctx.strokeStyle = PAL.frameIn; ctx.lineWidth = 1;
     ctx.strokeRect(15, 15, W - 30, H - 30);
     const setLS = (px) => { try { ctx.letterSpacing = px + "px"; } catch (e) {} };
     // Header
-    ctx.fillStyle = "#97834f"; ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = PAL.gold; ctx.textBaseline = "alphabetic";
     ctx.font = "700 20px system-ui, sans-serif"; setLS(5);
     ctx.textAlign = "left"; ctx.fillText("SYMPHONY IDENTITY", 74, 96);
     ctx.font = "400 16px system-ui, sans-serif"; setLS(3);
@@ -439,17 +617,30 @@
       ctx.font = namePx + "px Georgia, 'Times New Roman', serif";
       namePx -= 4;
     } while (ctx.measureText(name).width > W - 148 && namePx > 24);
-    ctx.fillStyle = "#241f14";
+    ctx.fillStyle = PAL.name;
     ctx.fillText(name, 74, 196);
+    // The public card carries its class under the name.
+    if (pub) {
+      ctx.font = "700 17px system-ui, sans-serif"; setLS(4);
+      ctx.fillStyle = PAL.gold;
+      ctx.fillText(T("pp_chip_public"), 74, 228);
+      setLS(0);
+    }
     // Fields
+    const fLabelY = pub ? 264 : 244;
     const field = (x, label, value) => {
       ctx.font = "600 15px system-ui, sans-serif"; setLS(2);
-      ctx.fillStyle = "#97834f"; ctx.fillText(label.toUpperCase(), x, 244);
+      ctx.fillStyle = PAL.gold; ctx.fillText(label.toUpperCase(), x, fLabelY);
       ctx.font = "600 28px system-ui, sans-serif"; setLS(0);
-      ctx.fillStyle = "#26221a"; ctx.fillText(value, x, 282);
+      ctx.fillStyle = PAL.val; ctx.fillText(value, x, fLabelY + 38);
     };
-    field(74, T("pp_card_sheet"), d.passNo ? T("pp_card_no", { n: d.passNo }) : "—");
-    field(480, T("pp_card_joined"), d.joinedTs ? fmtDate(d.joinedTs) : "—");
+    if (pub) {
+      field(74, T("pp_card_salepass"), d.saleFirstId ? T("pp_card_no", { n: d.saleFirstId }) : "—");
+      field(480, T("pp_card_joined"), d.saleJoinedTs ? fmtDate(d.saleJoinedTs) : "—");
+    } else {
+      field(74, T("pp_card_sheet"), d.passNo ? T("pp_card_no", { n: d.passNo }) : "—");
+      field(480, T("pp_card_joined"), d.joinedTs ? fmtDate(d.joinedTs) : "—");
+    }
     // Staff — the card SVG geometry, scaled to the canvas
     if (notes) {
       const x0 = 74, y0 = 392, scale = (W - 148) / 1040;
@@ -500,16 +691,17 @@
     ctx.strokeStyle = "rgba(150,116,40,0.5)"; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(74, 664); ctx.lineTo(W - 74, 664); ctx.stroke();
     ctx.font = "400 16px system-ui, sans-serif"; setLS(2.5);
-    ctx.fillStyle = "#7d6c42";
+    ctx.fillStyle = PAL.foot;
     ctx.textAlign = "left"; ctx.fillText("symphony-opus.pages.dev", 74, 700);
     ctx.textAlign = "right"; ctx.fillText("BNB SMART CHAIN", W - 74, 700);
     setLS(0);
-    // The MAESTRO stamp — Magnum holders only, card only.
-    if (d.magnum) drawStamp(ctx, d);
+    // The ink stamp — the ladder's highest rank, card only.
+    const rank = stampRank(d);
+    if (rank) drawStamp(ctx, rank);
     return cv;
   }
 
-  function drawStamp(ctx, d) {
+  function drawStamp(ctx, rank) {
     const cx = 985, cy = 118, w = 308, h = 108;
     // deterministic jitter (seeded) — the raw, hand-pressed edge
     let seed = 7;
@@ -539,8 +731,8 @@
     ctx.textAlign = "center";
     try { ctx.letterSpacing = "6px"; } catch (e) {}
     ctx.font = "800 38px system-ui, sans-serif";
-    const frag = txFragment(d.magnumTx);
-    ctx.fillText("MAESTRO", cx, cy + (frag ? 2 : 13));
+    const frag = txFragment(rank.tx);
+    ctx.fillText(rank.word, cx, cy + (frag ? 2 : 13));
     if (frag) {
       try { ctx.letterSpacing = "0.5px"; } catch (e) {}
       ctx.font = "15px ui-monospace, Menlo, Consolas, monospace";
@@ -555,7 +747,7 @@
     btn.disabled = true;
     try {
       await load(); // fresh live reads at click time
-      if (lastData && lastData.registered) {
+      if (lastData && lastData.issued) {
         const notes = window.SymphonyMelody ? window.SymphonyMelody.deriveMelody(account) : null;
         const cv = drawCardCanvas(lastData, notes);
         const blob = await new Promise((r) => cv.toBlob(r, "image/png"));

@@ -54,15 +54,16 @@
       <h3 data-i18n="pp_card_title">My Passport — the card</h3>
       <p class="muted" data-i18n="pp_card_text">The passport as a card you can download and carry. It is rendered from the same live contract reads as the document below — and it never carries your wallet address.</p>
       <div class="wp-card" id="ppCard">
-        <div class="wp-maestro" id="ppCardStamp" hidden aria-hidden="true"><div class="wp-maestro-in"><div class="wp-maestro-word">MAESTRO</div><div class="wp-maestro-tx" id="ppCardTx"></div></div></div>
+        <div class="wp-maestro" id="ppCardStamp" hidden aria-hidden="true"><div class="wp-maestro-in"><div class="wp-maestro-word" id="ppCardWord">MAESTRO</div><div class="wp-maestro-tx" id="ppCardTx"></div></div></div>
         <div class="wp-card-in">
           <div class="wp-card-head">
             <span class="l">SYMPHONY IDENTITY</span>
             <span class="r">MUSIC PASSPORT · RHAPSODY No. 1</span>
           </div>
           <div class="wp-card-name" id="ppCardName">—</div>
+          <div class="wp-card-status" id="ppCardStatus" hidden></div>
           <div class="wp-card-fields">
-            <div><div class="k" data-i18n="pp_card_sheet">Sheet / Prelude Pass</div><div class="v" id="ppCardSheet">—</div></div>
+            <div><div class="k" id="ppCardSheetK">Sheet / Prelude Pass</div><div class="v" id="ppCardSheet">—</div></div>
             <div><div class="k" data-i18n="pp_card_joined">Joined</div><div class="v" id="ppCardJoined">—</div></div>
           </div>
           <div class="wp-card-staff" id="ppCardStaff"></div>
@@ -107,8 +108,8 @@
 
       <div class="pp-fields">
         <div class="pp-field"><div class="k" data-i18n="pp_f_agentid">Agent ID</div><div class="v" id="ppFName">—</div></div>
-        <div class="pp-field"><div class="k" data-i18n="pp_f_sheet">Songbook sheet</div><div class="v" id="ppFSheet">—</div></div>
-        <div class="pp-field"><div class="k" data-i18n="pp_f_pass">Prelude Pass</div><div class="v" id="ppFPass">—</div></div>
+        <div class="pp-field"><div class="k" id="ppFSheetK">Songbook sheet</div><div class="v" id="ppFSheet">—</div></div>
+        <div class="pp-field"><div class="k" id="ppFPassK">Prelude Pass</div><div class="v" id="ppFPass">—</div></div>
         <div class="pp-field"><div class="k" data-i18n="pp_f_status">Status</div><div class="v" id="ppFStatus">—</div></div>
         <div class="pp-field"><div class="k" data-i18n="pp_f_network">Network</div><div class="v">BNB Smart Chain</div></div>
       </div>
@@ -144,7 +145,7 @@
 
         <div class="pp-songbook" id="ppSongbook">
           <p id="ppSongbookLine"></p>
-          <a class="pp-btn" href="songbook.html" data-i18n="pp_songbook_btn">Open the Songbook</a>
+          <a class="pp-btn" id="ppSongbookBtn" href="songbook.html" data-i18n="pp_songbook_btn">Open the Songbook</a>
         </div>
       </div>
 

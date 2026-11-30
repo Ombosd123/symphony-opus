@@ -708,6 +708,26 @@ main section { animation: symphonyRise 0.7s ease both; }
 .wp-dl-btn .pp-btn { border: none; cursor: pointer; font-size: 15px; font-family: inherit; }
 .wp-dl-btn .pp-btn[disabled] { opacity: 0.55; cursor: wait; }
 
+/* The PUBLIC passport card: the same locked card on slate-blue
+   score paper (the public class), issued from the wallet's
+   primary purchase record in the sale. Only the paper and ink
+   tones change — layout, frame and typography are identical. */
+.wp-card.slate {
+  background: linear-gradient(165deg, #d6dfea 0%, #c7d3e0 60%, #b9c9da 100%);
+  color: #1c2434;
+}
+.wp-card.slate .wp-card-head .l { color: #926c20; }
+.wp-card.slate .wp-card-head .r { color: #5e6a7c; }
+.wp-card.slate .wp-card-name { color: #1c2434; }
+.wp-card.slate .wp-card-fields .k { color: #926c20; }
+.wp-card.slate .wp-card-fields .v { color: #1c2434; }
+.wp-card.slate .wp-card-foot { border-top-color: rgba(146, 108, 32, 0.5); color: #5e6a7c; }
+.wp-card-status {
+  margin-top: 0.6%;
+  font-size: clamp(8px, 1.5vw, 11.5px); letter-spacing: 3px; font-weight: 700;
+  color: #926c20; text-transform: uppercase;
+}
+
 /* ---- The MAESTRO stamp: raw red ink, on the card alone ---- */
 .wp-maestro {
   position: absolute; top: 6.5%; right: 5%; z-index: 6;
