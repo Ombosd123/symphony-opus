@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Songbook — SYMPHONY ($OPUS)</title>
-<meta name="description" content="The SYMPHONY Songbook — every Prelude registrant is one sheet in this book. Each sheet's melody is derived from its owner's address by the public recipe; press play and hear the orchestra assemble.">
+<meta name="description" content="The SYMPHONY Songbook — a gallery of the community's compositions. Every Prelude registrant is one line in this book, credited by their Agent ID name; press play and hear the orchestra assemble.">
 <link rel="icon" type="image/png" href="assets/logo.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Songbook — SYMPHONY ($OPUS)">
-<meta property="og:description" content="Every registrant is one sheet in this book — 8 notes each, derived from their own address. No one plays a symphony alone.">
+<meta property="og:description" content="Every registrant is one line in this book — their own 8-note composition, credited by name. No one plays a symphony alone.">
 <meta property="og:image" content="https://symphony-opus.pages.dev/assets/intro-poster.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
@@ -35,13 +35,16 @@
 <main>
   <section>
     <h2 data-i18n="sb_title">The Songbook</h2>
-    <p class="muted" data-i18n="sb_intro">Every registrant is one sheet in this book. Each melody is derived from its owner's address by the public recipe — recompute it anywhere, or press play and hear the orchestra assemble, one sheet at a time.</p>
+    <p class="muted" data-i18n="sb_intro">Every composer is one line in this book — a gallery of the community's own compositions, each melody computed by the public recipe. Press play and hear the orchestra assemble, line by line.</p>
     <p><strong id="sbCount"></strong></p>
     <div class="sb-one">
       <button id="sbPlayAllBtn" type="button">▶ Play the One Song</button>
       <p class="sb-one-status" id="sbOneStatus"></p>
     </div>
-    <input id="sbSearch" type="search" data-i18n-ph="sb_search_ph" placeholder="Search by name or sheet number…" autocomplete="off">
+    <div class="sb-jump">
+      <input id="sbJump" type="text" inputmode="numeric" data-i18n-ph="sb_jump_ph" placeholder="Jump to sheet number…" autocomplete="off">
+      <button id="sbJumpBtn" type="button" data-i18n="sb_jump">Go to sheet</button>
+    </div>
     <div id="sbBook"></div>
     <div id="sbPager" class="sb-pager" hidden>
       <button id="sbPrev" type="button" data-i18n="sb_prev">‹ Previous page</button>
@@ -49,7 +52,7 @@
       <button id="sbNext" type="button" data-i18n="sb_next">Next page ›</button>
     </div>
     <p class="muted" id="sbEmpty" data-i18n="sb_empty" hidden>The book is still empty.</p>
-    <p class="muted" id="sbNotFound" data-i18n="sb_notfound" hidden>No sheet matches that search.</p>
+    <p class="muted" id="sbNotFound" data-i18n="sb_notfound" hidden>No sheet with that number.</p>
     <p class="muted" id="sbError" data-i18n="sb_load_error" hidden>The book could not be loaded — please try again shortly.</p>
     <p class="small muted" data-i18n="sb_note">Sheets are read from the PreludeRegistry; the book grows with every registration and refreshes periodically.</p>
   </section>

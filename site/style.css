@@ -495,7 +495,8 @@ main section { animation: symphonyRise 0.7s ease both; }
 #presaleWidget { margin-top: 14px; }
 
 /* --- Songbook --- */
-#sbSearch { width: 100%; max-width: 420px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg2); color: var(--text); }
+.sb-jump { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+#sbJump { width: 100%; max-width: 300px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg2); color: var(--text); }
 .book-page { background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px 8px; margin-top: 18px; }
 .line { display: flex; gap: 16px; align-items: flex-start; padding: 10px 0 14px; border-bottom: 1px dashed rgba(61, 79, 138, .45); }
 .line:last-child { border-bottom: none; }

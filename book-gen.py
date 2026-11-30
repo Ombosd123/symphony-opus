@@ -1,19 +1,32 @@
 #!/usr/bin/env python3
 """book-gen.py — builds site/book-data.json for the Songbook page.
 
-Every Prelude registrant is one sheet in the book: tokenId (the sheet
-number), owner address, and the Agent ID handle. The melody itself is
-NOT stored — the page derives it in the browser from the address with
-the canonical recipe (site/melody.js), so the book can never disagree
-with the chain or with a visitor's own melody card.
+The Songbook is a GALLERY of the community's compositions: every
+Prelude registrant is one line in the book — their Agent ID handle
+(the composer credit), their sheet number, and their melody. The
+melody is computed HERE, in the generator, from the registrant's
+address with the canonical public recipe (keccak-256 of the 20
+address bytes; note i = SCALE[b[i] mod 10]; rhythm from b[8+i]:
+odd byte = 1 beat, even byte = 0.5 beat; 1 beat = 0.45 s) — the
+same recipe site/melody.js implements, cross-verified note-for-note
+and beat-for-beat against it.
+
+ADDRESSES ARE NEVER PUBLISHED. Owner addresses are read from the
+chain only to resolve handles and compute melodies; the output
+carries {id, name, notes, beats} per sheet and nothing else, so the
+book can never be used as a name-to-wallet lookup.
 
 Method mirrors leaderboard-gen.py: count() + ownerOf(1..count) via
 batched eth_call on bsc-dataseed (chunks of 10, single-call fallback),
 handles via the registry's handleOf() with the shared agent-names.json
-cache. Safe to re-run any time.
+cache. The generator HARD-FAILS (exit 1, previous book-data.json left
+untouched) if any sheet's owner read or handle cannot be resolved
+after a retry — a published sheet always has a name and a melody.
+Safe to re-run any time.
 """
 import json
 import os
+import sys
 import time
 
 import requests
@@ -31,6 +44,19 @@ SEL = {
     "ownerOf": Web3.keccak(text="ownerOf(uint256)")[:4].hex(),
     "handleOf": Web3.keccak(text="handleOf(address)")[:4].hex(),
 }
+
+# The canonical melody recipe (locked 2026-11-22, mirrors melody.js).
+SCALE = ["C4", "D4", "E4", "G4", "A4", "C5", "D5", "E5", "G5", "A5"]
+
+
+def melody_of(addr):
+    """(notes, beats) for an address, per the public recipe."""
+    raw = bytes.fromhex(addr[2:])
+    assert len(raw) == 20
+    b = Web3.keccak(raw)
+    notes = [SCALE[b[i] % 10] for i in range(8)]
+    beats = [1 if b[8 + i] % 2 == 1 else 0.5 for i in range(8)]
+    return notes, beats
 
 
 def enc_addr(a):
@@ -122,22 +148,38 @@ def main():
     count = to_int(batch_call([(PRELUDE, SEL["count"])])[0])
     print(f"registrants (count): {count}")
     owners_raw = batch_call([(PRELUDE, SEL["ownerOf"] + enc_uint(i)) for i in range(1, count + 1)])
+    # Retry any failed owner reads once; a sheet without an owner has
+    # no melody and no composer — never publish a partial book.
+    missing = [i for i, h in enumerate(owners_raw, start=1) if not to_addr(h)]
+    if missing:
+        print(f"ownerOf: retrying {len(missing)} failed reads: {missing[:10]}")
+        retry = batch_call([(PRELUDE, SEL["ownerOf"] + enc_uint(i)) for i in missing])
+        for i, h in zip(missing, retry):
+            owners_raw[i - 1] = h
+        missing = [i for i, h in enumerate(owners_raw, start=1) if not to_addr(h)]
+    if missing:
+        print(f"ERROR: ownerOf unresolved for sheets {missing[:10]} — book NOT updated", file=sys.stderr)
+        sys.exit(1)
+    owners = {i: to_addr(h) for i, h in enumerate(owners_raw, start=1)}
+
+    names = resolve_names(sorted(set(owners.values())))
+    unnamed = [a for a in set(owners.values()) if not names.get(a)]
+    if unnamed:
+        print(f"names: retrying {len(unnamed)} unresolved handles")
+        names = resolve_names(sorted(unnamed))
+        unnamed = [a for a in set(owners.values()) if not names.get(a)]
+    if unnamed:
+        print(f"ERROR: handleOf unresolved for {len(unnamed)} addresses — book NOT updated", file=sys.stderr)
+        sys.exit(1)
+
     sheets = []
-    for i, h in enumerate(owners_raw, start=1):
-        a = to_addr(h)
-        if a:
-            sheets.append({"id": i, "addr": a})
-    names = resolve_names(sorted({s["addr"] for s in sheets}))
-    named = 0
-    for s in sheets:
-        n = names.get(s["addr"], "")
-        s["name"] = n
-        if n:
-            named += 1
+    for i in range(1, count + 1):
+        notes, beats = melody_of(owners[i])
+        sheets.append({"id": i, "name": names[owners[i]], "notes": notes, "beats": beats})
     data = {"updated": int(time.time()), "count": len(sheets), "sheets": sheets}
     with open(OUT, "w") as f:
         json.dump(data, f, separators=(",", ":"))
-    print(f"book-data.json: {len(sheets)} sheets, {named} named -> {OUT}")
+    print(f"book-data.json: {len(sheets)} sheets (id, name, notes, beats — no addresses) -> {OUT}")
 
 
 if __name__ == "__main__":
