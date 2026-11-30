@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof Wall — SYMPHONY ($OPUS)</title>
+<meta name="description" content="The SYMPHONY Proof Wall: the refund promise as live, checkable numbers. The TreasuryVault balance and claimer, the sale escrow balance against its exact refund obligation, and the presale escrow — all read from the contracts as the page loads.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Proof Wall — SYMPHONY ($OPUS)">
+<meta property="og:description" content="Do not trust the refund promise — read it. Live escrow balances and the exact refund obligation, read from the contracts as the page loads.">
+<meta property="og:image" content="https://symphony-opus.pages.dev/assets/intro-poster.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">SYMPHONY</a>
+  <div class="spacer"></div>
+  <select id="langSelect" aria-label="Language">
+    <option value="en">English</option>
+    <option value="zh-Hans">简体中文</option>
+    <option value="ja">日本語</option>
+    <option value="id">Bahasa Indonesia</option>
+    <option value="vi">Tiếng Việt</option>
+  </select>
+  <button id="soundToggleBtn" type="button" class="hdr-iconbtn" aria-label="Sound"></button>
+  <div class="nt-wrap">
+    <button id="ntBellBtn" type="button" class="hdr-iconbtn" aria-label="Notifications"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><span id="ntDot" class="nt-dot" hidden></span></button>
+    <div id="ntPanel" class="nt-panel" hidden></div>
+  </div>
+  <a id="hdrAvatar" class="hdr-avatar" href="profile.html" aria-label="My Profile"></a>
+  <button id="hdrBurger" type="button" class="hdr-iconbtn" aria-label="Menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
+<main>
+  <section>
+    <h2 data-i18n="pf_title">The Proof Wall</h2>
+    <p data-i18n="pf_intro">Do not trust the refund promise — read it. Every number on this page is read live from the contracts as the page loads: what the treasury vault holds, what the sale contract holds, and exactly what it would owe back if the verdict fails.</p>
+    <h3 data-i18n="pf_vault_title">TreasuryVault — live now</h3>
+    <div class="vf-rows">
+      <div class="vf-row"><span data-i18n="pf_vault_bal">USDT held in the vault</span><strong id="pfVaultBal">—</strong></div>
+      <div class="vf-row"><span data-i18n="pf_vault_claimer">Sole claimer — the only wallet that can withdraw</span><strong id="pfVaultClaimer">—</strong></div>
+    </div>
+    <p class="muted" data-i18n="pf_vault_note">The claimer is fixed in the contract's code. No admin key, no pause, no upgrade path exists: only this wallet can ever call claim() on the vault.</p>
+    <p class="status" id="pfVaultStatus"></p>
+  </section>
+  <section>
+    <h3 data-i18n="pf_sale_title">Sale escrow — the refund pool</h3>
+    <div id="pfSaleDormant" hidden>
+      <p><span class="muted" data-i18n="vf_deploying">Deploying 7 Dec 2026</span></p>
+      <p class="muted" data-i18n="pf_sale_soon">The sale contract deploys on 7 Dec 2026 and the sale opens on 12 Dec 2026, 12:00 UTC. This panel starts reading it live the moment its address is published in the site configuration.</p>
+    </div>
+    <div id="pfSaleRows" hidden>
+      <div class="vf-rows">
+        <div class="vf-row"><span data-i18n="pf_sale_sold">Passes sold so far</span><strong id="pfSaleSold">—</strong></div>
+        <div class="vf-row"><span data-i18n="pf_sale_bal">USDT held by the sale contract</span><strong id="pfSaleBal">—</strong></div>
+        <div class="vf-row"><span data-i18n="pf_sale_owed">Refund obligation if the verdict fails</span><strong id="pfSaleOwed">—</strong></div>
+        <div class="vf-row"><span data-i18n="pf_sale_cover">Refund coverage</span><strong id="pfSaleCover">—</strong></div>
+      </div>
+    </div>
+    <p class="status" id="pfSaleStatus"></p>
+  </section>
+  <section>
+    <h3 data-i18n="pf_presale_title">Presale escrow</h3>
+    <div id="pfPreDormant" hidden>
+      <p><span class="muted" data-i18n="vf_deploying">Deploying 7 Dec 2026</span></p>
+      <p class="muted" data-i18n="pf_pre_soon">The presale contract deploys on 7 Dec 2026 and opens when Tier 1 of the sale sells out. This panel starts reading it live the moment its address is published in the site configuration.</p>
+    </div>
+    <div id="pfPreRows" hidden>
+      <div class="vf-rows">
+        <div class="vf-row"><span data-i18n="pf_pre_bal">USDT held by the presale contract</span><strong id="pfPreBal">—</strong></div>
+        <div class="vf-row"><span data-i18n="pf_pre_raised">USDT contributed in total</span><strong id="pfPreRaised">—</strong></div>
+        <div class="vf-row"><span data-i18n="pf_pre_sold">OPUS sold — of the 5,000,000 cap</span><strong id="pfPreSold">—</strong></div>
+      </div>
+    </div>
+    <p class="status" id="pfPreStatus"></p>
+  </section>
+  <section>
+    <h3 data-i18n="pf_how_title">What you are looking at</h3>
+    <p data-i18n="pf_how_1">Sale money never touches a team wallet. Every USDT a buyer pays sits inside the sale contract itself, in the open, until the verdict on 30 Dec 2026, 12:00 UTC.</p>
+    <p data-i18n="pf_how_2">If all 5,000 Passes sell, the contract splits the raise itself — 90% seeds the liquidity pool and 10% goes to the TreasuryVault above. If they do not sell out, the balance above is the refund pool: every buyer claims 100% of their USDT back from it, and the coverage line is the running proof that the money is still there.</p>
+    <p data-i18n="pf_how_3">Nothing on this page is typed by hand or stored on a server. Each figure is an on-chain read made by your own browser when the page loaded — recompute any of them from the contract addresses listed on the Verify page.</p>
+  </section>
+</main>
+<footer>
+  <div class="inner">
+    <h3 data-i18n="ft_title">Terms, in plain language</h3>
+    <p data-i18n="ft_1">SYMPHONY is not affiliated with Binance or BNB Chain. Participation requires a Binance Agent ID and a wallet on BNB Smart Chain; you need a small amount of BNB for gas and USDT (BSC) for purchases.</p>
+    <p data-i18n="ft_2">Nothing on this site is a promise of profit or return. The OPUS price is set by a public liquidity pool and by the market; it can fall, including below the opening price, and a Pass or OPUS can lose value.</p>
+    <p data-i18n="ft_3">★ Claiming works by burning NFTs, one by one. Burning is permanent and irreversible. Bonus claim windows (Soundcheck, Prelude bonus, Encore choice) last 30 days from graduation; unclaimed bonus shares are burned.</p>
+    <p data-i18n="ft_4">If the sale does not sell out, buyers are refunded 100% of USDT during the 14-day refund window (claiming a refund burns the Pass). Amounts not claimed within their windows stay locked in the contracts.</p>
+    <p data-i18n="ft_5">All SYMPHONY contracts are immutable and open-source, verified on Sourcify. The English version of this site is the authoritative text.</p>
+    <p>SYMPHONY ($OPUS) — Rhapsody No. 1 · BNB Chain</p>
+    <p><a class="xlink" href="https://x.com/symphonyopus" target="_blank" rel="noopener" data-i18n-aria="ft_x_aria" aria-label="SYMPHONY on X — @symphonyopus (opens in a new tab)"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>@symphonyopus</a></p>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script src="config.js"></script>
+<script src="i18n.js"></script>
+<script src="header.js"></script>
+<script src="proof.js"></script>
+</body>
+</html>

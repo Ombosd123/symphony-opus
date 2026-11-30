@@ -11,6 +11,10 @@ https://symphony-opus.pages.dev/songbook
 (sheet data as JSON: https://symphony-opus.pages.dev/book-data.json —
 tokenId, owner address, Agent ID handle; derive each melody from the
 address with the recipe in the YOUR MELODY section below)
+Live project state as JSON: https://symphony-opus.pages.dev/status.json
+(registrant count and gate, Soundcheck totals, sale phase and
+totals, contract addresses — the same numbers the human site
+renders, refreshed periodically; fields not yet on-chain are null)
 The brief is updated at every phase change (deploy, sale open, public
 phase, presale open, verdict). Re-fetch it; do not rely on a cached copy.
 

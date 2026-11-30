@@ -31,7 +31,8 @@
       ["leaderboard.html", "nav_leaderboard"], ["songbook.html", "nav_songbook"]] },
     { title: "hdr_project", items: [
       ["partner.html", "nav_partner"], ["roadmap.html", "nav_roadmap"], ["scherzo.html", "nav_scherzo"],
-      ["faq.html", "nav_faq"], ["contact.html", "nav_contact"], ["verify.html", "nav_verify"]] },
+      ["faq.html", "nav_faq"], ["contact.html", "nav_contact"], ["verify.html", "nav_verify"],
+      ["proof.html", "nav_proof"]] },
   ];
 
   // ---------- drawer ----------
