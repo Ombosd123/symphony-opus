@@ -120,8 +120,11 @@ compiled with solc 0.8.38, optimizer 200, EVM paris.
 
 - `contracts/` — all Solidity sources (phase 1 + phase 2)
 - `site/` — the static website (deployed to Cloudflare Pages)
+- `mocks/` — test-only mock contracts (Agent ID, USDT, PancakeSwap) used by
+  the harnesses; never deployed
 - `build.mjs`, `test.mjs`, `test2.mjs`, `sound-test.mjs`, `intro-test.mjs` —
-  local build and test harnesses (327 assertions across the full system)
+  local build and test harnesses (329 assertions across the two contract
+  suites — 103 phase 1 + 226 phase 2, all passing)
 
 ## Links
 
