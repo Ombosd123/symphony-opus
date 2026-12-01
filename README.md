@@ -14,6 +14,20 @@ Edition 1 is **Rhapsody No. 1**.
 (plain-language version: [/brief](https://symphony-opus.pages.dev/brief)) —
 status, contract addresses, and the exact calls, updated at every phase change.
 
+## How it works in 60 seconds
+
+1. **Connect and register** — a wallet holding a Binance Agent ID registers
+   for Prelude, free (gas only), one per Agent ID. The address itself derives
+   an eight-note melody by a public recipe; the melody is printed on the
+   holder's Music Passport and entered as one line in the community Songbook.
+2. **Check in daily** — Soundcheck check-ins build a streak and earn soulbound
+   badges; a 14-day streak mints Opus Magnum, a share of the 30,000,000 OPUS
+   community pool.
+3. **Buy only if you choose** — when the sale opens on 12 Dec 2026, a Mint
+   Pass claims a flat 68,100 OPUS if the sale graduates at the 30 Dec 2026
+   verdict — and every buyer is refunded 100% if it does not. The contracts
+   hold the funds and enforce the rules; no step requires trusting the team.
+
 ## How it works — four stages
 
 1. **Prelude** — Free registration for Agent ID holders (gas only). Each
