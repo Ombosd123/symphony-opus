@@ -132,3 +132,53 @@ window.SymphonyRead = (function () {
   }
   return { urls, attempt, rawCall };
 })();
+
+// ---------- shared wallet provider (window.SymphonyWallet) ----------
+// Every wallet flow (app.js connect, sale.js, market.js) builds its
+// ethers BrowserProvider through here, because the Binance app's
+// in-app browser answers eth_chainId with an EMPTY STRING — and
+// ethers v6 getNetwork() then throws "invalid BigNumberish string:
+// empty string", killing Connect before anything else can happen
+// (GitHub Issue #3). This helper NEVER throws:
+//   provider() resolves { provider } on success, or { error } with
+//   "no_wallet" (no injected wallet) / "switch" (the wallet sits on
+//   another chain and refused the switch to BSC).
+// The chain is probed with a raw eth_chainId request and parsed
+// defensively: an empty, invalid or throwing answer means "unknown"
+// and does NOT block — the wallet is on BSC, only its eth_chainId
+// is broken. The provider itself is then built with the chain
+// pinned (staticNetwork), so ethers skips chain detection entirely
+// and can never trip over the broken answer later either.
+window.SymphonyWallet = (function () {
+  const CFG = window.SYMPHONY_CONFIG || {};
+  async function provider() {
+    if (!window.ethereum || typeof window.ethereum.request !== "function") {
+      return { error: "no_wallet" };
+    }
+    let cid = null; // null = unknown (broken eth_chainId) — proceed
+    try {
+      const raw = await window.ethereum.request({ method: "eth_chainId" });
+      if (typeof raw === "string" && raw.trim() !== "") {
+        const n = parseInt(raw, /^0x/i.test(raw) ? 16 : 10);
+        if (Number.isFinite(n) && n > 0) cid = n;
+      } else if (typeof raw === "number" && Number.isFinite(raw) && raw > 0) {
+        cid = raw;
+      }
+    } catch (e) { cid = null; }
+    if (cid !== null && cid !== CFG.CHAIN_ID) {
+      try {
+        await window.ethereum.request({
+          method: "wallet_switchEthereumChain",
+          params: [{ chainId: "0x" + CFG.CHAIN_ID.toString(16) }],
+        });
+      } catch (e) { return { error: "switch" }; }
+    }
+    try {
+      return { provider: new ethers.BrowserProvider(window.ethereum, CFG.CHAIN_ID, { staticNetwork: true }) };
+    } catch (e) {
+      try { return { provider: new ethers.BrowserProvider(window.ethereum) }; }
+      catch (e2) { return { error: "no_wallet" }; }
+    }
+  }
+  return { provider };
+})();

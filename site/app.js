@@ -225,24 +225,20 @@ let signer = null;
 let account = null;
 
 async function connect() {
-  if (!window.ethereum) {
+  // Through window.SymphonyWallet: a raw eth_chainId probe + a
+  // pinned static network, so a wallet whose eth_chainId answer is
+  // broken (Binance in-app browser: empty string — Issue #3) can
+  // still connect instead of dying inside ethers getNetwork().
+  const w = await window.SymphonyWallet.provider();
+  if (w.error === "no_wallet") {
     setText("walletStatus", T("w_no_wallet"));
     return;
   }
-  provider = new ethers.BrowserProvider(window.ethereum);
-  const net = await provider.getNetwork();
-  if (Number(net.chainId) !== CFG.CHAIN_ID) {
-    try {
-      await window.ethereum.request({
-        method: "wallet_switchEthereumChain",
-        params: [{ chainId: "0x" + CFG.CHAIN_ID.toString(16) }],
-      });
-      provider = new ethers.BrowserProvider(window.ethereum);
-    } catch (e) {
-      setText("walletStatus", T("w_switch_chain"));
-      return;
-    }
+  if (w.error === "switch") {
+    setText("walletStatus", T("w_switch_chain"));
+    return;
   }
+  provider = w.provider;
   signer = await provider.getSigner();
   account = await signer.getAddress();
   setText("walletStatus", T("w_connected", { addr: account }));
@@ -433,7 +429,28 @@ if (form) {
   const keyInput = $("csAccessKey");
   if (keyInput) keyInput.value = CFG.WEB3FORMS_ACCESS_KEY;
   const ts = $("turnstileBox");
-  if (ts) ts.setAttribute("data-sitekey", CFG.TURNSTILE_SITE_KEY);
+  if (ts) {
+    ts.setAttribute("data-sitekey", CFG.TURNSTILE_SITE_KEY);
+    // Render Turnstile EXPLICITLY (Issue #3): api.js is loaded with
+    // ?render=explicit, so it renders nothing on its own. The old
+    // auto-render raced this init and rendered the div while its
+    // data-sitekey was still "" — Cloudflare answered "Sitekey
+    // tidak valid" and the form was unusable. Render once, with
+    // the key from config; if api.js has not landed yet, retry for
+    // up to ~10 s.
+    let tsTries = 0;
+    const renderTs = () => {
+      if (window.turnstile && typeof window.turnstile.render === "function") {
+        if (!ts.dataset.tsRendered) {
+          ts.dataset.tsRendered = "1";
+          window.turnstile.render(ts, { sitekey: CFG.TURNSTILE_SITE_KEY });
+        }
+        return;
+      }
+      if (++tsTries <= 33) setTimeout(renderTs, 300);
+    };
+    renderTs();
+  }
   form.addEventListener("submit", async (ev) => {
     ev.preventDefault();
     if (CFG.WEB3FORMS_ACCESS_KEY.startsWith("REPLACE_")) {

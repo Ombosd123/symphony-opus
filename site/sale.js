@@ -131,18 +131,13 @@
   }
 
   async function signerOnBsc(statusId) {
-    if (!window.ethereum) { setStatus(statusId, T("w_no_wallet")); return null; }
-    let bp = new ethers.BrowserProvider(window.ethereum);
-    const net = await bp.getNetwork();
-    if (Number(net.chainId) !== CFG.CHAIN_ID) {
-      try {
-        await window.ethereum.request({
-          method: "wallet_switchEthereumChain",
-          params: [{ chainId: "0x" + CFG.CHAIN_ID.toString(16) }],
-        });
-        bp = new ethers.BrowserProvider(window.ethereum);
-      } catch (e) { setStatus(statusId, T("w_switch_chain")); return null; }
-    }
+    // Via window.SymphonyWallet (config.js): tolerates a broken
+    // eth_chainId answer (Binance in-app browser — Issue #3) and
+    // never runs ethers chain detection against it.
+    const w = await window.SymphonyWallet.provider();
+    if (w.error === "no_wallet") { setStatus(statusId, T("w_no_wallet")); return null; }
+    if (w.error === "switch") { setStatus(statusId, T("w_switch_chain")); return null; }
+    const bp = w.provider;
     const signer = await bp.getSigner();
     return { provider: bp, signer, account: await signer.getAddress() };
   }
