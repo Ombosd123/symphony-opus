@@ -91,16 +91,16 @@ compiled with solc 0.8.38, optimizer 200, EVM paris.
 | TreasuryVault | 1 | Deployed — 0x4d32E4a76C7389445F9CB76f7098E4D50E0503A7 (Sourcify exact match) |
 | PreludeRegistry | 1 | Deployed — 0xeA2FC84d8B87cB8CbCd27bda65761625BB7dB678 (Sourcify exact match) |
 | Soundcheck | 1 | Deployed — 0xf29BB5C9266e4bD829be23cC9878e241fb85DD71 (Sourcify exact match) |
-| OpusToken | 2 | Built and tested — deployment early December 2026 |
-| SymphonyPass | 2 | Built and tested — deployment early December 2026 |
-| SymphonySale | 2 | Built and tested — deployment early December 2026 |
-| SymphonyMarket | 2 | Built and tested — deployment early December 2026 |
-| TeamVesting | 2 | Built and tested — deployment early December 2026 |
-| OpusDistributor | 2 | Built and tested — deployment early December 2026 |
-| OpusPresale | 2 | Built and tested — deployment early December 2026 |
-| ScherzoKey | 2 | Built and tested — deployment early December 2026 |
-| VersToken | 2 | Built and tested — deployment early December 2026 |
-| RestToken | 2 | Built and tested — deployment early December 2026 |
+| OpusToken | 2 | Built and tested — deployment 7 Dec 2026 |
+| SymphonyPass | 2 | Built and tested — deployment 7 Dec 2026 |
+| SymphonySale | 2 | Built and tested — deployment 7 Dec 2026 |
+| SymphonyMarket | 2 | Built and tested — deployment 7 Dec 2026 |
+| TeamVesting | 2 | Built and tested — deployment 7 Dec 2026 |
+| OpusDistributor | 2 | Built and tested — deployment 7 Dec 2026 |
+| OpusPresale | 2 | Built and tested — deployment 7 Dec 2026 |
+| ScherzoKey | 2 | Built and tested — deployment 7 Dec 2026 |
+| VersToken | 2 | Built and tested — deployment 7 Dec 2026 |
+| RestToken | 2 | Built and tested — deployment 7 Dec 2026 |
 
 ## Repository layout
 
@@ -115,6 +115,13 @@ compiled with solc 0.8.38, optimizer 200, EVM paris.
 - Website: https://symphony-opus.pages.dev
 - Perk Partner: AgentQuest — https://zainumq.github.io/agentquest/
 - Chain: BNB Chain (BSC, chainId 56)
+
+## Security
+
+- Vulnerability reports: see `SECURITY.md`.
+- An internal security review of all 13 contracts (30 Nov 2026) is
+  summarized in `AUDIT-2026-11-30.md` — an internal review by the
+  development team, published in full; it is not a third-party audit.
 
 ## License
 
