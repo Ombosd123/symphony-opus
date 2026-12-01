@@ -7,8 +7,15 @@ pragma solidity ^0.8.24;
 ///         10 VERS per 1 USDT yang dibayar (per Pass: T1 10, T2 15,
 ///         T3 20; pembelian yang melintasi batas tier dihitung dari
 ///         total yang dibayar, jadi selalu proporsional).
-///         - TANPA pool, TANPA harga resmi, TANPA pajak transfer:
-///           ERC-20 polos yang bebas ditransfer antar dompet.
+///         - NON-TRANSFERABLE (soulbound, pola yang sama dengan
+///           REST): tidak bisa dikirim, dijual, atau dihadiahkan ke
+///           dompet lain — VERS tinggal selamanya di dompet pembeli
+///           primer. Karena itu TANPA pool dan TANPA harga resmi
+///           ditegakkan oleh kode, bukan hanya oleh janji: token
+///           yang tidak bisa berpindah tidak bisa diperdagangkan.
+///           Saldo VERS adalah catatan partisipasi primer yang
+///           tidak bisa dibeli (SPEC 25; bobot Community Voice di
+///           SPEC 27 dibaca dari catatan penerbitan ini).
 ///         - Satu-satunya fungsi yang dijanjikan bersifat kondisional:
 ///           BILA Scherzo (Season 2 — direncanakan) dibuka, VERS
 ///           terkonversi 1:1 menjadi VERT di sana, sebagai tambahan
@@ -61,32 +68,21 @@ contract VersToken {
         emit Transfer(address(0), to, amount);
     }
 
-    function transfer(address to, uint256 amount) external returns (bool) {
-        _transfer(msg.sender, to, amount);
-        return true;
+    /// @notice VERS adalah kredit partisipasi soulbound — transfer
+    ///         selalu ditolak. approve/allowance dipertahankan hanya
+    ///         demi kompatibilitas antarmuka ERC-20; tidak ada transfer
+    ///         yang bisa menggunakannya.
+    function transfer(address, uint256) external pure returns (bool) {
+        revert("VersToken: non-transferable");
+    }
+
+    function transferFrom(address, address, uint256) external pure returns (bool) {
+        revert("VersToken: non-transferable");
     }
 
     function approve(address spender, uint256 amount) external returns (bool) {
         allowance[msg.sender][spender] = amount;
         emit Approval(msg.sender, spender, amount);
         return true;
-    }
-
-    function transferFrom(address from, address to, uint256 amount) external returns (bool) {
-        uint256 allowed = allowance[from][msg.sender];
-        require(allowed >= amount, "VersToken: allowance too low");
-        if (allowed != type(uint256).max) {
-            allowance[from][msg.sender] = allowed - amount;
-        }
-        _transfer(from, to, amount);
-        return true;
-    }
-
-    function _transfer(address from, address to, uint256 amount) internal {
-        require(to != address(0), "VersToken: transfer to zero address");
-        require(balanceOf[from] >= amount, "VersToken: balance too low");
-        balanceOf[from] -= amount;
-        balanceOf[to] += amount;
-        emit Transfer(from, to, amount);
     }
 }

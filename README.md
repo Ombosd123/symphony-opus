@@ -66,13 +66,13 @@ only if the sale graduates.
 
 ## For integrators — VERS, a public activity credit
 
-**VERS** is a plain ERC-20 minted only inside `SymphonySale.buy()`:
+**VERS** is a soulbound ERC-20 — non-transferable, like REST — minted only inside `SymphonySale.buy()`:
 **10 VERS per 1 USDT** of primary Pass purchases (10 / 15 / 20 per Pass across
 the tiers). It is never sold by the project, has no liquidity pool and no
 price, and it does **not** travel with a Pass traded on the official market —
-VERS stays with the wallet that did the primary buying. A wallet's VERS
-balance is therefore a public record of primary participation that cannot be
-bought second-hand.
+VERS stays with the wallet that did the primary buying — it cannot be sent
+anywhere at all. A wallet's VERS balance is therefore a public record of
+primary participation that cannot be bought, sold, or moved.
 
 Any project may read it, permissionlessly: one `balanceOf(address)` call on
 VersToken (address published here on the 7 Dec 2026 phase-2 deployment). Gate

@@ -410,10 +410,13 @@ const idsReg7 = await buyA(regA(7), 10);
 eq(Number(await A.sale.totalSold()), 60, "A: totalSold 60");
 const idsBadgeA = await buyA(signers[580], 10);
 eq(Number(await A.sale.totalSold()), 70, "A: totalSold 70 setelah pembeli badge");
-// VERS bebas ditransfer, utuh tanpa pajak (SPEC 25).
-await A.vers.connect(comp1).transfer(addrs[13], E(5), GL);
-eq(await A.vers.balanceOf(addrs[11]), E(95), "A: VERS terkirim utuh tanpa pajak (pengirim tersisa 95)");
-eq(await A.vers.balanceOf(addrs[13]), E(5), "A: VERS terkirim utuh tanpa pajak (penerima 5)");
+// VERS soulbound (SPEC 25 + amendemen 2026-12-01): transfer selalu
+// revert — VERS tidak bisa dikirim, dijual, atau dihadiahkan.
+await expectRevert(A.vers.connect(comp1).transfer, [addrs[13], E(5)], "non-transferable", "A: transfer VERS revert (soulbound)");
+await A.vers.connect(comp1).approve(addrs[13], E(5), GL);
+await expectRevert(A.vers.connect(signers[13]).transferFrom, [addrs[11], addrs[13], E(5)], "non-transferable", "A: transferFrom VERS revert walau sudah approve (soulbound)");
+eq(await A.vers.balanceOf(addrs[11]), E(100), "A: saldo VERS pengirim utuh 100 setelah percobaan transfer");
+eq(await A.vers.balanceOf(addrs[13]), E(0), "A: penerima tetap 0 VERS setelah percobaan transfer");
 
 // Hari 41–42: check-in berlanjut; jendela Prelude 24 jam sudah
 // lewat di hari ke-41 (openedAt hari 40 + 24 jam) — publik terbuka.
@@ -517,8 +520,7 @@ eq(await usdt.balanceOf(await A.vault.getAddress()), vaultBefore + E("0.04"), "A
 eq(await A.pass.ownerOf(passReg5), addrs[4], "A: Pass berpindah ke pembeli market");
 // VERS TIDAK ikut berpindah bersama Pass lewat market (SPEC 25):
 // penjual mempertahankan seluruh VERS-nya, pembeli market tidak
-// menerima VERS apa pun — VERS hanya bergerak lewat transfer sadar
-// oleh pemegangnya sendiri.
+// menerima VERS apa pun — VERS soulbound, tidak bergerak sama sekali.
 eq(await A.vers.balanceOf(addrs[15]), E(100), "A: VERS penjual utuh setelah Pass-nya terjual di market (tidak ikut pindah)");
 eq(await A.vers.balanceOf(addrs[4]), E(0), "A: pembeli market tidak menerima VERS (VERS hanya terbit dari pembelian primer)");
 const passReg6 = idsReg6[0];

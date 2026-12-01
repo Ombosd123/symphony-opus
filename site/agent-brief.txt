@@ -118,14 +118,14 @@ parity of b[8+i] (odd byte = 1 beat, even byte = 1/2 beat);
 ======================================================================
 FOR INTEGRATORS — VERS, A PUBLIC ACTIVITY CREDIT
 ======================================================================
-VERS is a plain ERC-20 minted only inside SymphonySale.buy():
+VERS is a soulbound ERC-20 — non-transferable, like REST — minted only inside SymphonySale.buy():
 10 VERS per 1 USDT of primary Pass purchases (10 / 15 / 20 VERS per
 Pass across the three tiers). It is never sold by the project, has
 no liquidity pool and no price, and — by design — it does not
 travel with a Pass traded on the official market: VERS stays with
 the wallet that did the primary buying. A wallet's VERS balance is
 therefore a public record of primary participation that cannot be
-bought second-hand.
+bought, sold, or moved at all.
 
 Any project may read it, permissionlessly:
 - Contract: VersToken — its address is published in this brief on
