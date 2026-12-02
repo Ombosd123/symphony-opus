@@ -1,7 +1,13 @@
 {
- "updated": 1796220313,
- "lastBlock": 137010925,
+ "updated": 1796234720,
+ "lastBlock": 137042907,
  "badges": [
+  {
+   "badge": 1,
+   "id": 326,
+   "block": 137024993,
+   "name": "july"
+  },
   {
    "badge": 1,
    "id": 325,
@@ -355,12 +361,6 @@
    "id": 267,
    "block": 136518891,
    "name": "alinov"
-  },
-  {
-   "badge": 2,
-   "id": 266,
-   "block": 136518117,
-   "name": "budipetir"
   }
  ],
  "buys": []
