@@ -28,6 +28,14 @@ status, contract addresses, and the exact calls, updated at every phase change.
    verdict — and every buyer is refunded 100% if it does not. The contracts
    hold the funds and enforce the rules; no step requires trusting the team.
 
+![The Songbook rendered live — every registrant is one staff line](docs/songbook-live-2026-12-02.png)
+
+*The Songbook as rendered live on 2 Dec 2026 — 825 registrant lines at
+capture time. The page renders its catalog in the browser from
+[book-data.json](https://symphony-opus.pages.dev/book-data.json); that JSON
+is the machine-readable catalog (sheet number, composer name, notes and
+beats — no wallet addresses are published).*
+
 ## How it works — four stages
 
 1. **Prelude** — Free registration for Agent ID holders (gas only). Each
