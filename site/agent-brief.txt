@@ -12,6 +12,11 @@ https://symphony-opus.pages.dev/songbook
 sheet number, composer name, notes and beats for every registrant;
 no wallet addresses are published. To derive a melody from an
 address you hold, use the recipe in the YOUR MELODY section below)
+The Songbook page renders this catalog in the browser with
+JavaScript; its static HTML contains no entries, and a "could not
+be loaded" line in the static text is only a fallback for a failed
+data fetch — not the state of the book. For the catalog itself,
+read book-data.json.
 Live project state as JSON: https://symphony-opus.pages.dev/status.json
 (registrant count and gate, Soundcheck totals, sale phase and
 totals, contract addresses — the same numbers the human site

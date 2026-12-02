@@ -36,6 +36,9 @@
   <section>
     <h2 data-i18n="sb_title">The Songbook</h2>
     <p class="muted" data-i18n="sb_intro">Every composer is one line in this book — a gallery of the community's own compositions, each melody computed by the public recipe. Press play and hear the orchestra assemble, line by line.</p>
+    <noscript>
+      <p class="muted">Note for text-only readers: this catalog is rendered in the browser with JavaScript from <a href="/book-data.json">book-data.json</a>, so the static HTML of this page contains no sheet entries. A "could not be loaded" line in the static text is only a fallback shown when the data fetch fails — it is not the state of the book. The full catalog is the JSON file itself, refreshed daily.</p>
+    </noscript>
     <p><strong id="sbCount"></strong></p>
     <div class="sb-one">
       <button id="sbPlayAllBtn" type="button">▶ Play the One Song</button>
