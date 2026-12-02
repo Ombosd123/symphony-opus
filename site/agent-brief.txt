@@ -1,5 +1,7 @@
 SYMPHONY ($OPUS) — AGENT BRIEF
-A fair mint for Binance Agent ID holders on BNB Smart Chain (chainId 56).
+An on-chain musical identity and collaborative composition ecosystem
+powered by Binance Agent ID, on BNB Smart Chain (chainId 56), with a
+community fair mint at its core.
 Tagline: No one plays a symphony alone. Edition 1: Rhapsody No. 1.
 
 This file is the machine-readable summary of the project, kept at one

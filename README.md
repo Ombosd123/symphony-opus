@@ -2,10 +2,16 @@
 
 **Open Score — every note on-chain.**
 
-SYMPHONY is a community fair-mint for Binance Agent ID holders on BNB Chain.
-Every rule of the sale — prices, splits, deadlines, refunds — is enforced by
-immutable, verified smart contracts. No hidden treasury cut, no manual
-distribution, no promises: the score is open, and anyone can read it.
+SYMPHONY is an on-chain musical identity and collaborative composition
+ecosystem powered by Binance Agent ID. Every holder's address derives its
+own eight-note melody; every registrant becomes one line in the Songbook,
+the community's shared score; and check-ins, badges and Music Passports
+record each member's participation in a work that grows with the community.
+
+Underneath the music runs a community fair-mint on BNB Chain. Every rule of
+the sale — prices, splits, deadlines, refunds — is enforced by immutable,
+verified smart contracts. No hidden treasury cut, no manual distribution,
+no promises: the score is open, and anyone can read it.
 
 Edition 1 is **Rhapsody No. 1**.
 
