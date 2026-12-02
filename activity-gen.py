@@ -33,7 +33,7 @@ LOG_RPCS = [
 SOUNDCHECK = "0xf29BB5C9266e4bD829be23cC9878e241fb85DD71"
 REGISTRY = "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F"  # SPACE ID Agent ID
 START_BLOCK = 134_900_000  # safely before the 22 Nov 2026 phase-1 deploy
-CHUNK = 10000
+CHUNK = 5000
 CAP = 60
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "site", "activity-data.json")
@@ -140,12 +140,35 @@ def main():
     if head <= last:
         print(f"activity-gen: already at head {head}, nothing to scan")
         return
-    fresh = []
+    # Resilient scan (fixed 2 Dec 2026): every chunk is retried with
+    # backoff, and progress is persisted after EACH chunk. The old
+    # all-or-nothing version wrote state only at the very end, so one
+    # unreachable chunk discarded the whole run — when the log
+    # endpoints turned flaky on 1 Dec, the watermark froze at
+    # 136,661,434 and the panel's badge feed went stale while every
+    # cron run kept "succeeding" around it. Now a dead chunk stops
+    # the scan gracefully at the last completed block and the next
+    # run resumes from there.
     b = last + 1
-    done_chunks = 0
+    total_fresh = 0
     while b <= head:
         e = min(b + CHUNK - 1, head)
-        for log in get_logs(b, e):
+        logs = None
+        for attempt in range(4):
+            try:
+                logs = get_logs(b, e)
+                break
+            except Exception as ex:
+                wait = 2 ** attempt
+                print(f"activity-gen: chunk {b}-{e} attempt {attempt + 1} "
+                      f"failed ({ex}); retry in {wait}s", flush=True)
+                time.sleep(wait)
+        if logs is None:
+            print(f"activity-gen: chunk {b}-{e} unreachable after retries "
+                  f"— keeping partial progress at block {b - 1}", flush=True)
+            break
+        fresh = []
+        for log in logs:
             fresh.append({
                 "addr": "0x" + log["topics"][1][-40:],
                 "badge": int(log["topics"][2], 16),
@@ -153,23 +176,24 @@ def main():
                 "block": int(log["blockNumber"], 16),
                 "log": int(log["logIndex"], 16),
             })
+        if fresh:
+            names = resolve_names(sorted({x["addr"] for x in fresh}))
+            for x in fresh:
+                x["name"] = names.get(x["addr"], "")
+                del x["log"]
+                del x["addr"]  # internal join key only — never published
+            badges = fresh + badges
+            badges.sort(key=lambda x: -x["block"])
+            badges = badges[:CAP]
+            total_fresh += len(fresh)
+        last = e
+        state = {"updated": int(time.time()), "lastBlock": last,
+                 "badges": badges, "buys": buys}
+        json.dump(state, open(OUT, "w", encoding="utf-8"),
+                  ensure_ascii=False, indent=1)
         b = e + 1
-        done_chunks += 1
-        if done_chunks % 20 == 0:
-            print(f"activity-gen: ...chunk {done_chunks}, at block {e}, "
-                  f"{len(fresh)} mints so far", flush=True)
-    names = resolve_names(sorted({x["addr"] for x in fresh}))
-    for x in fresh:
-        x["name"] = names.get(x["addr"], "")
-        del x["log"]
-        del x["addr"]  # internal join key only — never published
-    merged = fresh + badges
-    merged.sort(key=lambda x: -x["block"])
-    state = {"updated": int(time.time()), "lastBlock": head,
-             "badges": merged[:CAP], "buys": buys}
-    json.dump(state, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(f"activity-gen: scanned to {head}, +{len(fresh)} badge mints, "
-          f"{len(state['badges'])} rows kept")
+    print(f"activity-gen: scanned to {last} (head {head}), "
+          f"+{total_fresh} badge mints, {len(badges)} rows kept")
 
 
 if __name__ == "__main__":
