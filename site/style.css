@@ -175,6 +175,10 @@ th { background: linear-gradient(180deg, #16235a, var(--card)); }
 .score-labels > div { flex: 1; text-align: center; font-size: 11px; color: var(--muted); min-width: 0; }
 .score-labels > div strong { color: var(--text); }
 #scoreChart .score-latest-line { color: #eec25e; font-weight: 700; font-size: 14px; letter-spacing: 0.2px; }
+.score-stack { margin-top: 16px; }
+.score-stack:first-child { margin-top: 2px; }
+.score-stack-cap { font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); margin: 0 0 2px; }
+.score-stack .score-staff { margin-top: 4px; }
 .badges img { box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), 0 0 0 4px rgba(212, 175, 55, 0.10); }
 .tiers img {
   border-color: rgba(212, 175, 55, 0.4);

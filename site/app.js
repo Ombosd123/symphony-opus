@@ -81,6 +81,7 @@ document.addEventListener("symphony-lang-changed", () => {
 // one note (height = that day's joins, scaled to the biggest day),
 // and the only number printed per day is the running total (#cum).
 const SCORE_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const SCORE_PER_STACK = 6; // days per staff — a new staff begins every 6 days
 async function renderScoreChart(n) {
   const wrap = $("scoreChart");
   if (!wrap) return;
@@ -108,35 +109,65 @@ async function renderScoreChart(n) {
     }
     if (!days.length) { wrap.hidden = true; return; }
     const max = Math.max(...days.map((d) => d.joins), 1);
-    const staff = $("scoreStaff");
-    const labels = $("scoreLabels");
-    if (!staff || !labels) { wrap.hidden = true; return; }
-    staff.querySelectorAll(".score-note, .score-tag").forEach((e) => e.remove());
-    labels.innerHTML = "";
+    const stacksEl = $("scoreStacks");
+    if (!stacksEl) { wrap.hidden = true; return; }
+    stacksEl.innerHTML = "";
+    // Stacked staffs (decided 2 Dec 2026): days render SCORE_PER_STACK
+    // per staff, stacked in time order like a real score — a new staff
+    // begins instead of one staff squeezing forever, so date labels
+    // keep their full size at any length. Note heights always scale
+    // to the GLOBAL peak day (max over all days), never per stack, so
+    // a quiet day in a later stack never looks as tall as the peak.
+    const fmtDay = (iso) => {
+      const parts = String(iso).split("-");
+      return parts.length === 3 ? Number(parts[2]) + " " + SCORE_MONTHS[Number(parts[1]) - 1] : String(iso);
+    };
     let peakTagged = false;
-    days.forEach((d, i) => {
-      const x = ((i + 0.5) / days.length) * 100;
-      const isPeak = d.joins === max;
-      const note = document.createElement("div");
-      note.className = "score-note" + (isPeak ? " peak" : "");
-      note.style.left = x + "%";
-      note.style.bottom = (8 + (d.joins / max) * 76) + "%";
-      staff.appendChild(note);
-      if (isPeak && !peakTagged) {
-        peakTagged = true;
-        const tag = document.createElement("div");
-        tag.className = "score-tag";
-        tag.textContent = T("score_peak");
-        tag.style.left = x + "%";
-        tag.style.bottom = (8 + (d.joins / max) * 76 + 9) + "%";
-        staff.appendChild(tag);
+    for (let s = 0; s < days.length; s += SCORE_PER_STACK) {
+      const chunk = days.slice(s, s + SCORE_PER_STACK);
+      const stackEl = document.createElement("div");
+      stackEl.className = "score-stack";
+      if (days.length > SCORE_PER_STACK) {
+        const cap = document.createElement("p");
+        cap.className = "score-stack-cap";
+        cap.textContent = fmtDay(chunk[0].d) + " – " + fmtDay(chunk[chunk.length - 1].d);
+        stackEl.appendChild(cap);
       }
-      const cell = document.createElement("div");
-      const parts = String(d.d).split("-");
-      const label = parts.length === 3 ? Number(parts[2]) + " " + SCORE_MONTHS[Number(parts[1]) - 1] : String(d.d);
-      cell.innerHTML = label + "<br><strong>#" + d.cum + "</strong>";
-      labels.appendChild(cell);
-    });
+      const staff = document.createElement("div");
+      staff.className = "score-staff";
+      [6, 27, 48, 69, 90].forEach((p) => {
+        const line = document.createElement("div");
+        line.className = "score-line";
+        line.style.top = p + "%";
+        staff.appendChild(line);
+      });
+      const labels = document.createElement("div");
+      labels.className = "score-labels";
+      chunk.forEach((d, i) => {
+        const x = ((i + 0.5) / chunk.length) * 100;
+        const isPeak = d.joins === max;
+        const note = document.createElement("div");
+        note.className = "score-note" + (isPeak ? " peak" : "");
+        note.style.left = x + "%";
+        note.style.bottom = (8 + (d.joins / max) * 76) + "%";
+        staff.appendChild(note);
+        if (isPeak && !peakTagged) {
+          peakTagged = true;
+          const tag = document.createElement("div");
+          tag.className = "score-tag";
+          tag.textContent = T("score_peak");
+          tag.style.left = x + "%";
+          tag.style.bottom = (8 + (d.joins / max) * 76 + 9) + "%";
+          staff.appendChild(tag);
+        }
+        const cell = document.createElement("div");
+        cell.innerHTML = fmtDay(d.d) + "<br><strong>#" + d.cum + "</strong>";
+        labels.appendChild(cell);
+      });
+      stackEl.appendChild(staff);
+      stackEl.appendChild(labels);
+      stacksEl.appendChild(stackEl);
+    }
     setText("scoreLatest", T("score_latest", { n: days[days.length - 1].cum }));
     wrap.hidden = false;
   } catch (e) {
