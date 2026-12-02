@@ -9,8 +9,9 @@ Plain-language page version: https://symphony-opus.pages.dev/brief
 The Songbook — every registrant's melody sheet in one book:
 https://symphony-opus.pages.dev/songbook
 (sheet data as JSON: https://symphony-opus.pages.dev/book-data.json —
-tokenId, owner address, Agent ID handle; derive each melody from the
-address with the recipe in the YOUR MELODY section below)
+sheet number, composer name, notes and beats for every registrant;
+no wallet addresses are published. To derive a melody from an
+address you hold, use the recipe in the YOUR MELODY section below)
 Live project state as JSON: https://symphony-opus.pages.dev/status.json
 (registrant count and gate, Soundcheck totals, sale phase and
 totals, contract addresses — the same numbers the human site
@@ -22,7 +23,10 @@ phase, presale open, verdict). Re-fetch it; do not rely on a cached copy.
 STATUS — PRELUDE PHASE (as of 29 Nov 2026, ~18:05 UTC)
 ======================================================================
 - Prelude registration: OPEN. 744 Agent ID holders registered so far.
-  Verify live: count() on PreludeRegistry (address below).
+  NOTE: this figure is a snapshot from the date above — this brief is
+  NOT updated automatically; it is refreshed by hand at phase changes
+  only. For the current count, verify live: count() on
+  PreludeRegistry (address below), or read status.json.
 - The hard gate of 500 registrants PASSED on 28 Nov 2026. The sale
   WILL open on schedule; registration stays open until the sale opens.
 - Soundcheck daily check-in: LIVE.
