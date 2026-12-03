@@ -256,6 +256,7 @@
       show("ppCardWrap", false);
       show("ppDetailH", false);
       show("ppDoc", false);
+      show("seatWrap", false);
       return;
     }
     loadFailed = false;
@@ -331,6 +332,7 @@
       show("ppCardWrap", false);
       show("ppDetailH", false);
       show("ppDoc", false);
+      show("seatWrap", false);
       setText("profNote", T("pp_error"));
       return;
     }
@@ -580,6 +582,17 @@
         }
       }
     }
+    // Seat card — only for a wallet that holds its Prelude Pass.
+    const canSeat = d.registered && d.hasPass && d.passNo > 0 && window.SeatCard && window.SymphonyMelody;
+    show("seatWrap", !!canSeat);
+    if (canSeat) {
+      const label = d.agentName
+        ? (d.agentName.includes(".") ? d.agentName : d.agentName + ".ai")
+        : account.slice(0, 6) + "…" + account.slice(-4);
+      window.SeatCard.draw($("seatCanvas"), {
+        name: label, passNo: d.passNo, notes: notes || [], logoUrl: "assets/logo.png",
+      });
+    }
   }
 
   // ---- the downloadable card: canvas 1200×750, drawn from the
@@ -802,6 +815,31 @@
 
   const dlBtn = $("ppDownloadBtn");
   if (dlBtn) dlBtn.addEventListener("click", downloadCard);
+  const seatDlBtn = $("seatDownloadBtn");
+  if (seatDlBtn) seatDlBtn.addEventListener("click", () => {
+    const c = $("seatCanvas");
+    if (!c) return;
+    c.toBlob((b) => {
+      if (!b) return;
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(b);
+      a.download = "symphony-seat-card.png";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    });
+  });
+  const seatPostBtn = $("seatPostBtn");
+  if (seatPostBtn) seatPostBtn.addEventListener("click", () => {
+    const d = lastData;
+    if (!d || !account) return;
+    const nm = d.agentName
+      ? (d.agentName.includes(".") ? d.agentName : d.agentName + ".ai")
+      : account.slice(0, 6) + "…" + account.slice(-4);
+    const link = "https://symphony-opus.pages.dev/?ref=" + account;
+    const txt = "My seat in the orchestra 🎼 Prelude Pass #" + (d.passNo || "?") + " — " + nm +
+      ". Prelude registration is free (1 per Agent ID) until 12 Dec, 12:00 UTC — the 500 gate is cleared and the sale opens 12 Dec. Take your seat: " + link;
+    window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(txt), "_blank", "noopener");
+  });
   const btn = $("profConnectBtn");
   if (btn) btn.addEventListener("click", connect);
   if (window.ethereum && window.ethereum.on) {

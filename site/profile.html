@@ -151,6 +151,16 @@
 
       <p class="pp-foot"><span data-i18n="pp_foot">This passport is read from the contracts — anyone can recompute this melody from the holder's address on the Verify page.</span> <a href="verify.html" data-i18n="pp_foot_link">Check it yourself →</a></p>
     </div>
+
+    <div id="seatWrap" hidden>
+      <h3 data-i18n="seat_head">Your seat card</h3>
+      <canvas id="seatCanvas" width="1200" height="1200"></canvas>
+      <p class="seatbtns">
+        <button id="seatDownloadBtn" type="button" data-i18n="seat_download">Download card (PNG)</button>
+        <button id="seatPostBtn" type="button" class="ghost" data-i18n="seat_post">Post to X</button>
+      </p>
+      <p class="small muted" data-i18n="seat_hint">Attach the downloaded card to your post — the text already carries your personal referral link, so anyone who registers through it is recorded as yours on-chain.</p>
+    </div>
   </section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
@@ -159,6 +169,7 @@
 <script src="i18n.js"></script>
 <script src="melody.js"></script>
 <script src="header.js"></script>
+<script src="seatcard.js"></script>
 <script src="profile.js"></script>
 </body>
 </html>

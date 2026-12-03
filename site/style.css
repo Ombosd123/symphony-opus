@@ -755,3 +755,5 @@ main section { animation: symphonyRise 0.7s ease both; }
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   font-size: clamp(7px, 1.3vw, 9.5px); letter-spacing: 0.5px; margin-top: 4px;
 }
+#seatCanvas { max-width: 420px; width: 100%; height: auto; border-radius: 8px; display: block; }
+.seatbtns { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0 4px; }
