@@ -757,3 +757,7 @@ main section { animation: symphonyRise 0.7s ease both; }
 }
 #seatCanvas { max-width: 420px; width: 100%; height: auto; border-radius: 8px; display: block; }
 .seatbtns { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0 4px; }
+
+.faqgroup { margin: 30px 0 12px; padding-top: 18px; border-top: 1px solid var(--line, #2a3350); }
+.faqchips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
+.faqchips a { padding: 5px 12px; border: 1px solid var(--line, #2a3350); border-radius: 999px; text-decoration: none; font-size: 0.9em; }
