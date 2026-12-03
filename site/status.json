@@ -1,8 +1,8 @@
 {
- "updated": 1796321102,
+ "updated": 1796335504,
  "phase": "prelude",
  "prelude": {
-  "registrants": 910,
+  "registrants": 912,
   "gate": 500,
   "gateCleared": true,
   "registrationClosesUtc": 1797076800
