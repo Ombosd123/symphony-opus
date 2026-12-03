@@ -1,7 +1,25 @@
 {
- "updated": 1796292307,
- "lastBlock": 137170820,
+ "updated": 1796306727,
+ "lastBlock": 137202859,
  "badges": [
+  {
+   "badge": 3,
+   "id": 349,
+   "block": 137189356,
+   "name": "sekuy18"
+  },
+  {
+   "badge": 3,
+   "id": 348,
+   "block": 137189338,
+   "name": "demons"
+  },
+  {
+   "badge": 1,
+   "id": 347,
+   "block": 137174183,
+   "name": "jsraaa"
+  },
   {
    "badge": 2,
    "id": 346,
@@ -343,24 +361,6 @@
    "id": 290,
    "block": 136732702,
    "name": "blobcrypto"
-  },
-  {
-   "badge": 2,
-   "id": 289,
-   "block": 136725223,
-   "name": "pulupulu"
-  },
-  {
-   "badge": 2,
-   "id": 288,
-   "block": 136715222,
-   "name": "sapiin"
-  },
-  {
-   "badge": 3,
-   "id": 287,
-   "block": 136710137,
-   "name": "sanbot"
   }
  ],
  "buys": []
