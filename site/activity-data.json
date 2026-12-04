@@ -1,7 +1,37 @@
 {
- "updated": 1796407522,
- "lastBlock": 137423955,
+ "updated": 1796421922,
+ "lastBlock": 137455920,
  "badges": [
+  {
+   "badge": 1,
+   "id": 498,
+   "block": 137451770,
+   "name": "nano69"
+  },
+  {
+   "badge": 1,
+   "id": 497,
+   "block": 137451503,
+   "name": "prabu06"
+  },
+  {
+   "badge": 1,
+   "id": 496,
+   "block": 137445596,
+   "name": "barocciii"
+  },
+  {
+   "badge": 1,
+   "id": 495,
+   "block": 137429848,
+   "name": "arthurhere"
+  },
+  {
+   "badge": 1,
+   "id": 494,
+   "block": 137429729,
+   "name": "arthurandwho"
+  },
   {
    "badge": 1,
    "id": 493,
@@ -331,36 +361,6 @@
    "id": 439,
    "block": 137334821,
    "name": "cipa69"
-  },
-  {
-   "badge": 1,
-   "id": 438,
-   "block": 137334619,
-   "name": "aryflows"
-  },
-  {
-   "badge": 1,
-   "id": 437,
-   "block": 137334612,
-   "name": "adlftkyo"
-  },
-  {
-   "badge": 1,
-   "id": 436,
-   "block": 137334391,
-   "name": "lug"
-  },
-  {
-   "badge": 1,
-   "id": 435,
-   "block": 137334243,
-   "name": "jepee"
-  },
-  {
-   "badge": 1,
-   "id": 434,
-   "block": 137333581,
-   "name": "diamondpeter01"
   }
  ],
  "buys": []
