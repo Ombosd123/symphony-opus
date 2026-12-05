@@ -36,23 +36,30 @@ window.SYMPHONY_CONFIG = {
   TREASURY_WALLET: "0x06509A5D9496A3Bfc996495c53AAA57515ca569e",
   CHAIN_ID: 56,
   CHAIN_NAME: "BNB Smart Chain",
-  READ_RPC: "https://bsc-dataseed.binance.org",
+  READ_RPC: "https://bsc-rpc.publicnode.com",
   // Read pool for plain contract views, in failover order —
   // consumed by window.SymphonyRead at the bottom of this file.
   // The counter failure of 29 Nov 2026 was a single-endpoint
   // failure: READ_RPC alone hiccuped and there was nothing behind
-  // it, so the counters silently sat at "—". READ_RPC stays as
-  // the head of the pool; the other endpoints are the same hosts
-  // the log pool below already uses.
+  // it, so the counters silently sat at "—". Since 5 Dec 2026
+  // publicnode heads the pool and READ_RPC points at it:
+  // Indonesian mobile carriers throttle *.binance.org, so a call
+  // to bsc-dataseed HANGS there instead of failing fast, and with
+  // dataseed first the rotation reached a working endpoint only
+  // after a long stall — the counters sat at "—" on mobile data
+  // while loading instantly on WiFi. Dataseed stays in the pool
+  // as second in line. Every READ_RPC consumer on the site uses
+  // it for reads only (wallet writes go through the injected
+  // provider), so repointing it is safe.
   READ_RPCS: [
-    "https://bsc-dataseed.binance.org",
     "https://bsc-rpc.publicnode.com",
+    "https://bsc-dataseed.binance.org",
     "https://bsc.48.club",
     "https://bsc-mainnet.public.blastapi.io",
   ],
-  // Endpoints that can actually serve eth_getLogs — READ_RPC
-  // (bsc-dataseed) refuses it at every range, single block
-  // included (verified 29 Nov 2026). The market page scans event
+  // Endpoints that can actually serve eth_getLogs — bsc-dataseed
+  // refuses it at every range, single block included (verified
+  // 29 Nov 2026). The market page scans event
   // logs ONLY through these, in order; each entry carries the
   // largest block span that endpoint accepts for a topic-filtered
   // query.
@@ -90,20 +97,39 @@ window.SYMPHONY_CONFIG = {
 //   rawCall(to, data) — the same rotation for a raw JSON-RPC
 //     eth_call, for header.js, which also runs on pages that
 //     never load ethers.
-// The pool always starts with READ_RPC, so anything that
-// overrides READ_RPC keeps steering the reads.
+// The pool starts with READ_RPC (publicnode since 5 Dec 2026 —
+// see the note at READ_RPC above), so anything that overrides
+// READ_RPC keeps steering the reads.
+// Every single try is time-boxed: rawCall aborts its fetch
+// after RAW_TIMEOUT_MS and attempt() races fn(provider) against
+// ATTEMPT_TIMEOUT_MS. A throttled endpoint that hangs instead
+// of failing (the Indonesian-carrier *.binance.org case) is
+// therefore skipped within seconds instead of stalling the
+// whole rotation.
 window.SymphonyRead = (function () {
   const CFG = window.SYMPHONY_CONFIG || {};
+  const RAW_TIMEOUT_MS = 4000;
+  const ATTEMPT_TIMEOUT_MS = 8000;
   const seen = new Set();
   const urls = [];
   for (const u of [CFG.READ_RPC].concat(CFG.READ_RPCS || [])) {
     if (typeof u === "string" && u && !seen.has(u)) { seen.add(u); urls.push(u); }
   }
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  function withTimeout(promise, ms) {
+    let timer = null;
+    const timeout = new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error("rpc timeout")), ms);
+    });
+    return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+  }
   async function attempt(fn) {
     for (let pass = 0; pass < 2; pass++) {
       for (const url of urls) {
-        try { await fn(new ethers.JsonRpcProvider(url)); return true; }
+        try {
+          await withTimeout(fn(new ethers.JsonRpcProvider(url)), ATTEMPT_TIMEOUT_MS);
+          return true;
+        }
         catch (e) { /* try the next endpoint */ }
       }
       if (pass === 0 && urls.length) await sleep(700);
@@ -114,17 +140,21 @@ window.SymphonyRead = (function () {
     let lastErr = null;
     for (let pass = 0; pass < 2; pass++) {
       for (const url of urls) {
+        const ctl = new AbortController();
+        const timer = setTimeout(() => ctl.abort(), RAW_TIMEOUT_MS);
         try {
           const res = await fetch(url, {
             method: "POST",
             headers: { "content-type": "application/json" },
             body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_call", params: [{ to, data }, "latest"] }),
+            signal: ctl.signal,
           });
           if (!res.ok) throw new Error("rpc " + res.status);
           const j = await res.json();
           if (!j || !j.result || j.result === "0x") throw new Error("rpc empty");
           return j.result;
         } catch (e) { lastErr = e; }
+        finally { clearTimeout(timer); }
       }
       if (pass === 0 && urls.length) await sleep(700);
     }
