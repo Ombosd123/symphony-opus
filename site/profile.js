@@ -481,6 +481,7 @@
     const notes = window.SymphonyMelody ? window.SymphonyMelody.deriveMelody(account) : null;
     renderCard(d, notes);
     show("ppDetailH", true);
+    show("ppDetailDlWrap", !!d.issued);
     show("ppDoc", true);
     const issued = !!d.issued;
     const pub = d.passportClass === "public";
@@ -777,6 +778,255 @@
     btn.disabled = false;
   }
 
+  // ---- the downloadable Detail Passport: the full navy document
+  // rendered to a portrait canvas, badge stamps included. The card
+  // PNG carries no stamps; this is the image that shows them. Same
+  // rule as the card: NO wallet address is ever drawn. ----
+  function drawDocumentCanvas(d, notes) {
+    const W = 1240, H = 1780, X = 84, CW = W - X * 2;
+    const pub = d.passportClass === "public";
+    const GOLD = "#d4af37", GOLD2 = "#f0d47a", MUT = "#a9b4d8";
+    const INK = "#eef0f4", SUB = "#cdd2dc";
+    const cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    const ctx = cv.getContext("2d");
+    const setLS = (px) => { try { ctx.letterSpacing = px + "px"; } catch (e) {} };
+    ctx.fillStyle = "#0a1128"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#0e1a36"; ctx.fillRect(28, 28, W - 56, H - 56);
+    ctx.strokeStyle = "rgba(212,175,55,0.55)"; ctx.lineWidth = 2;
+    ctx.strokeRect(28, 28, W - 56, H - 56);
+    ctx.strokeStyle = "rgba(120,134,175,0.35)"; ctx.lineWidth = 1;
+    ctx.strokeRect(36, 36, W - 72, H - 72);
+    const wrap = (text, maxW) => {
+      const words = String(text).split(/\s+/); const lines = []; let cur = "";
+      for (const w of words) {
+        const t = cur ? cur + " " + w : w;
+        if (ctx.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t;
+      }
+      if (cur) lines.push(cur);
+      return lines;
+    };
+    // Cover
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = GOLD; ctx.font = "700 25px system-ui, sans-serif"; setLS(5);
+    ctx.fillText("SYMPHONY IDENTITY", X, 108);
+    ctx.fillStyle = INK; ctx.font = "700 56px Georgia, 'Times New Roman', serif"; setLS(1);
+    ctx.fillText("MUSIC PASSPORT", X, 168);
+    ctx.fillStyle = MUT; ctx.font = "400 24px system-ui, sans-serif"; setLS(0);
+    ctx.fillText("Rhapsody No. 1 · BNB Chain", X, 208);
+    const chipTxt = pub ? T("pp_chip_public") : T("pp_chip_member");
+    ctx.font = "700 20px system-ui, sans-serif";
+    // measureText ignores the 2px letterSpacing set below — budget it per character.
+    const chipW = ctx.measureText(chipTxt).width + 40 + chipTxt.length * 2;
+    const chipX = W - X - chipW;
+    ctx.strokeStyle = GOLD; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(chipX, 66, chipW, 44, 8); ctx.stroke();
+    ctx.fillStyle = GOLD; setLS(2);
+    ctx.fillText(chipTxt, chipX + 20, 96); setLS(0);
+    ctx.fillStyle = MUT; ctx.font = "400 22px system-ui, sans-serif"; ctx.textAlign = "right";
+    const coverNo = pub
+      ? (d.saleFirstId ? T("pp_cover_no", { n: d.saleFirstId }) : T("pp_cover_no_none"))
+      : (d.passNo ? T("pp_cover_no", { n: d.passNo }) : T("pp_cover_no_none"));
+    ctx.fillText(coverNo, W - X, 142);
+    ctx.textAlign = "left";
+    // Melody staff (the document's navy geometry, scaled to width)
+    ctx.fillStyle = MUT; ctx.font = "400 20px system-ui, sans-serif";
+    ctx.fillText(T("pp_melody_cap"), X, 262);
+    if (notes) {
+      const s = CW / 720;
+      ctx.save(); ctx.translate(X, 282); ctx.scale(s, s);
+      ctx.strokeStyle = "#3d4f8a"; ctx.lineWidth = 1;
+      for (const st of [2, 4, 6, 8, 10]) {
+        ctx.beginPath(); ctx.moveTo(4, Y(st)); ctx.lineTo(716, Y(st)); ctx.stroke();
+      }
+      ctx.strokeStyle = "#e8e6df"; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(708, Y(10)); ctx.lineTo(708, Y(2)); ctx.stroke();
+      ctx.fillStyle = "#e8e6df"; ctx.fillRect(712, Y(10), 3.4, Y(2) - Y(10));
+      notes.forEach((n, i) => {
+        const step = stepOf(n.midi);
+        const x = 34 + i * 92, y = Y(step);
+        ctx.strokeStyle = "#3d4f8a"; ctx.lineWidth = 1;
+        if (step <= 0) { ctx.beginPath(); ctx.moveTo(x - 11, Y(0)); ctx.lineTo(x + 11, Y(0)); ctx.stroke(); }
+        if (step >= 12) { ctx.beginPath(); ctx.moveTo(x - 11, Y(12)); ctx.lineTo(x + 11, Y(12)); ctx.stroke(); }
+        const up = step <= 5;
+        const sx = up ? x + 5 : x - 5, sy = up ? y - 26 : y + 26;
+        ctx.strokeStyle = "#e8e6df"; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(sx, y); ctx.lineTo(sx, sy); ctx.stroke();
+        if (n.beats === 0.5) {
+          const dir = up ? 1 : -1;
+          ctx.fillStyle = "#e8e6df";
+          ctx.beginPath();
+          ctx.moveTo(sx, sy);
+          ctx.quadraticCurveTo(sx + 10, sy + 4 * dir, sx + 8, sy + 14 * dir);
+          ctx.quadraticCurveTo(sx + 7, sy + 6 * dir, sx, sy + 4 * dir);
+          ctx.closePath(); ctx.fill();
+        }
+        ctx.save(); ctx.translate(x, y); ctx.rotate(-18 * Math.PI / 180);
+        ctx.fillStyle = "#f0d47a";
+        ctx.beginPath(); ctx.ellipse(0, 0, 5.6, 4, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      });
+      ctx.restore();
+      ctx.fillStyle = MUT; ctx.font = "400 23px system-ui, sans-serif";
+      ctx.fillText(notes.map((n) => n.name).join(" · "), X, 282 + 72 * s + 38);
+    }
+    // Identity fields (same values as the document on the page)
+    const sheetK = pub ? T("pp_f_salepass") : T("pp_f_sheet");
+    const sheetV = pub
+      ? (d.saleFirstId ? T("pp_salepass_val", { n: d.saleFirstId }) : "—")
+      : (d.passNo ? T("sb_sheet_of", { n: d.passNo }) : "—");
+    const passK = pub ? T("pp_f_bought") : T("pp_f_pass");
+    const passV = pub ? String(d.primaryCount || 0)
+      : (d.passNo ? T("pp_pass_val", { n: d.passNo }) : "—");
+    const statusV = pub ? T("pp_status_public")
+      : (d.hasPass ? T("pp_status_reg") : T("pp_status_held_no"));
+    const fields = [
+      [T("pp_f_agentid"), displayName(d)], [sheetK, sheetV], [passK, passV],
+      [T("pp_f_status"), statusV], [T("pp_f_network"), "BNB Smart Chain"],
+    ];
+    fields.forEach(([k, v], i) => {
+      const fx = X + (i % 3) * 360, fy = 520 + Math.floor(i / 3) * 96;
+      ctx.fillStyle = "#97834f"; ctx.font = "700 18px system-ui, sans-serif"; setLS(2);
+      ctx.fillText(k.toUpperCase(), fx, fy);
+      ctx.fillStyle = INK; ctx.font = "700 28px Georgia, 'Times New Roman', serif"; setLS(0);
+      ctx.fillText(v, fx, fy + 36);
+    });
+    // Participation record
+    const s2 = d.sale || {};
+    const refsV = pub
+      ? (d.refAccrued !== null && d.refAccrued !== undefined ? String(d.refAccrued / (5000n * 10n ** 18n)) : "—")
+      : (d.refs === null || d.refs === undefined ? "—" : String(d.refs));
+    const saleV = pub ? String(d.primaryCount || 0)
+      : (s2.passHeld !== undefined ? String(s2.passHeld) : T("pp_sale_none"));
+    const rows = [
+      [T("prof_total"), String(d.total)],
+      [T("prof_streak"), String(d.streak)],
+      [T("prof_today"), d.checkedToday ? T("prof_today_done") : T("prof_today_pending")],
+      [T("pp_refs"), refsV],
+      [T("pp_sale_passes"), saleV],
+    ];
+    ctx.fillStyle = GOLD; ctx.font = "700 22px system-ui, sans-serif"; setLS(3);
+    ctx.fillText(T("pp_record").toUpperCase(), X, 756); setLS(0);
+    rows.forEach(([k, v], i) => {
+      const ry = 800 + i * 46;
+      ctx.fillStyle = SUB; ctx.font = "400 24px system-ui, sans-serif";
+      ctx.fillText(k, X, ry);
+      ctx.fillStyle = INK; ctx.font = "700 24px system-ui, sans-serif"; ctx.textAlign = "right";
+      ctx.fillText(v, W - X, ry);
+      ctx.textAlign = "left";
+      ctx.strokeStyle = "rgba(61,79,138,0.5)"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(X, ry + 14); ctx.lineTo(W - X, ry + 14); ctx.stroke();
+    });
+    let nextTxt = "";
+    for (let t = 1; t <= 4; t++) {
+      if (!d.badges[t]) { nextTxt = T("prof_next", { name: BADGE_NAMES[t], d: BADGE_DAYS[t] }); break; }
+    }
+    let curY = 800 + 5 * 46 + 12;
+    if (nextTxt) {
+      ctx.fillStyle = MUT; ctx.font = "400 21px system-ui, sans-serif";
+      ctx.fillText(nextTxt, X, curY);
+    }
+    // Soundcheck stamps — circles, as in the document
+    const stY = curY + 62;
+    ctx.fillStyle = GOLD; ctx.font = "700 22px system-ui, sans-serif"; setLS(3);
+    ctx.fillText(T("pp_stamps").toUpperCase(), X, stY); setLS(0);
+    const drawStampC = (cx, cy, name, day, earned, rot) => {
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot * Math.PI / 180);
+      const R = 96;
+      if (earned) {
+        ctx.strokeStyle = GOLD; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = "rgba(212,175,55,0.55)"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(0, 0, R - 10, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = GOLD2;
+      } else {
+        ctx.globalAlpha = 0.55;
+        ctx.strokeStyle = "#5a6a9e"; ctx.lineWidth = 3; ctx.setLineDash([10, 7]);
+        ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#7d8ab3";
+      }
+      ctx.textAlign = "center";
+      ctx.font = "400 26px system-ui, sans-serif";
+      ctx.fillText("★", 0, -38);
+      ctx.font = "700 25px system-ui, sans-serif";
+      const words = name.split(" ");
+      const lines = words.length > 1 ? [words[0], words.slice(1).join(" ")] : words;
+      lines.forEach((ln, i) => ctx.fillText(ln, 0, -6 + i * 28));
+      ctx.font = "400 16px system-ui, sans-serif"; setLS(1.5);
+      const dayTxt = (T("pp_stamp_day", { d: day }) + " · " + (earned ? T("prof_earned") : T("pp_notyet"))).toUpperCase();
+      ctx.fillText(dayTxt, 0, lines.length > 1 ? 52 : 38);
+      setLS(0); ctx.textAlign = "left";
+      ctx.restore();
+    };
+    const stampCY = stY + 128;
+    for (let t = 1; t <= 4; t++) {
+      drawStampC(X + 108 + (t - 1) * 218, stampCY, BADGE_NAMES[t], BADGE_DAYS[t], !!d.badges[t], STAMP_ROTS[t - 1]);
+    }
+    drawStampC(X + 108 + 4 * 218, stampCY, "OPUS MAGNUM", 14, !!d.magnum, STAMP_ROTS[4]);
+    ctx.fillStyle = MUT; ctx.font = "400 19px system-ui, sans-serif";
+    wrap(T("pp_stamps_note"), CW).forEach((ln, i) => ctx.fillText(ln, X, stampCY + 138 + i * 26));
+    // VERS ribbon
+    const versAmt = !CFG.VERS_ADDRESS ? "0" : (s2.vers !== undefined ? String(s2.vers) : "—");
+    const versTxt = !CFG.VERS_ADDRESS ? T("pp_vers_soon") : T("pp_vers_note");
+    const vY = stampCY + 218;
+    // The note starts right of the VERS label block and the ribbon
+    // grows with the wrapped line count, so no language's text can
+    // overlap the label or be cut mid-sentence.
+    ctx.font = "400 19px system-ui, sans-serif";
+    const versLines = wrap(versTxt, 660).slice(0, 5);
+    const ribH = Math.max(104, 44 + (versLines.length - 1) * 26 + 28);
+    ctx.fillStyle = "rgba(212,175,55,0.07)"; ctx.strokeStyle = "rgba(212,175,55,0.45)"; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.roundRect(X, vY, CW, ribH, 12); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = INK; ctx.font = "700 30px Georgia, 'Times New Roman', serif"; setLS(2.5);
+    ctx.fillText("VERS", X + 28, vY + 46); setLS(0);
+    ctx.fillStyle = MUT; ctx.font = "400 16px system-ui, sans-serif"; setLS(1.6);
+    ctx.fillText(T("pp_vers_lab").toUpperCase(), X + 28, vY + 76); setLS(0);
+    ctx.font = "400 19px system-ui, sans-serif"; ctx.fillStyle = SUB;
+    versLines.forEach((ln, i) => ctx.fillText(ln, X + 300, vY + 44 + i * 26));
+    ctx.fillStyle = GOLD2; ctx.font = "700 44px Georgia, 'Times New Roman', serif"; ctx.textAlign = "right";
+    ctx.fillText(versAmt, W - X - 28, vY + 66);
+    ctx.textAlign = "left";
+    // Songbook line
+    const sbTxt = pub ? T("pp_songbook_public")
+      : (d.passNo && d.songbook ? T("pp_songbook", { p: d.songbook.page, n: d.songbook.sheet }) : "");
+    if (sbTxt) {
+      ctx.fillStyle = MUT; ctx.font = "400 20px system-ui, sans-serif";
+      wrap(sbTxt, CW).forEach((ln, i) => ctx.fillText(ln, X, vY + ribH + 40 + i * 27));
+    }
+    // Footer
+    ctx.strokeStyle = "rgba(212,175,55,0.4)"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(X, H - 96); ctx.lineTo(W - X, H - 96); ctx.stroke();
+    ctx.fillStyle = MUT; ctx.font = "400 17px system-ui, sans-serif"; setLS(2.5);
+    ctx.fillText("symphony-opus.pages.dev", X, H - 58);
+    ctx.textAlign = "right"; ctx.fillText("BNB SMART CHAIN", W - X, H - 58);
+    ctx.textAlign = "left"; setLS(0);
+    return cv;
+  }
+
+  async function downloadDetail() {
+    const btn = $("ppDetailDownloadBtn");
+    if (!btn || btn.disabled || !account) return;
+    btn.disabled = true;
+    try {
+      await load(); // fresh live reads at click time
+      if (lastData && lastData.issued) {
+        const notes = window.SymphonyMelody ? window.SymphonyMelody.deriveMelody(account) : null;
+        const cv = drawDocumentCanvas(lastData, notes);
+        const blob = await new Promise((r) => cv.toBlob(r, "image/png"));
+        if (blob) {
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "my-detail-passport.png";
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+        }
+      }
+    } catch (e) { /* a failed download never breaks the page */ }
+    btn.disabled = false;
+  }
+
   // ---- melody playback (own address only; sound toggle gates it) ----
   function refreshPlayLabel() {
     const b = $("ppPlayBtn");
@@ -815,6 +1065,8 @@
 
   const dlBtn = $("ppDownloadBtn");
   if (dlBtn) dlBtn.addEventListener("click", downloadCard);
+  const detailDlBtn = $("ppDetailDownloadBtn");
+  if (detailDlBtn) detailDlBtn.addEventListener("click", downloadDetail);
   const seatDlBtn = $("seatDownloadBtn");
   if (seatDlBtn) seatDlBtn.addEventListener("click", () => {
     const c = $("seatCanvas");
