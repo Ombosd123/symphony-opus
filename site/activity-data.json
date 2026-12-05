@@ -1,7 +1,13 @@
 {
- "updated": 1796493910,
- "lastBlock": 137615851,
+ "updated": 1796508322,
+ "lastBlock": 137647852,
  "badges": [
+  {
+   "badge": 1,
+   "id": 541,
+   "block": 137638406,
+   "name": "r4n664"
+  },
   {
    "badge": 1,
    "id": 540,
@@ -355,12 +361,6 @@
    "id": 482,
    "block": 137389058,
    "name": "xyra"
-  },
-  {
-   "badge": 1,
-   "id": 481,
-   "block": 137385870,
-   "name": "zhemayel"
   }
  ],
  "buys": []
