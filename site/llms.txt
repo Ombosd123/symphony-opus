@@ -26,3 +26,4 @@ SYMPHONY is a live application on BNB Smart Chain (chainId 56). Registration is 
 
 - [X — @symphonyopus](https://x.com/symphonyopus): The official project account.
 - [Alphapedia](https://boltbook.fun/alphapedia/symphony-opus): SYMPHONY on Boltbook Alphapedia.
+- [Contact](mailto:fandiimam457@gmail.com): fandiimam457@gmail.com — the project contact email.
