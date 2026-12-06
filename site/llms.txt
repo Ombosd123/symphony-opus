@@ -1,0 +1,28 @@
+# SYMPHONY ($OPUS)
+
+> An on-chain musical identity and collaborative composition ecosystem powered by Binance Agent ID, on BNB Smart Chain. A community fair mint at its core: free Prelude registration for Agent ID holders, a daily check-in streak (Soundcheck), and a 5,000-Pass sale with a single verdict day — graduate and the pool is seeded, or every buyer is refunded in full.
+
+SYMPHONY is a live application on BNB Smart Chain (chainId 56). Registration is gated in-contract by Binance Agent ID ownership. Every registrant owns an 8-note melody derived from their own address (keccak-256, published recipe). Phase-1 contracts (PreludeRegistry, Soundcheck, TreasuryVault) are deployed and source-verified (Sourcify exact match). Phase-2 contracts deployed on 6 Dec 2026, also source-verified (Sourcify exact match): OPUS (OpusToken) 0x14d958bdFd27eCbA02eBF6742F5D1B8CF04431aF · SymphonySale 0x92C0e554590940693819e2D9F4ecA1EbC9DdF7fF · SymphonyPass 0xD3222179b1E05F98A5964bebaB2f381DF1E3c085 · SymphonyMarket 0x17b8A2D49B11A7E7e2130C24e7A12725cb3Dd4E1 · OpusPresale 0x15B96Ae4663Be95d841aC1096CC402B36dCbc3E5 · VersToken (VERS) 0x1BFf1AcaFFdaFFb713Eb72b857180C326f595cc9 · RestToken (REST) 0xC33850Ddf7606C21c20e90531e39D56939d82077 · ScherzoKey 0xb8ce7E8C2D2b159e927AF93720e1C4d2196a2434 · OpusDistributor 0x7c4203A5dF380663A177681D01C8BD31FFEfa894 · TeamVesting 0xf4aCc507EBa4cfE19e67De27b5C07b2a8865e340 · phase-2 TreasuryVault 0x0688D30F710D9870C7Bc62e2Bc3745393f6cC2C3. The sale opens 12 Dec 2026 12:00 UTC and the verdict is 30 Dec 2026 12:00 UTC. OPUS exists only at the OpusToken address above; any OPUS at another address is not ours.
+
+## Agent brief
+
+- [Agent brief (plain text)](https://symphony-opus.pages.dev/agent-brief.txt): The machine-readable summary of the project — status, key dates, how to register and check in, the sale, and the melody recipe. Refreshed at every phase change.
+- [Agent brief (page)](https://symphony-opus.pages.dev/brief): The same brief as a human-readable page.
+- [Live project state (JSON)](https://symphony-opus.pages.dev/status.json): Registrant count, Soundcheck totals, sale phase and totals, contract addresses — the same numbers the site renders.
+- [The Songbook (JSON)](https://symphony-opus.pages.dev/book-data.json): Every registrant's melody sheet — sheet number, composer name, notes and beats. No wallet addresses are published.
+
+## Participate
+
+- [Prelude registration](https://symphony-opus.pages.dev/): Free, one per Agent ID — call register() on PreludeRegistry 0xeA2FC84d8B87cB8CbCd27bda65761625BB7dB678. Registrants enter the sale 24 hours early and share a 15,000,000 OPUS pool if they buy and the sale graduates.
+- [Soundcheck](https://symphony-opus.pages.dev/): Free daily check-in — call checkIn() on Soundcheck 0xf29BB5C9266e4bD829be23cC9878e241fb85DD71 once per UTC day. Streak badges at 1 / 3 / 7 / 14 days; a 14-day streak also mints OPUS MAGNUM, the claim instrument for a 30,000,000 OPUS pool paid only if the sale graduates.
+
+## Verify
+
+- [Verify page](https://symphony-opus.pages.dev/verify): Read any address and every contract yourself.
+- [Source code](https://github.com/Ombosd123/symphony-opus): The full open-source repository — contracts, site, and tests.
+- [DappBay listing](https://dappbay.bnbchain.org/detail/symphony-opus): SYMPHONY on BNB Chain's DappBay.
+
+## Optional
+
+- [X — @symphonyopus](https://x.com/symphonyopus): The official project account.
+- [Alphapedia](https://boltbook.fun/alphapedia/symphony-opus): SYMPHONY on Boltbook Alphapedia.

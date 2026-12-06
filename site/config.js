@@ -19,16 +19,16 @@ window.SYMPHONY_CONFIG = {
   // opens only when the market contract itself reports open
   // (sale sold out AND before the verdict — SPEC §23), so filling
   // the addresses alone never opens it early.
-  SALE_ADDRESS: "", // SymphonySale
-  PASS_ADDRESS: "", // SymphonyPass
-  MARKET_ADDRESS: "", // SymphonyMarket
-  MARKET_DEPLOY_BLOCK: 0, // SymphonyMarket deployment block — the Listed-event scan starts here
-  SALE_DEPLOY_BLOCK: 0, // SymphonySale deployment block — the passport's PassBought/PassMinted scans start here (fill after deploy)
+  SALE_ADDRESS: "0x92C0e554590940693819e2D9F4ecA1EbC9DdF7fF", // SymphonySale
+  PASS_ADDRESS: "0xD3222179b1E05F98A5964bebaB2f381DF1E3c085", // SymphonyPass
+  MARKET_ADDRESS: "0x17b8A2D49B11A7E7e2130C24e7A12725cb3Dd4E1", // SymphonyMarket
+  MARKET_DEPLOY_BLOCK: 137762252, // SymphonyMarket deployment block — the Listed-event scan starts here
+  SALE_DEPLOY_BLOCK: 137761308, // SymphonySale deployment block — the passport's PassBought/PassMinted scans start here (fill after deploy)
   PRELUDE_DEPLOY_BLOCK: 135078488, // PreludeRegistry deployment block — the Registered-event scan starts here
   SOUNDCHECK_DEPLOY_BLOCK: 135078923, // Soundcheck deployment block — the BadgeMinted-event scan starts here
-  VERS_ADDRESS: "", // VersToken
-  REST_ADDRESS: "", // RestToken
-  PRESALE_ADDRESS: "", // OpusPresale
+  VERS_ADDRESS: "0x1BFf1AcaFFdaFFb713Eb72b857180C326f595cc9", // VersToken
+  REST_ADDRESS: "0xC33850Ddf7606C21c20e90531e39D56939d82077", // RestToken
+  PRESALE_ADDRESS: "0x15B96Ae4663Be95d841aC1096CC402B36dCbc3E5", // OpusPresale
 
   // --- Fixed network / ecosystem values ---
   AGENT_ID_REGISTRY: "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F",
