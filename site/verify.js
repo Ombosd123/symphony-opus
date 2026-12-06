@@ -156,6 +156,7 @@
     ["RestToken (REST)", CFG.REST_ADDRESS],
     ["OpusPresale", CFG.PRESALE_ADDRESS],
     ["SymphonyMarket", CFG.MARKET_ADDRESS],
+    ["TreasuryVault", CFG.VAULT2_ADDRESS],
   ];
   function contractRow(name, addr) {
     if (!addr) {
