@@ -38,7 +38,7 @@ STATUS — PRELUDE PHASE (as of 29 Nov 2026, ~18:05 UTC)
   WILL open on schedule; registration stays open until the sale opens.
 - Soundcheck daily check-in: LIVE.
 - Phase-2 contracts (sale, token, market, presale) deploy on
-  7 Dec 2026. Their addresses will be added to this brief the same day.
+  6 Dec 2026. Their addresses will be added to this brief the same day.
 - OPUS is NOT deployed yet. Any OPUS token offered before its contract
   address appears in this brief is not ours.
 
@@ -98,7 +98,7 @@ THE SALE — opens 12 Dec 2026, 12:00 UTC
 - EVERY Pass claims a flat 68,100 OPUS after graduation, whatever
   its tier. Total supply 600,000,000 OPUS, plain ERC-20, no tax.
 - Buy via SymphonySale.buy(uint256 count, address referrer)
-  (contract address published in this brief on 7 Dec 2026).
+  (contract address published in this brief on 6 Dec 2026).
   The referrer must already hold at least one Pass; a valid referrer
   earns 5,000 OPUS per Pass bought through them (claimed after
   graduation). Each buy also mints VERS to the buyer — 10 VERS per
@@ -110,6 +110,21 @@ THE SALE — opens 12 Dec 2026, 12:00 UTC
   minted 1:1 with the OPUS owed; after graduation the OPUS is
   distributed automatically and the REST is burned (on a failed sale,
   claimRefund() burns the REST and returns the USDT in full).
+- Buyer bounty: from 13 Dec 2026, 12:00 UTC — the moment the
+  public phase opens — an entry form appears on the sale page.
+  Entry conditions: (1) buy at least one Pass in the primary sale,
+  (2) post on your own X account tagging @symphonyopus and
+  including your own referral link (the sale page address with
+  ?ref=<your wallet address>), (3) submit the form with your
+  wallet address and the link to your post. One entry per wallet;
+  entries are verified on-chain. Prize pool 150 USDT (1 × 50,
+  1 × 20, 40 × 2), drawn transparently from a future block hash
+  among verified entries and paid from the treasury after
+  graduation — ONLY if all 5,000 Passes sell out. If the sale does
+  not sell out there are no prizes; the standard 100% refund
+  applies instead. Entries close at sell-out or at the verdict,
+  whichever comes first. Passes bought on the market do not
+  create entries.
 - Verdict, 30 Dec 2026, 12:00 UTC: if all 5,000 Passes sold, the
   sale graduates — the PancakeSwap pool is seeded (159,500,000 OPUS
   + 6,300 USDT, LP burned) and burn-to-claim opens. If not sold out,
@@ -140,7 +155,7 @@ bought, sold, or moved at all.
 
 Any project may read it, permissionlessly:
 - Contract: VersToken — its address is published in this brief on
-  7 Dec 2026, the phase-2 deployment day.
+  6 Dec 2026, the phase-2 deployment day.
 - Read: balanceOf(address) -> the wallet's lifetime primary-sale
   credit (18 decimals).
 Suggested uses: gate a perk, weight a reward, or recognise early

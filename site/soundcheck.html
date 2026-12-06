@@ -45,6 +45,16 @@
       <figure><img src="assets/badge-full-score.webp" alt="FULL SCORE"><figcaption data-i18n="b4_desc">Day 14 — FULL SCORE</figcaption></figure>
       <figure><img src="assets/opus-magnum.webp" alt="OPUS MAGNUM"><figcaption data-i18n="b5_desc">Full set — OPUS MAGNUM</figcaption></figure>
     </div>
+    <div class="maestros" id="maestros" hidden>
+      <h3 data-i18n="sc_maestros_title">The Maestros — OPUS MAGNUM holders</h3>
+      <p class="small muted" data-i18n="sc_maestros_text">Fourteen days, not one missed. These composers completed the full Soundcheck set and hold the OPUS MAGNUM. Every name below is a completed fourteen-day streak, verified on-chain.</p>
+      <ul class="maestro-list" id="maestroList"></ul>
+      <div id="maestroPager" class="sb-pager" hidden>
+        <button id="maestroPrev" type="button" data-i18n="sb_prev">‹ Previous page</button>
+        <span id="maestroPageInfo"></span>
+        <button id="maestroNext" type="button" data-i18n="sb_next">Next page ›</button>
+      </div>
+    </div>
     <p class="status" id="mySoundcheck"></p>
     <button id="checkInBtn" data-i18n="sc_btn_checkin">Check in today</button>
     <button id="repairBtn" class="ghost" data-i18n="sc_btn_repair">Repair a missed day (0.1 USDT)</button>
@@ -73,5 +83,6 @@
 <script src="app.js"></script>
 <script src="market.js"></script>
 <script src="sale.js"></script>
+<script src="maestros.js"></script>
 </body>
 </html>

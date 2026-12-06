@@ -221,7 +221,7 @@ setInterval(refreshPublic, 60000);
 
 // ---------- homepage sale strip ----------
 // A slim live line directly under the hero, present ONLY while the
-// sale is actually running: the sale address published (7 Dec),
+// sale is actually running: the sale address published (6 Dec),
 // now inside [SALE_OPEN_TS, SALE_END_TS), and a totalSold read that
 // actually succeeded through the read pool. Any doubt — no address,
 // outside the window, every endpoint dead — and the strip simply

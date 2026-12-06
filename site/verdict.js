@@ -253,7 +253,7 @@
   // ---------- boot ----------
   if (!deployed(CFG.SALE_ADDRESS)) {
     // Pre-deploy: the dormant state. No reads, no invented numbers —
-    // the two endings below are the whole page until 7 Dec.
+    // the two endings below are the whole page until 6 Dec.
     $("vrDormant").hidden = false;
     return;
   }

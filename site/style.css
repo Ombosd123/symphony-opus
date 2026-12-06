@@ -761,3 +761,18 @@ main section { animation: symphonyRise 0.7s ease both; }
 .faqgroup { margin: 30px 0 12px; padding-top: 18px; border-top: 1px solid var(--line, #2a3350); }
 .faqchips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
 .faqchips a { padding: 5px 12px; border: 1px solid var(--line, #2a3350); border-radius: 999px; text-decoration: none; font-size: 0.9em; }
+
+/* Maestros roster (Soundcheck) — OPUS MAGNUM holders, names only. */
+.maestros { margin-top: 28px; border: 1px solid var(--gold); border-radius: 12px; padding: 18px 20px; background: var(--card); }
+.maestros h3 { margin-top: 0; }
+.maestro-list { list-style: none; margin: 12px 0 0; padding: 0; }
+.maestro-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding: 10px 0; border-top: 1px solid var(--line); }
+.maestro-row:first-child { border-top: 0; padding-top: 2px; }
+.maestro-name { color: var(--gold2); font-weight: 700; font-size: 17px; }
+.maestro-meta { color: var(--muted); font-size: 13px; }
+.maestro-link { margin-left: auto; font-size: 13px; white-space: nowrap; }
+
+/* Buyer bounty panel (Sale) — date-gated, appears 13 Dec 2026. */
+.bounty { margin-top: 28px; border: 1px solid var(--gold); border-radius: 12px; padding: 18px 20px; background: var(--card); }
+.bounty h3 { margin-top: 0; }
+.bounty-btn { display: inline-block; padding: 9px 18px; border: 1px solid var(--gold); border-radius: 8px; color: var(--gold2); font-weight: 700; text-decoration: none; }

@@ -15,7 +15,7 @@
 //     4,501–5,000 × 2 — the same per-position math the contract's
 //     own buy loop charges, straddles included), as a coverage
 //     ratio. Dormant until config.js carries the sale address
-//     (deploy day, 7 Dec 2026): until then the panel shows the
+//     (deploy day, 6 Dec 2026): until then the panel shows the
 //     deploy date, exactly like the Verify page's phase-2 rows.
 //  3. Presale escrow: USDT held, USDT contributed in total, and
 //     OPUS sold against the 5,000,000 presale cap (opusSold() /

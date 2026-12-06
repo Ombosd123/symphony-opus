@@ -1,7 +1,7 @@
 // sale.js — SYMPHONY primary sale + direct presale UI (phase 2).
 //
 // Both sections stay in their published info-only state until the
-// phase-2 addresses are filled in config.js (deploy day, 7 Dec
+// phase-2 addresses are filled in config.js (deploy day, 6 Dec
 // 2026). Filling an address alone can never sell anything early:
 // the sale widget offers purchases only when the chain time is at
 // or past SALE_OPEN_TS and the sale contract has not been decided,
@@ -171,6 +171,7 @@
     });
     state.loadError = !okRead;
     renderSale();
+    renderBounty();
   }
 
   function salePhase() {
@@ -433,6 +434,48 @@
     await refreshPresale();
   }
 
+  // ================= buyer bounty panel =================
+  // Date-gated only: the panel appears by itself when the public
+  // phase opens (SALE_OPEN_TS + 24h = 13 Dec 2026, 12:00 UTC) and
+  // closes at sell-out or at the verdict (SALE_END_TS). It needs
+  // no contract to appear; once the sale state is loaded it also
+  // reports the live sold count and the Tier 1 note. The entry
+  // form itself is a Google Form (BOUNTY_FORM_URL in config.js —
+  // see ../BOUNTY-FORM-SPEC.md); while the URL is empty the panel
+  // shows its pending line instead of the button.
+  function renderBounty() {
+    const panel = $("bountyPanel");
+    if (!panel) return;
+    const openTs = (CFG.SALE_OPEN_TS || 0) + PRELUDE_WINDOW_S;
+    const now = nowS();
+    if (!openTs || now < openTs) { panel.hidden = true; return; }
+    const closed = now >= (CFG.SALE_END_TS || Infinity)
+      || state.graduated || state.failed
+      || (state.loaded && state.totalSold >= TOTAL);
+    panel.hidden = false;
+    setStatus("bountyNote", closed ? ""
+      : state.loaded && state.totalSold >= T1_END ? T("bounty_note_t1")
+      : T("bounty_note_open"));
+    setStatus("bountyStatus", closed ? T("bounty_closed")
+      : state.loaded ? T("bounty_status", { sold: fmtInt(state.totalSold), total: fmtInt(TOTAL) })
+      : "");
+    const btnWrap = $("bountyBtnWrap");
+    const pending = $("bountyPending");
+    const url = typeof CFG.BOUNTY_FORM_URL === "string" ? CFG.BOUNTY_FORM_URL.trim() : "";
+    if (closed) {
+      if (btnWrap) btnWrap.hidden = true;
+      if (pending) pending.hidden = true;
+    } else if (url) {
+      const btn = $("bountyBtn");
+      if (btn) btn.href = url;
+      if (btnWrap) btnWrap.hidden = false;
+      if (pending) pending.hidden = true;
+    } else {
+      if (btnWrap) btnWrap.hidden = true;
+      if (pending) pending.hidden = false;
+    }
+  }
+
   // ================= wiring =================
   function wireClick(id, fn, statusId) {
     const el = $(id);
@@ -451,4 +494,9 @@
     else boot();
     setInterval(boot, 60000);
   }
+  // The bounty panel is date-gated and renders even before the
+  // phase-2 addresses exist.
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderBounty);
+  else renderBounty();
+  setInterval(renderBounty, 60000);
 })();

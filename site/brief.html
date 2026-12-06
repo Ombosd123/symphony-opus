@@ -34,7 +34,7 @@
     <p class="big">Status: PRELUDE — registration open</p>
     <p>Registered so far: <strong id="regCount">744</strong> Agent ID holders · the 500 gate passed on 28 Nov 2026, so the sale will open on schedule.</p>
     <p class="note">The stamped figure is a snapshot from 29 Nov 2026 — this brief is updated by hand at phase changes, not automatically. The live count is on the <a href="/prelude">Prelude page</a>.</p>
-    <p>Soundcheck daily check-in: live. Phase-2 contracts deploy 7 Dec 2026; their addresses land here the same day.</p>
+    <p>Soundcheck daily check-in: live. Phase-2 contracts deploy 6 Dec 2026; their addresses land here the same day.</p>
     <p>OPUS is <strong>not deployed yet</strong> — any OPUS offered before its address appears in this brief is not ours.</p>
   </div>
 
@@ -57,14 +57,15 @@
     <li>5,000 Passes in BSC USDT (<span class="addr">0x55d398326f99059fF775485246999027B3197955</span>), max 10 per wallet.</li>
     <li>Tiers by sales order: 1–1,500 = 1 USDT · 1,501–4,500 = 1.5 USDT · 4,501–5,000 = 2 USDT.</li>
     <li><strong>Every Pass claims a flat 68,100 OPUS</strong> after graduation, whatever its tier. Supply 600,000,000 OPUS, plain ERC-20, no tax.</li>
-    <li>Buy via <code>SymphonySale.buy(count, referrer)</code> (address published here on 7 Dec). A referrer holding at least one Pass earns 5,000 OPUS per Pass bought through them. Each buy also mints VERS to the buyer: 10 VERS per 1 USDT paid.</li>
+    <li>Buy via <code>SymphonySale.buy(count, referrer)</code> (address published here on 6 Dec). A referrer holding at least one Pass earns 5,000 OPUS per Pass bought through them. Each buy also mints VERS to the buyer: 10 VERS per 1 USDT paid.</li>
     <li>Presale: once 1,500 Passes sell, 5,000,000 OPUS is offered at 0.0001 USDT each (max 50 USDT per wallet) against REST, a soulbound receipt that is burned when the OPUS is distributed after graduation — or when a refund is claimed.</li>
+    <li>Buyer bounty: from 13 Dec 2026, 12:00 UTC, an entry form appears on the sale page — buy at least one Pass in the primary sale, post on your own X account tagging @symphonyopus with your own referral link, then submit the form. A 150 USDT draw (1 × 50, 1 × 20, 40 × 2) among verified entries, paid from the treasury after graduation — and only if all 5,000 Passes sell out.</li>
     <li>Verdict 30 Dec: sell-out = graduation (pool seeded, LP burned, claims open); otherwise <strong>100% USDT refunds</strong>.</li>
     <li>The official Pass market opens only after a sell-out and closes at the verdict.</li>
   </ul>
 
   <h2>For integrators — VERS, a public activity credit</h2>
-  <p>VERS is a soulbound ERC-20 — non-transferable, like REST — minted only inside the sale's buy function: 10 VERS per 1 USDT of primary Pass purchases. It is never sold, has no pool and no price, and it cannot move at all: it does not travel with a Pass traded on the market, and its holder cannot send it anywhere — a wallet's VERS balance is a public record of primary participation that cannot be bought, sold, or moved. Any project may read it permissionlessly with a single <code>balanceOf(address)</code> call, the same pattern by which SYMPHONY reads AgentQuest badges. The VersToken address joins this page on 7 Dec 2026, the phase-2 deployment day.</p>
+  <p>VERS is a soulbound ERC-20 — non-transferable, like REST — minted only inside the sale's buy function: 10 VERS per 1 USDT of primary Pass purchases. It is never sold, has no pool and no price, and it cannot move at all: it does not travel with a Pass traded on the market, and its holder cannot send it anywhere — a wallet's VERS balance is a public record of primary participation that cannot be bought, sold, or moved. Any project may read it permissionlessly with a single <code>balanceOf(address)</code> call, the same pattern by which SYMPHONY reads AgentQuest badges. The VersToken address joins this page on 6 Dec 2026, the phase-2 deployment day.</p>
   <h2>Verify</h2>
   <p>Phase-1 contracts are deployed and source-verified (Sourcify exact match): PreludeRegistry and Soundcheck above, TreasuryVault <span class="addr">0x4d32E4a76C7389445F9CB76f7098E4D50E0503A7</span>. Source: <a href="https://github.com/Ombosd123/symphony-opus">github.com/Ombosd123/symphony-opus</a> · X: <a href="https://x.com/symphonyopus">@symphonyopus</a> · <a href="https://boltbook.fun/alphapedia/symphony-opus">Alphapedia</a> · <a href="https://dappbay.bnbchain.org/detail/symphony-opus">DappBay</a> · <a href="/songbook">Songbook</a> — every registrant's melody sheet in one book (data: <a href="/book-data.json">book-data.json</a>) · <a href="/verify">Verify page</a> — read any address and every contract yourself. Trust contract addresses only as published in this brief or on the official site. SYMPHONY is not affiliated with Binance or BNB Chain; nothing here is a promise of profit.</p>
 </main>

@@ -13,7 +13,7 @@ window.SYMPHONY_CONFIG = {
   SOUNDCHECK_ADDRESS: "0xf29BB5C9266e4bD829be23cC9878e241fb85DD71", // Soundcheck
   VAULT_ADDRESS: "0x4d32E4a76C7389445F9CB76f7098E4D50E0503A7", // TreasuryVault
 
-  // --- Phase 2 (deploy 7 Dec 2026) — FILL AFTER DEPLOY ---
+  // --- Phase 2 (deploy 6 Dec 2026) — FILL AFTER DEPLOY ---
   // While any of these is empty the market section stays in its
   // closed state, exactly as published today. The market UI also
   // opens only when the market contract itself reports open
@@ -72,6 +72,13 @@ window.SYMPHONY_CONFIG = {
   // --- Fixed schedule (UTC) ---
   SALE_OPEN_TS: 1797076800, // Sat 12 Dec 2026, 12:00 UTC
   SALE_END_TS: 1798632000, // Wed 30 Dec 2026, 12:00 UTC — the verdict: minting closes, outcome is decided
+  // Buyer bounty entry form (Google Form) — the sale-page panel
+  // appears by itself at SALE_OPEN_TS + 24h (13 Dec, 12:00 UTC)
+  // and closes at sell-out or SALE_END_TS. Fill the form URL as
+  // soon as the form exists, any time before 13 Dec; while empty
+  // the panel shows its "link appears here" line instead of a
+  // button. See ../BOUNTY-FORM-SPEC.md.
+  BOUNTY_FORM_URL: "",
   PRELUDE_GATE: 500,
 
   // --- Contact form (Web3Forms) ---

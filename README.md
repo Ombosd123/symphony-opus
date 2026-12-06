@@ -103,7 +103,7 @@ anywhere at all. A wallet's VERS balance is therefore a public record of
 primary participation that cannot be bought, sold, or moved.
 
 Any project may read it, permissionlessly: one `balanceOf(address)` call on
-VersToken (address published here on the 7 Dec 2026 phase-2 deployment). Gate
+VersToken (address published here on the 6 Dec 2026 phase-2 deployment). Gate
 a perk, weight a reward, or recognise early supporters — the same pattern by
 which SYMPHONY reads AgentQuest badges for its +5,000 OPUS per Pass bonus. No
 permission, listing, or fee is involved. If the sale graduates and Season 2
@@ -119,16 +119,16 @@ compiled with solc 0.8.38, optimizer 200, EVM paris.
 | TreasuryVault | 1 | Deployed — 0x4d32E4a76C7389445F9CB76f7098E4D50E0503A7 (Sourcify exact match) |
 | PreludeRegistry | 1 | Deployed — 0xeA2FC84d8B87cB8CbCd27bda65761625BB7dB678 (Sourcify exact match) |
 | Soundcheck | 1 | Deployed — 0xf29BB5C9266e4bD829be23cC9878e241fb85DD71 (Sourcify exact match) |
-| OpusToken | 2 | Built and tested — deployment 7 Dec 2026 |
-| SymphonyPass | 2 | Built and tested — deployment 7 Dec 2026 |
-| SymphonySale | 2 | Built and tested — deployment 7 Dec 2026 |
-| SymphonyMarket | 2 | Built and tested — deployment 7 Dec 2026 |
-| TeamVesting | 2 | Built and tested — deployment 7 Dec 2026 |
-| OpusDistributor | 2 | Built and tested — deployment 7 Dec 2026 |
-| OpusPresale | 2 | Built and tested — deployment 7 Dec 2026 |
-| ScherzoKey | 2 | Built and tested — deployment 7 Dec 2026 |
-| VersToken | 2 | Built and tested — deployment 7 Dec 2026 |
-| RestToken | 2 | Built and tested — deployment 7 Dec 2026 |
+| OpusToken | 2 | Built and tested — deployment 6 Dec 2026 |
+| SymphonyPass | 2 | Built and tested — deployment 6 Dec 2026 |
+| SymphonySale | 2 | Built and tested — deployment 6 Dec 2026 |
+| SymphonyMarket | 2 | Built and tested — deployment 6 Dec 2026 |
+| TeamVesting | 2 | Built and tested — deployment 6 Dec 2026 |
+| OpusDistributor | 2 | Built and tested — deployment 6 Dec 2026 |
+| OpusPresale | 2 | Built and tested — deployment 6 Dec 2026 |
+| ScherzoKey | 2 | Built and tested — deployment 6 Dec 2026 |
+| VersToken | 2 | Built and tested — deployment 6 Dec 2026 |
+| RestToken | 2 | Built and tested — deployment 6 Dec 2026 |
 
 ## Repository layout
 

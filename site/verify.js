@@ -10,7 +10,7 @@
 //     Songbook uses — so nothing here has to be taken on trust.
 //  2. The contract directory — every SYMPHONY contract from
 //     config.js with BscScan and Sourcify links. Phase-2 rows
-//     show their deploy date until the addresses land (7 Dec
+//     show their deploy date until the addresses land (6 Dec
 //     2026); the directory is config-driven, so deploy day only
 //     fills config.js and this page completes itself.
 //
