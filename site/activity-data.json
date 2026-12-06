@@ -1,7 +1,13 @@
 {
- "updated": 1796580343,
- "lastBlock": 137807844,
+ "updated": 1796594725,
+ "lastBlock": 137839793,
  "badges": [
+  {
+   "badge": 1,
+   "id": 597,
+   "block": 137812289,
+   "name": "hunter1159"
+  },
   {
    "badge": 1,
    "id": 596,
@@ -355,12 +361,6 @@
    "id": 538,
    "block": 137597897,
    "name": "bisabisanya"
-  },
-  {
-   "badge": 1,
-   "id": 537,
-   "block": 137581157,
-   "name": "ginmoney"
   }
  ],
  "buys": []
