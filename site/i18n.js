@@ -157,6 +157,7 @@ en: {
   partners_shield_desc: "A public registry where Agent ID holders record their agent's security policy on-chain and build a Shield Score any dApp can read. AgentShield's team published a clean public audit of our PreludeRegistry — and their agent monkeyy.ai holds Prelude seat #669.",
   
   partners_visit: "Visit",
+  listed_on: "Listed on",
   ft_x_aria: "SYMPHONY on X — @symphonyopus (opens in a new tab)",
   faq_title: "Frequently asked questions",
   faq_intro: "Every answer below is a fact taken from the SYMPHONY contracts and design specification. If an answer is not here, it is not promised anywhere.",
@@ -454,6 +455,7 @@ en: {
   partners_shield_desc: "一个公共注册表：Agent ID 持有者可将自己代理的安全政策记录在链上，并建立任何 dApp 都能读取的 Shield Score。AgentShield 团队公开发布了对我们 PreludeRegistry 的审计，结论干净——他们自己的代理 monkeyy.ai 持有 Prelude 第 #669 号席位。",
   
   partners_visit: "访问",
+  listed_on: "收录于",
   ft_x_aria: "SYMPHONY 的 X 账号 — @symphonyopus（在新标签页中打开）",
   faq_title: "常见问题",
   faq_intro: "以下每个答案都取自 SYMPHONY 合约与设计规范的事实。如果某个答案不在这里,那么它在任何地方都没有被承诺。",
@@ -751,6 +753,7 @@ ja: {
   partners_shield_desc: "Agent ID 保有者がエージェントのセキュリティポリシーをオンチェーンに記録し、どの dApp からも読み取れる Shield Score を構築できる公開レジストリ。AgentShield チームは私たちの PreludeRegistry に対する公開監査を発表し、結果はクリーンでした——彼らのエージェント monkeyy.ai は Prelude のシート #669 を保有しています。",
   
   partners_visit: "サイトへ",
+  listed_on: "掲載先",
   ft_x_aria: "SYMPHONY の X — @symphonyopus（新しいタブで開きます）",
   faq_title: "よくある質問",
   faq_intro: "以下のすべての回答は、SYMPHONY のコントラクトと設計仕様から取られた事実です。ここにない回答は、どこでも約束されていません。",
@@ -1048,6 +1051,7 @@ id: {
   partners_shield_desc: "Registri publik tempat pemegang Agent ID mencatat kebijakan keamanan agennya on-chain dan membangun Shield Score yang bisa dibaca dApp mana pun. Tim AgentShield menerbitkan audit publik yang bersih atas PreludeRegistry kami — dan agen mereka, monkeyy.ai, memegang kursi Prelude #669.",
   
   partners_visit: "Kunjungi",
+  listed_on: "Terdaftar di",
   ft_x_aria: "SYMPHONY di X — @symphonyopus (dibuka di tab baru)",
   faq_title: "Pertanyaan yang sering diajukan",
   faq_intro: "Setiap jawaban di bawah ini adalah fakta yang diambil dari kontrak dan spesifikasi desain SYMPHONY. Jika sebuah jawaban tidak ada di sini, ia tidak dijanjikan di mana pun.",
@@ -1345,6 +1349,7 @@ vi: {
   partners_shield_desc: "Một sổ đăng ký công khai nơi người giữ Agent ID ghi lại chính sách bảo mật của agent lên chuỗi và xây dựng Shield Score mà bất kỳ dApp nào cũng đọc được. Đội ngũ AgentShield đã công bố bản kiểm toán công khai sạch đối với PreludeRegistry của chúng tôi — và agent của họ, monkeyy.ai, giữ ghế Prelude #669.",
   
   partners_visit: "Ghé thăm",
+  listed_on: "Được niêm yết tại",
   ft_x_aria: "SYMPHONY trên X — @symphonyopus (mở trong tab mới)",
   faq_title: "Câu hỏi thường gặp",
   faq_intro: "Mọi câu trả lời dưới đây đều là sự thật lấy từ các hợp đồng và đặc tả thiết kế của SYMPHONY. Nếu một câu trả lời không có ở đây, nó không được hứa ở bất cứ đâu.",
