@@ -157,6 +157,10 @@
     ["OpusPresale", CFG.PRESALE_ADDRESS],
     ["SymphonyMarket", CFG.MARKET_ADDRESS],
     ["TreasuryVault", CFG.VAULT2_ADDRESS],
+    ["OpusToken (OPUS)", CFG.OPUS_ADDRESS],
+    ["ScherzoKey", CFG.KEY_ADDRESS],
+    ["OpusDistributor", CFG.DISTRIBUTOR_ADDRESS],
+    ["TeamVesting", CFG.VESTING_ADDRESS],
   ];
   function contractRow(name, addr) {
     if (!addr) {
