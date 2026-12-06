@@ -1,7 +1,31 @@
 {
- "updated": 1796551546,
- "lastBlock": 137743887,
+ "updated": 1796565942,
+ "lastBlock": 137775855,
  "badges": [
+  {
+   "badge": 1,
+   "id": 585,
+   "block": 137759996,
+   "name": "anjxasm"
+  },
+  {
+   "badge": 2,
+   "id": 584,
+   "block": 137759216,
+   "name": "zhemayel"
+  },
+  {
+   "badge": 1,
+   "id": 583,
+   "block": 137755269,
+   "name": "riccha"
+  },
+  {
+   "badge": 1,
+   "id": 582,
+   "block": 137754328,
+   "name": "alphazett"
+  },
   {
    "badge": 1,
    "id": 581,
@@ -337,30 +361,6 @@
    "id": 526,
    "block": 137557520,
    "name": "lia20"
-  },
-  {
-   "badge": 1,
-   "id": 525,
-   "block": 137555895,
-   "name": "fachry777"
-  },
-  {
-   "badge": 1,
-   "id": 524,
-   "block": 137539189,
-   "name": "concord"
-  },
-  {
-   "badge": 1,
-   "id": 523,
-   "block": 137533480,
-   "name": "alfajrin"
-  },
-  {
-   "badge": 1,
-   "id": 522,
-   "block": 137530995,
-   "name": "psyren"
   }
  ],
  "buys": []

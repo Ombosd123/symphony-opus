@@ -1,22 +1,22 @@
 {
- "updated": 1796551546,
- "phase": "prelude",
+ "updated": 1796565943,
+ "phase": "sale-deployed",
  "prelude": {
-  "registrants": 1024,
+  "registrants": 1026,
   "gate": 500,
   "gateCleared": true,
   "registrationClosesUtc": 1797076800
  },
  "soundcheck": {
-  "totalCheckIns": 1001,
-  "uniqueCheckers": 384
+  "totalCheckIns": 1111,
+  "uniqueCheckers": 413
  },
  "sale": {
   "opensUtc": 1797076800,
   "verdictUtc": 1798632000,
-  "totalSold": null,
-  "tier": null,
-  "presaleOpen": null
+  "totalSold": 0,
+  "tier": 1,
+  "presaleOpen": false
  },
  "contracts": {
   "phase1": {
@@ -25,12 +25,12 @@
    "treasuryVault": "0x4d32E4a76C7389445F9CB76f7098E4D50E0503A7"
   },
   "phase2": {
-   "symphonySale": null,
-   "symphonyPass": null,
-   "versToken": null,
-   "restToken": null,
-   "opusPresale": null,
-   "symphonyMarket": null
+   "symphonySale": "0x92C0e554590940693819e2D9F4ecA1EbC9DdF7fF",
+   "symphonyPass": "0xD3222179b1E05F98A5964bebaB2f381DF1E3c085",
+   "versToken": "0x1BFf1AcaFFdaFFb713Eb72b857180C326f595cc9",
+   "restToken": "0xC33850Ddf7606C21c20e90531e39D56939d82077",
+   "opusPresale": "0x15B96Ae4663Be95d841aC1096CC402B36dCbc3E5",
+   "symphonyMarket": "0x17b8A2D49B11A7E7e2130C24e7A12725cb3Dd4E1"
   }
  }
 }
