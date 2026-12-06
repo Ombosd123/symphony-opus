@@ -83,7 +83,7 @@ window.SYMPHONY_CONFIG = {
   // soon as the form exists, any time before 13 Dec; while empty
   // the panel shows its "link appears here" line instead of a
   // button. See ../BOUNTY-FORM-SPEC.md.
-  BOUNTY_FORM_URL: "",
+  BOUNTY_FORM_URL: "https://docs.google.com/forms/d/e/1FAIpQLSf1V10-p5pE7HB6u3yjoV8bcygw8Vz58-QvGW0yXE_DcIZrCQ/viewform",
   PRELUDE_GATE: 500,
 
   // --- Contact form (Web3Forms) ---
