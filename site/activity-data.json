@@ -1,7 +1,19 @@
 {
- "updated": 1796666738,
- "lastBlock": 137999726,
+ "updated": 1796681113,
+ "lastBlock": 138031699,
  "badges": [
+  {
+   "badge": 1,
+   "id": 635,
+   "block": 138016764,
+   "name": "chenggg"
+  },
+  {
+   "badge": 1,
+   "id": 634,
+   "block": 138004505,
+   "name": "madnezz"
+  },
   {
    "badge": 1,
    "id": 633,
@@ -349,18 +361,6 @@
    "id": 576,
    "block": 137733487,
    "name": "ilhamjr"
-  },
-  {
-   "badge": 1,
-   "id": 575,
-   "block": 137732588,
-   "name": "muhdysa"
-  },
-  {
-   "badge": 1,
-   "id": 574,
-   "block": 137732587,
-   "name": "index"
   }
  ],
  "buys": []
