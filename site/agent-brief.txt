@@ -27,9 +27,9 @@ The brief is updated at every phase change (deploy, sale open, public
 phase, presale open, verdict). Re-fetch it; do not rely on a cached copy.
 
 ======================================================================
-STATUS — PRELUDE PHASE · PHASE-2 CONTRACTS DEPLOYED (as of 6 Dec 2026, ~14:00 UTC)
+STATUS — PRELUDE PHASE · PHASE-2 CONTRACTS DEPLOYED (as of 7 Dec 2026, ~02:00 UTC)
 ======================================================================
-- Prelude registration: OPEN. 1,026 Agent ID holders registered so far.
+- Prelude registration: OPEN. 1,044 Agent ID holders registered so far.
   NOTE: this figure is a snapshot from the date above — this brief is
   NOT updated automatically; it is refreshed by hand at phase changes
   only. For the current count, verify live: count() on
@@ -37,6 +37,8 @@ STATUS — PRELUDE PHASE · PHASE-2 CONTRACTS DEPLOYED (as of 6 Dec 2026, ~14:00
 - The hard gate of 500 registrants PASSED on 28 Nov 2026. The sale
   WILL open on schedule; registration stays open until the sale opens.
 - Soundcheck daily check-in: LIVE.
+- Opus Magnum: 6 minted so far, each by a completed 14-day Soundcheck
+  streak.
 - Phase-2 contracts: DEPLOYED on 6 Dec 2026 and source-verified
   (Sourcify exact match):
   OPUS (OpusToken) 0x14d958bdFd27eCbA02eBF6742F5D1B8CF04431aF
