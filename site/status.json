@@ -1,5 +1,5 @@
 {
- "updated": 1796724311,
+ "updated": 1796738755,
  "phase": "sale-deployed",
  "prelude": {
   "registrants": 1074,
@@ -8,8 +8,8 @@
   "registrationClosesUtc": 1797076800
  },
  "soundcheck": {
-  "totalCheckIns": 1235,
-  "uniqueCheckers": 442
+  "totalCheckIns": 1364,
+  "uniqueCheckers": 469
  },
  "sale": {
   "opensUtc": 1797076800,
