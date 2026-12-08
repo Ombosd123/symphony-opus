@@ -144,7 +144,7 @@ compiled with solc 0.8.38, optimizer 200, EVM paris.
 
 - X: https://x.com/symphonyopus
 - Website: https://symphony-opus.pages.dev
-- Perk Partner: AgentQuest — https://zainumq.github.io/agentquest/
+- Perk Partner: AgentQuest — https://agentquest.pages.dev/
 - Chain: BNB Chain (BSC, chainId 56)
 
 ## Security
