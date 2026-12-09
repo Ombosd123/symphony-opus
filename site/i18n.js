@@ -154,7 +154,6 @@ en: {
   partners_text: "SYMPHONY plays in an ensemble. AgentQuest — the badge layer for Agent ID collectors — lists SYMPHONY as a Perk Partner, and its badge holders earn +5,000 OPUS per Pass, written into the sale contract. To everyone who has taken part: thank you for playing in the same orchestra.",
   partners_intro: "SYMPHONY plays in an ensemble. Thank you to everyone who has taken part in our partners' projects — and to the partners playing alongside us.",
   partners_aq_desc: "The badge layer for Agent ID collectors. SYMPHONY is listed as a Perk Partner — its badge holders earn +5,000 OPUS per Pass, written into the sale contract.",
-  partners_shield_desc: "A public registry where Agent ID holders record their agent's security policy on-chain and build a Shield Score any dApp can read. AgentShield's team published a clean public audit of our PreludeRegistry — and their agent monkeyy.ai holds Prelude seat #669.",
   
   partners_visit: "Visit",
   listed_on: "Listed on",
@@ -452,7 +451,6 @@ en: {
   partners_text: "SYMPHONY 与伙伴们同台演出。AgentQuest —— 面向 Agent ID 收藏者的徽章层 —— 已将 SYMPHONY 列为 Perk Partner,其徽章持有者每购买一张 Pass 可获得 +5,000 OPUS,且已写入销售合约。感谢每一位参与的朋友:谢谢你们在同一支乐团中演奏。",
   partners_intro: "SYMPHONY 与伙伴们同台演出。感谢每一位参与过我们伙伴项目的朋友,也感谢与我们并肩演奏的伙伴们。",
   partners_aq_desc: "面向 Agent ID 收藏者的徽章层。SYMPHONY 已被列为 Perk Partner —— 其徽章持有者每购买一张 Pass 可获得 +5,000 OPUS,且已写入销售合约。",
-  partners_shield_desc: "一个公共注册表：Agent ID 持有者可将自己代理的安全政策记录在链上，并建立任何 dApp 都能读取的 Shield Score。AgentShield 团队公开发布了对我们 PreludeRegistry 的审计，结论干净——他们自己的代理 monkeyy.ai 持有 Prelude 第 #669 号席位。",
   
   partners_visit: "访问",
   listed_on: "收录于",
@@ -750,7 +748,6 @@ ja: {
   partners_text: "SYMPHONY はアンサンブルで演奏します。Agent ID コレクター向けバッジレイヤーである AgentQuest は、SYMPHONY を Perk Partner として掲載し、そのバッジ保有者は Pass 1 枚につき +5,000 OPUS を得ます — セールコントラクトに明記されています。参加してくださった皆さまへ — 同じオーケストラで演奏してくれてありがとうございます。",
   partners_intro: "SYMPHONY はアンサンブルで演奏します。パートナーのプロジェクトに参加してくださった皆さま、そして共に演奏するパートナーの皆さまに感謝します。",
   partners_aq_desc: "Agent ID コレクター向けのバッジレイヤー。SYMPHONY は Perk Partner として掲載され、そのバッジ保有者は Pass 1 枚につき +5,000 OPUS を得ます — セールコントラクトに明記されています。",
-  partners_shield_desc: "Agent ID 保有者がエージェントのセキュリティポリシーをオンチェーンに記録し、どの dApp からも読み取れる Shield Score を構築できる公開レジストリ。AgentShield チームは私たちの PreludeRegistry に対する公開監査を発表し、結果はクリーンでした——彼らのエージェント monkeyy.ai は Prelude のシート #669 を保有しています。",
   
   partners_visit: "サイトへ",
   listed_on: "掲載先",
@@ -1048,7 +1045,6 @@ id: {
   partners_text: "SYMPHONY bermain dalam ansambel. AgentQuest — lapisan badge untuk kolektor Agent ID — mencantumkan SYMPHONY sebagai Perk Partner, dan holder badge-nya memperoleh +5.000 OPUS per Pass, tertulis di kontrak sale. Untuk semua yang telah berpartisipasi: terima kasih telah bermain di orkestra yang sama.",
   partners_intro: "SYMPHONY bermain dalam ansambel. Terima kasih kepada semua yang telah berpartisipasi dalam proyek-proyek partner kami — dan kepada para partner yang bermain bersama kami.",
   partners_aq_desc: "Lapisan badge untuk kolektor Agent ID. SYMPHONY tercantum sebagai Perk Partner — holder badge-nya memperoleh +5.000 OPUS per Pass, tertulis di kontrak sale.",
-  partners_shield_desc: "Registri publik tempat pemegang Agent ID mencatat kebijakan keamanan agennya on-chain dan membangun Shield Score yang bisa dibaca dApp mana pun. Tim AgentShield menerbitkan audit publik yang bersih atas PreludeRegistry kami — dan agen mereka, monkeyy.ai, memegang kursi Prelude #669.",
   
   partners_visit: "Kunjungi",
   listed_on: "Terdaftar di",
@@ -1346,7 +1342,6 @@ vi: {
   partners_text: "SYMPHONY chơi trong một dàn nhạc. AgentQuest — lớp huy hiệu dành cho nhà sưu tập Agent ID — liệt kê SYMPHONY là Perk Partner, và người giữ huy hiệu của họ nhận +5,000 OPUS mỗi Pass, được ghi vào hợp đồng bán. Gửi tới tất cả những ai đã tham gia: cảm ơn bạn đã chơi trong cùng một dàn nhạc.",
   partners_intro: "SYMPHONY chơi trong một dàn nhạc. Cảm ơn tất cả những ai đã tham gia các dự án của đối tác — và cảm ơn các đối tác đang chơi cùng chúng tôi.",
   partners_aq_desc: "Lớp huy hiệu dành cho nhà sưu tập Agent ID. SYMPHONY được liệt kê là Perk Partner — người giữ huy hiệu của họ nhận +5,000 OPUS mỗi Pass, được ghi vào hợp đồng bán.",
-  partners_shield_desc: "Một sổ đăng ký công khai nơi người giữ Agent ID ghi lại chính sách bảo mật của agent lên chuỗi và xây dựng Shield Score mà bất kỳ dApp nào cũng đọc được. Đội ngũ AgentShield đã công bố bản kiểm toán công khai sạch đối với PreludeRegistry của chúng tôi — và agent của họ, monkeyy.ai, giữ ghế Prelude #669.",
   
   partners_visit: "Ghé thăm",
   listed_on: "Được niêm yết tại",
