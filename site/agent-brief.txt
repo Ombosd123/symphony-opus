@@ -129,11 +129,12 @@ THE SALE — opens 12 Dec 2026, 12:00 UTC
   public phase opens — an entry form appears on the sale page.
   Entry conditions: (1) buy at least one Pass in the primary sale,
   (2) post on your own X account tagging @symphonyopus and
-  including your own referral link (the sale page address with
-  ?ref=<your wallet address>), (3) submit the form with your
+  linking to the sale page (if that link is your own referral
+  link — the sale page address with ?ref=<your wallet
+  address> — your entry counts as two draw tickets), (3) submit the form with your
   wallet address and the link to your post. One entry per wallet;
   entries are verified on-chain. Prize pool 150 USDT (1 × 50,
-  1 × 20, 40 × 2), drawn transparently from a future block hash
+  1 × 10, 30 × 3), drawn transparently from a future block hash
   among verified entries and paid from the treasury after
   graduation — ONLY if all 5,000 Passes sell out. If the sale does
   not sell out there are no prizes; the standard 100% refund
