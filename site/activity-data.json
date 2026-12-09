@@ -1,7 +1,13 @@
 {
- "updated": 1796810699,
- "lastBlock": 138319461,
+ "updated": 1796825109,
+ "lastBlock": 138351464,
  "badges": [
+  {
+   "badge": 1,
+   "id": 712,
+   "block": 138349488,
+   "name": "irfan92"
+  },
   {
    "badge": 1,
    "id": 711,
@@ -355,12 +361,6 @@
    "id": 653,
    "block": 138054575,
    "name": "tapeoutai"
-  },
-  {
-   "badge": 1,
-   "id": 652,
-   "block": 138052148,
-   "name": "devfina"
   }
  ],
  "buys": []
