@@ -1,7 +1,19 @@
 {
- "updated": 1796825109,
- "lastBlock": 138351464,
+ "updated": 1796839561,
+ "lastBlock": 138383569,
  "badges": [
+  {
+   "badge": 1,
+   "id": 714,
+   "block": 138376209,
+   "name": "syxa"
+  },
+  {
+   "badge": 1,
+   "id": 713,
+   "block": 138370822,
+   "name": "nobletech"
+  },
   {
    "badge": 1,
    "id": 712,
@@ -349,18 +361,6 @@
    "id": 655,
    "block": 138054704,
    "name": "000000000000"
-  },
-  {
-   "badge": 2,
-   "id": 654,
-   "block": 138054641,
-   "name": "liku"
-  },
-  {
-   "badge": 2,
-   "id": 653,
-   "block": 138054575,
-   "name": "tapeoutai"
   }
  ],
  "buys": []
