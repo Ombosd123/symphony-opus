@@ -103,6 +103,7 @@
     mine: [], // sell view: {kind, tokenId, tier, listed, listingId, priceWei, floorWei, sortWei}
     sellInputs: {}, // "kind:tokenId" -> raw price input, kept across re-renders
     magnumCount: null, // Opus Magnum holder count for the pool-share line (null = not loaded)
+    magnumUpdated: null, // the roster's own update stamp, formatted for the share line
   };
 
   // ---------- pure helpers (covered by market-test.mjs) ----------
@@ -209,20 +210,33 @@
     }
   }
 
-  // The Magnum pool-share line (public commitment, 10 Dec 2026): every
-  // Magnum card carries the live holder count and the 60,000 OPUS cap
-  // labelled as conditional on the 30 December snapshot. The count
+  // The Magnum pool-share line (public commitments, 10 Dec 2026):
+  // every Magnum card carries the live holder count and the 60,000
+  // OPUS cap labelled as conditional on the 30 December snapshot, and
+  // the count travels with the roster's own update stamp. The count
   // comes from the project's published roster (maestros-data.json —
   // the same file the Maestros page reads), appended from verified
-  // on-chain reads. If it cannot be loaded, the line renders without
-  // the count, never with a guessed one.
+  // on-chain reads. If the roster cannot be loaded, or carries no
+  // usable stamp, the line renders without the count — an undated
+  // count is never shown, and a guessed one never invented.
+  const ROSTER_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function fmtRosterTime(t) {
+    const p = (n) => String(n).padStart(2, "0");
+    return t.getUTCDate() + " " + ROSTER_MONTHS[t.getUTCMonth()] + " " + t.getUTCFullYear() +
+      ", " + p(t.getUTCHours()) + ":" + p(t.getUTCMinutes()) + " UTC";
+  }
+
   function loadMagnumCount() {
     fetch("maestros-data.json", { cache: "no-cache" })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
-        if (d && Array.isArray(d.holders)) {
-          state.magnumCount = d.holders.length;
-          if (state.open) render();
+        if (d && Array.isArray(d.holders) && typeof d.updated === "string" && d.updated) {
+          const t = new Date(d.updated);
+          if (!isNaN(t.getTime())) {
+            state.magnumCount = d.holders.length;
+            state.magnumUpdated = fmtRosterTime(t);
+            if (state.open) render();
+          }
         }
       })
       .catch(() => { /* count stays unknown; the label renders without it */ });
@@ -231,8 +245,8 @@
   function magnumShareEl() {
     const el = document.createElement("div");
     el.className = "mk-share";
-    el.textContent = state.magnumCount
-      ? T("mk_magnum_share", { count: state.magnumCount })
+    el.textContent = state.magnumCount && state.magnumUpdated
+      ? T("mk_magnum_share", { count: state.magnumCount, read: state.magnumUpdated })
       : T("mk_magnum_share_nc");
     return el;
   }
