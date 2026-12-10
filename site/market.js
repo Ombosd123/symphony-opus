@@ -102,6 +102,7 @@
     mineLoading: false,
     mine: [], // sell view: {kind, tokenId, tier, listed, listingId, priceWei, floorWei, sortWei}
     sellInputs: {}, // "kind:tokenId" -> raw price input, kept across re-renders
+    magnumCount: null, // Opus Magnum holder count for the pool-share line (null = not loaded)
   };
 
   // ---------- pure helpers (covered by market-test.mjs) ----------
@@ -208,6 +209,34 @@
     }
   }
 
+  // The Magnum pool-share line (public commitment, 10 Dec 2026): every
+  // Magnum card carries the live holder count and the 60,000 OPUS cap
+  // labelled as conditional on the 30 December snapshot. The count
+  // comes from the project's published roster (maestros-data.json —
+  // the same file the Maestros page reads), appended from verified
+  // on-chain reads. If it cannot be loaded, the line renders without
+  // the count, never with a guessed one.
+  function loadMagnumCount() {
+    fetch("maestros-data.json", { cache: "no-cache" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d && Array.isArray(d.holders)) {
+          state.magnumCount = d.holders.length;
+          if (state.open) render();
+        }
+      })
+      .catch(() => { /* count stays unknown; the label renders without it */ });
+  }
+
+  function magnumShareEl() {
+    const el = document.createElement("div");
+    el.className = "mk-share";
+    el.textContent = state.magnumCount
+      ? T("mk_magnum_share", { count: state.magnumCount })
+      : T("mk_magnum_share_nc");
+    return el;
+  }
+
   function cardShell(l, isMagnum, name, badgeText) {
     const card = document.createElement("div");
     card.className = "mk-card" + (isMagnum ? " magnum" : "");
@@ -251,6 +280,7 @@
     buy.textContent = T("mk_buy");
     buy.addEventListener("click", () => doBuy(l.id).catch(errStatus));
     body.appendChild(buy);
+    if (isMagnum) body.appendChild(magnumShareEl());
     return card;
   }
 
@@ -291,6 +321,7 @@
       cancel.textContent = T("mk_cancel_btn");
       cancel.addEventListener("click", () => doCancel(it).catch(errStatus));
       body.appendChild(cancel);
+      if (isMagnum) body.appendChild(magnumShareEl());
       return card;
     }
     const wrap = document.createElement("div");
@@ -320,6 +351,7 @@
     btn.addEventListener("click", () => doList(it).catch(errStatus));
     validateSellInput(it, wrap, input, btn);
     body.appendChild(btn);
+    if (isMagnum) body.appendChild(magnumShareEl());
     return card;
   }
 
@@ -856,5 +888,6 @@
 
   render();
   refresh();
+  loadMagnumCount();
   detectAccount();
 })();
