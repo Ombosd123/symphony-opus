@@ -219,10 +219,10 @@
   // on-chain reads. If the roster cannot be loaded, or carries no
   // usable stamp, the line renders without the count — an undated
   // count is never shown, and a guessed one never invented.
-  const ROSTER_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const ROSTER_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   function fmtRosterTime(t) {
     const p = (n) => String(n).padStart(2, "0");
-    return t.getUTCDate() + " " + ROSTER_MONTHS[t.getUTCMonth()] + " " + t.getUTCFullYear() +
+    return t.getUTCDate() + " " + ROSTER_MONTHS[t.getUTCMonth()] +
       ", " + p(t.getUTCHours()) + ":" + p(t.getUTCMinutes()) + " UTC";
   }
 
