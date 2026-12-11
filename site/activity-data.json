@@ -1,7 +1,43 @@
 {
- "updated": 1796997940,
- "lastBlock": 138735249,
+ "updated": 1797012311,
+ "lastBlock": 138767173,
  "badges": [
+  {
+   "badge": 4,
+   "id": 779,
+   "block": 138761903,
+   "name": "rakaaryadistira"
+  },
+  {
+   "badge": 5,
+   "id": 780,
+   "block": 138761903,
+   "name": "rakaaryadistira"
+  },
+  {
+   "badge": 1,
+   "id": 778,
+   "block": 138755270,
+   "name": "xpy"
+  },
+  {
+   "badge": 1,
+   "id": 777,
+   "block": 138750461,
+   "name": "vodt44"
+  },
+  {
+   "badge": 4,
+   "id": 775,
+   "block": 138749886,
+   "name": "budipetir"
+  },
+  {
+   "badge": 5,
+   "id": 776,
+   "block": 138749886,
+   "name": "budipetir"
+  },
   {
    "badge": 1,
    "id": 774,
@@ -325,42 +361,6 @@
    "id": 720,
    "block": 138432247,
    "name": "mase"
-  },
-  {
-   "badge": 5,
-   "id": 721,
-   "block": 138432247,
-   "name": "mase"
-  },
-  {
-   "badge": 4,
-   "id": 718,
-   "block": 138432032,
-   "name": "kimia"
-  },
-  {
-   "badge": 5,
-   "id": 719,
-   "block": 138432032,
-   "name": "kimia"
-  },
-  {
-   "badge": 3,
-   "id": 717,
-   "block": 138431723,
-   "name": "gemsen"
-  },
-  {
-   "badge": 3,
-   "id": 716,
-   "block": 138431638,
-   "name": "layersx"
-  },
-  {
-   "badge": 1,
-   "id": 715,
-   "block": 138420724,
-   "name": "frontiera"
   }
  ],
  "buys": []
