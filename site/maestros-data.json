@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T05:30:56Z",
+ "updated": "2026-12-11T02:14:04Z",
  "holders": [
   {
    "date": "2026-12-05",
@@ -95,6 +95,31 @@
    "date": "2026-12-10",
    "name": "blaxk",
    "pass": 395
+  },
+  {
+   "name": "anyep",
+   "pass": 429,
+   "date": "2026-12-11"
+  },
+  {
+   "name": "adelineziv",
+   "pass": 598,
+   "date": "2026-12-11"
+  },
+  {
+   "name": "coepink",
+   "pass": 430,
+   "date": "2026-12-11"
+  },
+  {
+   "name": "shifukato",
+   "pass": 369,
+   "date": "2026-12-11"
+  },
+  {
+   "name": "icapt",
+   "pass": 637,
+   "date": "2026-12-11"
   }
  ]
 }
