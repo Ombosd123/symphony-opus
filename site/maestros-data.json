@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T06:11:07Z",
+ "updated": "2026-12-11T18:18:38Z",
  "holders": [
   {
    "date": "2026-12-05",
@@ -134,6 +134,16 @@
   {
    "name": "pintu",
    "pass": 672,
+   "date": "2026-12-11"
+  },
+  {
+   "name": "budipetir",
+   "pass": 553,
+   "date": "2026-12-11"
+  },
+  {
+   "name": "rakaaryadistira",
+   "pass": 655,
    "date": "2026-12-11"
   }
  ]
