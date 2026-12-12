@@ -1,0 +1,19 @@
+{
+  "name": "SYMPHONY — Pass",
+  "description": "A SYMPHONY ($OPUS) sale Pass, Rhapsody No. 1. Every primary Pass claims a flat 68,100 OPUS if the sale sells out all 5,000 Passes by the verdict on 30 December 2026, 12:00 UTC; claiming burns this NFT. If the sale does not sell out, the buyer is refunded 100% of the USDT paid. Tiers by sale order: Tier 1 Overture (1 USDT), Tier 2 Crescendo (1.5 USDT), Tier 3 Finale (2 USDT) — the claim is the same for every tier. Transferable only through the official market.",
+  "image": "https://symphony-opus.pages.dev/assets/pass-tier1-overture.webp",
+  "attributes": [
+    {
+      "trait_type": "Edition",
+      "value": "Rhapsody No. 1"
+    },
+    {
+      "trait_type": "Claim",
+      "value": "68,100 OPUS if the sale graduates"
+    },
+    {
+      "trait_type": "Transferable",
+      "value": "Official market only"
+    }
+  ]
+}
