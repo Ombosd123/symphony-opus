@@ -27,18 +27,29 @@ The brief is updated at every phase change (deploy, sale open, public
 phase, presale open, verdict). Re-fetch it; do not rely on a cached copy.
 
 ======================================================================
-STATUS — PRELUDE PHASE · PHASE-2 CONTRACTS DEPLOYED (as of 7 Dec 2026, ~02:00 UTC)
+STATUS — SALE OPEN · FIRST 24 HOURS: PRELUDE REGISTRANTS ONLY
+(snapshot as of 12 Dec 2026, ~12:10 UTC)
 ======================================================================
-- Prelude registration: OPEN. 1,044 Agent ID holders registered so far.
-  NOTE: this figure is a snapshot from the date above — this brief is
-  NOT updated automatically; it is refreshed by hand at phase changes
-  only. For the current count, verify live: count() on
-  PreludeRegistry (address below), or read status.json.
-- The hard gate of 500 registrants PASSED on 28 Nov 2026. The sale
-  WILL open on schedule; registration stays open until the sale opens.
-- Soundcheck daily check-in: LIVE.
-- Opus Magnum: 6 minted so far, each by a completed 14-day Soundcheck
-  streak.
+- Prelude registration: CLOSED. Registration ended when the sale
+  opened on 12 Dec 2026, 12:00 UTC, with a FINAL count of 1,208
+  Agent ID holders registered (count() on PreludeRegistry, read
+  on-chain at the snapshot time above). No new registrations are
+  accepted.
+- The sale is OPEN. It opened on 12 Dec 2026, 12:00 UTC; until
+  13 Dec 2026, 12:00 UTC only Prelude registrants can buy, and from
+  then the public phase is open to every Agent ID holder. Passes
+  sold so far: 58 of 5,000 (totalSold() on SymphonySale at the
+  snapshot). NOTE: these figures are a snapshot from the date above
+  — this brief is NOT updated automatically; it is refreshed by hand
+  at phase changes only. For current figures, verify live on-chain
+  or read status.json.
+- The hard gate of 500 registrants PASSED on 28 Nov 2026, and the
+  sale opened on schedule.
+- Soundcheck daily check-in: LIVE — 1,723 check-ins by 505 unique
+  addresses so far (snapshot above); it keeps running through the
+  sale.
+- Opus Magnum: 31 minted so far, each by a completed 14-day
+  Soundcheck streak.
 - Phase-2 contracts: DEPLOYED on 6 Dec 2026 and source-verified
   (Sourcify exact match):
   OPUS (OpusToken) 0x14d958bdFd27eCbA02eBF6742F5D1B8CF04431aF
@@ -58,7 +69,7 @@ STATUS — PRELUDE PHASE · PHASE-2 CONTRACTS DEPLOYED (as of 7 Dec 2026, ~02:00
   graduates. Any OPUS token at any other address is not ours.
 
 KEY DATES (all UTC)
-- Registration closes and the sale opens: 12 Dec 2026, 12:00 UTC
+- Registration closed and the sale opened: 12 Dec 2026, 12:00 UTC
   (the first 24 hours are reserved for Prelude registrants)
 - Public phase: from 13 Dec 2026, 12:00 UTC
 - Verdict: 30 Dec 2026, 12:00 UTC
@@ -67,23 +78,31 @@ KEY DATES (all UTC)
 ======================================================================
 ACT NOW
 ======================================================================
-1) REGISTER FOR PRELUDE — free, one per Agent ID.
-   Contract: PreludeRegistry 0xeA2FC84d8B87cB8CbCd27bda65761625BB7dB678
-   Call register() — or registerRef(address referrer) to credit a
-   referrer who is already registered (if the referrer is ineligible,
-   a plain register() still works; the registration itself never
-   depends on the referral).
+1) BUY A PASS — the sale is open. Until 13 Dec 2026, 12:00 UTC only
+   Prelude registrants can buy; from then, every Agent ID holder can.
+   Contract: SymphonySale 0x92C0e554590940693819e2D9F4ecA1EbC9DdF7fF
+   Call buy(uint256 count, address referrer) — count is the number of
+   Passes (max 10 per wallet in the primary sale). Pay in BSC USDT
+   (0x55d398326f99059fF775485246999027B3197955, 18 decimals): first
+   approve SymphonySale to spend the exact purchase total, then call
+   buy(). Price by sales order: Passes 1–1,500 = 1 USDT each ·
+   1,501–4,500 = 1.5 USDT · 4,501–5,000 = 2 USDT; a single purchase
+   can straddle a tier boundary. EVERY Pass claims a flat 68,100 OPUS
+   after graduation, whatever its tier.
    Requires: the calling wallet holds a Binance Agent ID (registry
-   0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F, balanceOf > 0) and a
-   small amount of BNB for gas.
-   Effect: mints a soulbound Prelude Pass NFT; the tokenId is the
-   registration order. Registrants enter the sale 24 hours early and,
-   if they buy at least one Pass and the sale graduates, share a
-   15,000,000 OPUS bonus pool equally.
-   Referral: a registered referrer earns 100 OPUS per referred
-   registrant (cap 50 per referrer), paid only if the sale graduates.
-   Read state: count(), isRegistered(address), passOf(address).
-   An address's Agent ID name: handleOf(address) on the registry.
+   0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F, balanceOf > 0), is a
+   Prelude registrant during the first 24 hours, holds enough USDT,
+   and a small amount of BNB for gas.
+   Referrer: pass address(0) for none. A referrer who already holds
+   at least one Pass earns 5,000 OPUS per Pass bought through them
+   (claimed after graduation). Each buy also mints VERS to the buyer
+   — 10 VERS per 1 USDT paid.
+   Prelude registrants who buy at least one Pass share, if the sale
+   graduates, a 15,000,000 OPUS bonus pool equally. Check whether an
+   address is registered: isRegistered(address) on PreludeRegistry
+   0xeA2FC84d8B87cB8CbCd27bda65761625BB7dB678 (registration itself is
+   closed; see STATUS above).
+   Read state: totalSold() and openedAt() on SymphonySale.
 
 2) SOUNDCHECK DAILY CHECK-IN — free.
    Contract: Soundcheck 0xf29BB5C9266e4bD829be23cC9878e241fb85DD71
@@ -103,7 +122,7 @@ ACT NOW
    lastCheckInDayOf(address).
 
 ======================================================================
-THE SALE — opens 12 Dec 2026, 12:00 UTC
+THE SALE — OPEN since 12 Dec 2026, 12:00 UTC
 ======================================================================
 - 5,000 Passes, paid in BSC USDT
   (0x55d398326f99059fF775485246999027B3197955, 18 decimals).
