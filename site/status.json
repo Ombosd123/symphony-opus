@@ -1,20 +1,20 @@
 {
- "updated": 1797069951,
- "phase": "sale-deployed",
+ "updated": 1797084306,
+ "phase": "sale-open",
  "prelude": {
-  "registrants": 1203,
+  "registrants": 1208,
   "gate": 500,
   "gateCleared": true,
   "registrationClosesUtc": 1797076800
  },
  "soundcheck": {
-  "totalCheckIns": 1642,
-  "uniqueCheckers": 493
+  "totalCheckIns": 1747,
+  "uniqueCheckers": 513
  },
  "sale": {
   "opensUtc": 1797076800,
   "verdictUtc": 1798632000,
-  "totalSold": 0,
+  "totalSold": 65,
   "tier": 1,
   "presaleOpen": false
  },
