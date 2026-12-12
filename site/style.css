@@ -782,3 +782,9 @@ main section { animation: symphonyRise 0.7s ease both; }
 .bounty { margin-top: 28px; border: 1px solid var(--gold); border-radius: 12px; padding: 18px 20px; background: var(--card); }
 .bounty h3 { margin-top: 0; }
 .bounty-btn { display: inline-block; padding: 9px 18px; border: 1px solid var(--gold); border-radius: 8px; color: var(--gold2); font-weight: 700; text-decoration: none; }
+
+/* Per-tier sold strip under the tier currently selling (12 Dec 2026) */
+.tier-strip { margin-top: 10px; padding: 10px 12px; border: 1px solid rgba(212,175,55,0.55); border-radius: 12px; background: rgba(212,175,55,0.06); }
+.tier-strip-line { margin: 0 0 8px; font-weight: 700; }
+.tier-strip .bar { height: 10px; }
+.tier-strip p.small { margin: 8px 0 0; }

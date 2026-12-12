@@ -192,6 +192,9 @@
     }
     if (!state.loaded) return; // first read still in flight — page stays as published
     const phase = salePhase();
+    if (phase !== "open") {
+      for (let n = 1; n <= 3; n++) { const st = $("tierStrip" + n); if (st) st.hidden = true; }
+    }
     if (phase === "decided") {
       widget.hidden = true;
       note.textContent = T("sl_closed");
@@ -224,6 +227,32 @@
       price: fmtWei(priceWeiOfTier(tier)),
       left: fmtInt(tierEnd - state.totalSold),
     }));
+    // Per-tier sold strip under the tier card currently selling:
+    // progress counts within the tier (1,500 / 3,000 / 500), while the
+    // overall bar below the buy controls counts the whole 5,000.
+    const tierStart = tier === 1 ? 0 : tier === 2 ? T1_END : T2_END;
+    const tierSize = tierEnd - tierStart;
+    const soldInTier = state.totalSold - tierStart;
+    for (let n = 1; n <= 3; n++) {
+      const strip = $("tierStrip" + n);
+      if (!strip) continue;
+      strip.hidden = n !== tier;
+      if (n !== tier) continue;
+      const line = $("tierStripLine" + n);
+      if (line) line.textContent = T("sl_tier_progress", {
+        tier, sold: fmtInt(soldInTier), total: fmtInt(tierSize),
+      });
+      const tbar = $("tierStripBar" + n);
+      if (tbar) tbar.style.width = ((soldInTier / tierSize) * 100).toFixed(1) + "%";
+      const sub = $("tierStripSub" + n);
+      if (sub) sub.textContent = tier < 3
+        ? T("sl_tier_left_next", {
+            left: fmtInt(tierEnd - state.totalSold),
+            next: tier + 1,
+            price: fmtWei(priceWeiOfTier(tier + 1)),
+          })
+        : T("sl_tier_left_last", { left: fmtInt(tierEnd - state.totalSold) });
+    }
     // quantity bounds: sale remainder, and the wallet cap when known
     const acct = pageAccount();
     let maxQty = Math.min(MAX_PER_WALLET, TOTAL - state.totalSold);
