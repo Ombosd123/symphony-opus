@@ -1,7 +1,7 @@
 {
- "updated": 1797077225,
+ "updated": 1797100662,
  "registrants": 1208,
- "checkers": 513,
+ "checkers": 514,
  "checkin": [
   {
    "streak": 20,
@@ -174,6 +174,11 @@
    "name": "nfyf8888"
   },
   {
+   "streak": 12,
+   "total": 12,
+   "name": "hiddenalphaxxx"
+  },
+  {
    "streak": 11,
    "total": 14,
    "name": "eslam1234"
@@ -186,17 +191,7 @@
   {
    "streak": 11,
    "total": 11,
-   "name": "ichbin"
-  },
-  {
-   "streak": 11,
-   "total": 11,
    "name": "zynn"
-  },
-  {
-   "streak": 11,
-   "total": 11,
-   "name": "hiddenalphaxxx"
   },
   {
    "streak": 10,
@@ -261,6 +256,11 @@
   {
    "streak": 9,
    "total": 9,
+   "name": "zhemayel"
+  },
+  {
+   "streak": 9,
+   "total": 9,
    "name": "cigarette"
   },
   {
@@ -302,11 +302,6 @@
    "streak": 8,
    "total": 8,
    "name": "aray12"
-  },
-  {
-   "streak": 8,
-   "total": 8,
-   "name": "zhemayel"
   },
   {
    "streak": 7,
@@ -402,16 +397,6 @@
    "streak": 7,
    "total": 7,
    "name": "olf"
-  },
-  {
-   "streak": 6,
-   "total": 10,
-   "name": "tim500"
-  },
-  {
-   "streak": 6,
-   "total": 10,
-   "name": "dasheng"
   },
   {
    "streak": 6,
@@ -671,6 +656,11 @@
   {
    "streak": 2,
    "total": 7,
+   "name": "jsraaa"
+  },
+  {
+   "streak": 2,
+   "total": 7,
    "name": "irwan13"
   },
   {
@@ -856,7 +846,22 @@
   {
    "streak": 1,
    "total": 12,
+   "name": "ichbin"
+  },
+  {
+   "streak": 1,
+   "total": 12,
    "name": "xvader"
+  },
+  {
+   "streak": 1,
+   "total": 11,
+   "name": "tim500"
+  },
+  {
+   "streak": 1,
+   "total": 11,
+   "name": "dasheng"
   },
   {
    "streak": 1,
@@ -897,11 +902,6 @@
    "streak": 1,
    "total": 7,
    "name": "basahbuka"
-  },
-  {
-   "streak": 1,
-   "total": 6,
-   "name": "jsraaa"
   },
   {
    "streak": 1,
@@ -1497,6 +1497,11 @@
    "streak": 1,
    "total": 1,
    "name": "yiduo"
+  },
+  {
+   "streak": 1,
+   "total": 1,
+   "name": "sparkv"
   },
   {
    "streak": 1,
@@ -2623,6 +2628,102 @@
    "name": "dicboss"
   }
  ],
- "holder": null,
+ "holder": [
+  {
+   "passes": 10,
+   "vers": "100",
+   "name": "458"
+  },
+  {
+   "passes": 10,
+   "vers": "100",
+   "name": "248"
+  },
+  {
+   "passes": 10,
+   "vers": "100",
+   "name": "yangshih"
+  },
+  {
+   "passes": 10,
+   "vers": "100",
+   "name": "238"
+  },
+  {
+   "passes": 10,
+   "vers": "100",
+   "name": "bnb88888"
+  },
+  {
+   "passes": 3,
+   "vers": "30",
+   "name": "mugiprabowo"
+  },
+  {
+   "passes": 1,
+   "vers": "10",
+   "name": "lixiaoyu"
+  },
+  {
+   "passes": 1,
+   "vers": "10",
+   "name": "bayu0838"
+  },
+  {
+   "passes": 1,
+   "vers": "10",
+   "name": "frontiera"
+  },
+  {
+   "passes": 1,
+   "vers": "10",
+   "name": "incubus"
+  },
+  {
+   "passes": 1,
+   "vers": "10",
+   "name": "muhdysa"
+  },
+  {
+   "passes": 1,
+   "vers": "10",
+   "name": "syxa"
+  },
+  {
+   "passes": 1,
+   "vers": "10",
+   "name": "masnuel"
+  },
+  {
+   "passes": 1,
+   "vers": "10",
+   "name": "harno65"
+  },
+  {
+   "passes": 1,
+   "vers": "10",
+   "name": "myulizal"
+  },
+  {
+   "passes": 1,
+   "vers": "10",
+   "name": "supervincent123"
+  },
+  {
+   "passes": 1,
+   "vers": "10",
+   "name": "superlulu"
+  },
+  {
+   "passes": 1,
+   "vers": "10",
+   "name": "zhemayel"
+  },
+  {
+   "passes": 1,
+   "vers": "10",
+   "name": "alsss2"
+  }
+ ],
  "presale": null
 }

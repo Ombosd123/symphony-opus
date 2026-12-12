@@ -198,7 +198,7 @@ def main():
     cfg = {}
     try:
         cfg_text = open(os.path.join(HERE, "site", "config.js")).read()
-        for key in ("PASS_ADDRESS", "VERS_ADDRESS", "REST_ADDRESS"):
+        for key in ("PASS_ADDRESS", "VERS_ADDRESS", "REST_ADDRESS", "SALE_ADDRESS"):
             m = re.search(key + r':\s*"(0x[0-9a-fA-F]{40})"', cfg_text)
             if m:
                 cfg[key] = m.group(1)
@@ -206,7 +206,11 @@ def main():
         pass
     pass_counts = {}
     if cfg.get("PASS_ADDRESS"):
-        supply = to_int(batch_call([(cfg["PASS_ADDRESS"], SEL["totalSupply"])])[0])
+        # SymphonyPass has no totalSupply(); sale Pass tokenIds run
+        # 1..totalSold, so the sale contract gives the walk bound.
+        supply = to_int(batch_call([(cfg["SALE_ADDRESS"],
+                                     Web3.keccak(text="totalSold()")[:4].hex())])[0]) \
+            if cfg.get("SALE_ADDRESS") else 0
         owners_raw = batch_call([(cfg["PASS_ADDRESS"], SEL["ownerOf"] + enc_uint(i))
                                   for i in range(1, supply + 1)])
         for h in owners_raw:
