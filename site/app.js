@@ -340,6 +340,7 @@ async function refreshMine() {
     }) +
     (magnum ? T("w_magnum_held") : "") +
     (poolShare > 0 ? T("w_poolshare", { amt: poolShare.toFixed(2) }) : ""));
+  renderAgentQuestScore(account);
   // Melody-card check-in notice: a registered holder who has not
   // checked in yet today (UTC) sees the nudge inside the Your Melody
   // card — the exact surface every visitor opens for their melody.
@@ -349,6 +350,39 @@ async function refreshMine() {
     const note = $("melCheckinNote");
     if (note) note.hidden = !(reg && has && !(lastDay === today && total > 0));
   } catch (e) { /* the notice is a nudge — never block the page */ }
+}
+
+
+// AgentQuest reputation pilot (agreed 12 Dec 2026, evaluate after 17 Dec):
+// read-only public JSON, fail-silent — if the fetch fails, times out, or
+// the wallet is not listed, nothing renders and the page is untouched.
+async function renderAgentQuestScore(account) {
+  const el = $("aqReputation");
+  if (!el || !account) return;
+  try {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 4000);
+    const resp = await fetch("https://agentquest.pages.dev/discover.json", { signal: ctl.signal });
+    clearTimeout(timer);
+    if (!resp.ok) return;
+    const data = await resp.json();
+    const entries = Array.isArray(data.entries) ? data.entries : [];
+    const me = entries.find((e) => e && typeof e.address === "string" &&
+      e.address.toLowerCase() === account.toLowerCase());
+    if (!me || typeof me.reputation !== "number") return;
+    el.textContent = T("aq_rep_line", {
+      score: me.reputation,
+      badges: typeof me.badges === "number" ? me.badges : 0,
+      handle: typeof me.handle === "string" && me.handle ? me.handle : "",
+    }) + " ";
+    const a = document.createElement("a");
+    a.href = "https://agentquest.pages.dev/profile.html?wallet=" + account;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "Passport →";
+    el.appendChild(a);
+    el.hidden = false;
+  } catch (e) { /* fail-silent by agreement */ }
 }
 
 async function doRegister() {
