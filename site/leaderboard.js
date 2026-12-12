@@ -48,6 +48,16 @@
 
   function render() {
     const b = BOARDS[tab];
+    // The static "Soon" badge on a tab hides once that board's data
+    // exists — same condition isSoon() uses for the panel.
+    document.querySelectorAll(".lbtab").forEach((el) => {
+      const badge = el.querySelector(".lbsoon");
+      if (badge) {
+        const live = (el.dataset.tab === "holder" && data && data.holder) ||
+                     (el.dataset.tab === "presale" && data && data.presale);
+        badge.hidden = !!live;
+      }
+    });
     document.querySelectorAll(".lbtab").forEach((el) => {
       el.classList.toggle("active", el.getAttribute("data-tab") === tab);
     });
