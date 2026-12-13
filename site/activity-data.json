@@ -1,7 +1,13 @@
 {
- "updated": 1797185130,
- "lastBlock": 139150828,
+ "updated": 1797199509,
+ "lastBlock": 139182810,
  "badges": [
+  {
+   "badge": 1,
+   "id": 837,
+   "block": 139181310,
+   "name": "blessedpro"
+  },
   {
    "badge": 1,
    "id": 836,
@@ -355,12 +361,6 @@
    "id": 778,
    "block": 138755270,
    "name": "xpy"
-  },
-  {
-   "badge": 1,
-   "id": 777,
-   "block": 138750461,
-   "name": "vodt44"
   }
  ],
  "buys": []
