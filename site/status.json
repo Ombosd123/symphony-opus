@@ -1,5 +1,5 @@
 {
- "updated": 1797141931,
+ "updated": 1797185131,
  "phase": "sale-open",
  "prelude": {
   "registrants": 1208,
@@ -14,7 +14,7 @@
  "sale": {
   "opensUtc": 1797076800,
   "verdictUtc": 1798632000,
-  "totalSold": 66,
+  "totalSold": 67,
   "tier": 1,
   "presaleOpen": false
  },
