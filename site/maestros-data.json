@@ -1,5 +1,4 @@
 {
- "updated": "2026-12-12T06:07:23Z",
  "holders": [
   {
    "date": "2026-12-05",
@@ -32,64 +31,64 @@
    "pass": 220
   },
   {
+   "date": "2026-12-08",
    "name": "sanbot",
-   "pass": 152,
-   "date": "2026-12-08"
+   "pass": 152
   },
   {
+   "date": "2026-12-09",
    "name": "bidan",
-   "pass": 212,
-   "date": "2026-12-09"
+   "pass": 212
   },
   {
+   "date": "2026-12-09",
    "name": "charlene83",
-   "pass": 184,
-   "date": "2026-12-09"
+   "pass": 184
   },
   {
+   "date": "2026-12-09",
    "name": "baoqn88",
-   "pass": 185,
-   "date": "2026-12-09"
+   "pass": 185
   },
   {
+   "date": "2026-12-09",
    "name": "lwl1313",
-   "pass": 183,
-   "date": "2026-12-09"
+   "pass": 183
   },
   {
+   "date": "2026-12-09",
    "name": "alsss2",
-   "pass": 165,
-   "date": "2026-12-09"
+   "pass": 165
   },
   {
+   "date": "2026-12-09",
    "name": "disc",
-   "pass": 290,
-   "date": "2026-12-09"
+   "pass": 290
   },
   {
+   "date": "2026-12-09",
    "name": "spoetra",
-   "pass": 276,
-   "date": "2026-12-09"
+   "pass": 276
   },
   {
+   "date": "2026-12-09",
    "name": "wanyu",
-   "pass": 294,
-   "date": "2026-12-09"
+   "pass": 294
   },
   {
+   "date": "2026-12-10",
    "name": "kimia",
-   "pass": 414,
-   "date": "2026-12-10"
+   "pass": 414
   },
   {
+   "date": "2026-12-10",
    "name": "mase",
-   "pass": 372,
-   "date": "2026-12-10"
+   "pass": 372
   },
   {
+   "date": "2026-12-10",
    "name": "anam31",
-   "pass": 375,
-   "date": "2026-12-10"
+   "pass": 375
   },
   {
    "date": "2026-12-10",
@@ -97,64 +96,70 @@
    "pass": 395
   },
   {
+   "date": "2026-12-11",
    "name": "anyep",
-   "pass": 429,
-   "date": "2026-12-11"
+   "pass": 429
   },
   {
+   "date": "2026-12-11",
    "name": "adelineziv",
-   "pass": 598,
-   "date": "2026-12-11"
+   "pass": 598
   },
   {
+   "date": "2026-12-11",
    "name": "coepink",
-   "pass": 430,
-   "date": "2026-12-11"
+   "pass": 430
   },
   {
+   "date": "2026-12-11",
    "name": "shifukato",
-   "pass": 369,
-   "date": "2026-12-11"
+   "pass": 369
   },
   {
+   "date": "2026-12-11",
    "name": "icapt",
-   "pass": 637,
-   "date": "2026-12-11"
+   "pass": 637
   },
   {
+   "date": "2026-12-11",
    "name": "ovokai",
-   "pass": 439,
-   "date": "2026-12-11"
+   "pass": 439
   },
   {
+   "date": "2026-12-11",
    "name": "zzx007",
-   "pass": 440,
-   "date": "2026-12-11"
+   "pass": 440
   },
   {
+   "date": "2026-12-11",
    "name": "pintu",
-   "pass": 672,
-   "date": "2026-12-11"
+   "pass": 672
   },
   {
+   "date": "2026-12-11",
    "name": "budipetir",
-   "pass": 553,
-   "date": "2026-12-11"
+   "pass": 553
   },
   {
+   "date": "2026-12-11",
    "name": "rakaaryadistira",
-   "pass": 655,
-   "date": "2026-12-11"
+   "pass": 655
   },
   {
+   "date": "2026-12-12",
    "name": "chay",
-   "pass": 726,
-   "date": "2026-12-12"
+   "pass": 726
   },
   {
+   "date": "2026-12-12",
    "name": "sapiin",
-   "pass": 696,
-   "date": "2026-12-12"
+   "pass": 696
+  },
+  {
+   "date": "2026-12-13",
+   "name": "bigsun",
+   "pass": 773
   }
- ]
+ ],
+ "updated": "2026-12-13T02:08:59Z"
 }
