@@ -1,7 +1,19 @@
 {
- "updated": 1797228295,
- "lastBlock": 139246685,
+ "updated": 1797242694,
+ "lastBlock": 139278645,
  "badges": [
+  {
+   "badge": 3,
+   "id": 854,
+   "block": 139277572,
+   "name": "ebyy"
+  },
+  {
+   "badge": 2,
+   "id": 853,
+   "block": 139251467,
+   "name": "virelta"
+  },
   {
    "badge": 2,
    "id": 852,
@@ -349,18 +361,6 @@
    "id": 795,
    "block": 138821898,
    "name": "liku"
-  },
-  {
-   "badge": 3,
-   "id": 794,
-   "block": 138821806,
-   "name": "tapeoutai"
-  },
-  {
-   "badge": 3,
-   "id": 793,
-   "block": 138817284,
-   "name": "muhdysa"
   }
  ],
  "buys": []
