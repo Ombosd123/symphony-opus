@@ -49,6 +49,7 @@ READ_RPCS = [RPC,
 SEL_COUNT = "06661abd"        # count()
 SEL_TOTAL_SOLD = "9106d7ba"   # totalSold()
 SEL_IS_OPEN = "47535d7b"      # isOpen()
+SEL_TOTAL_MINTED = "a2309ff8" # totalMinted() (PublicSeat)
 
 TOTAL_PASSES = 5000
 T1_END = 1500
@@ -76,6 +77,7 @@ def parse_config():
         "rest": addr("REST_ADDRESS"),
         "presale": addr("PRESALE_ADDRESS"),
         "market": addr("MARKET_ADDRESS"),
+        "seat": addr("SEAT_ADDRESS"),
         "sale_open": num("SALE_OPEN_TS"),
         "sale_end": num("SALE_END_TS"),
         "gate": num("PRELUDE_GATE", 500),
@@ -145,6 +147,22 @@ def main():
     if cfg["presale"]:
         presale_open = call_bool(cfg["presale"], SEL_IS_OPEN)
 
+    # PublicSeat count, read live like the sale count. Without this the
+    # 4-hourly regeneration erases any seat field added by hand (e.g. by
+    # the daily 04:11 UTC anchor), and agents following the brief to
+    # status.json see no seat at all.
+    seat_minted = call_uint(cfg["seat"], SEL_TOTAL_MINTED) if cfg["seat"] else None
+
+    # Opus Magnum count from the roster the Magnum watch maintains.
+    magnum_count = None
+    magnum_updated = None
+    try:
+        roster = json.load(open(os.path.join(SITE, "maestros-data.json")))
+        magnum_count = len(roster.get("holders", []))
+        magnum_updated = roster.get("updated")
+    except Exception:
+        pass
+
     # Phase from deployment state + the fixed schedule.
     if not cfg["sale"]:
         phase = "prelude"
@@ -176,6 +194,15 @@ def main():
             "tier": tier_of(total_sold),
             "presaleOpen": presale_open,
         },
+        "publicSeat": {
+            "contract": cfg["seat"],
+            "totalMinted": seat_minted,
+            "cap": 5000,
+        },
+        "magnum": {
+            "count": magnum_count,
+            "rosterUpdated": magnum_updated,
+        },
         "contracts": {
             "phase1": {
                 "preludeRegistry": cfg["prelude"],
@@ -189,6 +216,7 @@ def main():
                 "restToken": cfg["rest"],
                 "opusPresale": cfg["presale"],
                 "symphonyMarket": cfg["market"],
+                "publicSeat": cfg["seat"],
             },
         },
     }

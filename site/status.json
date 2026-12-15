@@ -1,5 +1,5 @@
 {
- "updated": 1797343589,
+ "updated": 1797344179,
  "phase": "sale-open",
  "prelude": {
   "registrants": 1208,
@@ -18,6 +18,15 @@
   "tier": 1,
   "presaleOpen": false
  },
+ "publicSeat": {
+  "contract": "0x05e601813D4F3d1Cb384b1c4E3489205F4C214C2",
+  "totalMinted": 110,
+  "cap": 5000
+ },
+ "magnum": {
+  "count": 37,
+  "rosterUpdated": "2026-12-15T06:07:03Z"
+ },
  "contracts": {
   "phase1": {
    "preludeRegistry": "0xeA2FC84d8B87cB8CbCd27bda65761625BB7dB678",
@@ -30,7 +39,8 @@
    "versToken": "0x1BFf1AcaFFdaFFb713Eb72b857180C326f595cc9",
    "restToken": "0xC33850Ddf7606C21c20e90531e39D56939d82077",
    "opusPresale": "0x15B96Ae4663Be95d841aC1096CC402B36dCbc3E5",
-   "symphonyMarket": "0x17b8A2D49B11A7E7e2130C24e7A12725cb3Dd4E1"
+   "symphonyMarket": "0x17b8A2D49B11A7E7e2130C24e7A12725cb3Dd4E1",
+   "publicSeat": "0x05e601813D4F3d1Cb384b1c4E3489205F4C214C2"
   }
  }
 }
