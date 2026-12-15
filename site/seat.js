@@ -18,7 +18,9 @@
     let done = false;
     await window.SymphonyRead.attempt(async (provider) => {
       const seat = new ethers.Contract(CFG.SEAT_ADDRESS, SEAT_ABI, provider);
-      const [minted, left] = await Promise.all([seat.totalMinted(), seat.seatsLeft()]);
+      const sale = new ethers.Contract(CFG.SALE_ADDRESS, ["function totalSold() view returns (uint256)"], provider);
+      const [minted, left, sold] = await Promise.all([seat.totalMinted(), seat.seatsLeft(), sale.totalSold()]);
+      document.getElementById("passCount").textContent = `Passes sold: ${sold} / 5,000 — verdict 30 Dec 2026, 12:00 UTC. All-or-nothing: sellout opens the pool, otherwise 100% refunds claimed from the sale contract escrow within 14 days.`;
       $("seatCount").textContent = T("seat_count", { n: minted.toString(), left: left.toString() });
       done = true;
     });
