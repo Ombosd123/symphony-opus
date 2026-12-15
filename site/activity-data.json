@@ -1,7 +1,19 @@
 {
- "updated": 1797314694,
- "lastBlock": 139438440,
+ "updated": 1797329131,
+ "lastBlock": 139470427,
  "badges": [
+  {
+   "badge": 3,
+   "id": 875,
+   "block": 139452832,
+   "name": "nobletech"
+  },
+  {
+   "badge": 1,
+   "id": 874,
+   "block": 139446376,
+   "name": "mentu787"
+  },
   {
    "badge": 1,
    "id": 873,
@@ -349,18 +361,6 @@
    "id": 816,
    "block": 138906129,
    "name": "lxh"
-  },
-  {
-   "badge": 1,
-   "id": 815,
-   "block": 138904549,
-   "name": "techdrop"
-  },
-  {
-   "badge": 1,
-   "id": 814,
-   "block": 138901351,
-   "name": "alphasis"
   }
  ],
  "buys": []
