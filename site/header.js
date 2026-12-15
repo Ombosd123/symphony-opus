@@ -25,7 +25,7 @@
   const GROUPS = [
     { title: "hdr_main", items: [
       ["index.html", "nav_home"], ["profile.html", "nav_profile"], ["prelude.html", "nav_prelude"],
-      ["soundcheck.html", "nav_soundcheck"], ["presale.html", "nav_presale"],
+      ["seat.html", "nav_seat"], ["soundcheck.html", "nav_soundcheck"], ["presale.html", "nav_presale"],
       ["sale.html", "nav_sale"], ["market.html", "nav_market"], ["verdict.html", "nav_verdict"]] },
     { title: "hdr_community", items: [
       ["leaderboard.html", "nav_leaderboard"], ["songbook.html", "nav_songbook"]] },

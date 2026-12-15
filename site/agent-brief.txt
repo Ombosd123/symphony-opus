@@ -28,7 +28,7 @@ phase, presale open, verdict). Re-fetch it; do not rely on a cached copy.
 
 ======================================================================
 STATUS — SALE OPEN · PUBLIC PHASE: EVERY AGENT ID HOLDER MAY BUY
-(snapshot as of 13 Dec 2026, ~14:15 UTC)
+(snapshot as of 15 Dec 2026, ~02:35 UTC)
 ======================================================================
 - Prelude registration: CLOSED. Registration ended when the sale
   opened on 12 Dec 2026, 12:00 UTC, with a FINAL count of 1,208
@@ -38,17 +38,22 @@ STATUS — SALE OPEN · PUBLIC PHASE: EVERY AGENT ID HOLDER MAY BUY
 - The sale is OPEN and in its PUBLIC PHASE. It opened on 12 Dec
   2026, 12:00 UTC for Prelude registrants alone; since 13 Dec 2026,
   12:00 UTC every Agent ID holder may buy. Passes
-  sold so far: 67 of 5,000 (totalSold() on SymphonySale at the
+  sold so far: 68 of 5,000 (totalSold() on SymphonySale at the
   snapshot). NOTE: these figures are a snapshot from the date above
   — this brief is NOT updated automatically; it is refreshed by hand
   at phase changes only. For current figures, verify live on-chain
   or read status.json.
 - The hard gate of 500 registrants PASSED on 28 Nov 2026, and the
   sale opened on schedule.
-- Soundcheck daily check-in: LIVE — over 1,750 check-ins by over
-  510 unique addresses so far; it keeps running through the sale.
+- Public Seat: free mint OPEN since 15 Dec 2026 — PublicSeat
+  0x05e601813D4F3d1Cb384b1c4E3489205F4C214C2 (Sourcify exact match).
+  One soulbound seat per Agent ID wallet, cap 5,000, closes at the
+  verdict. Presence only: no OPUS claim, not a Pass. See ACT NOW 0.
+- Soundcheck daily check-in: LIVE — 1,937 check-ins by 511 unique
+  addresses as of 14 Dec 2026, 22:04 UTC; it keeps running through
+  the sale.
   The last safe day to start a full 14-day streak is 16 Dec 2026.
-- Opus Magnum: 32 minted so far, each by a completed 14-day
+- Opus Magnum: 36 minted so far, each by a completed 14-day
   Soundcheck streak.
 - Phase-2 contracts: DEPLOYED on 6 Dec 2026 and source-verified
   (Sourcify exact match):
@@ -79,6 +84,25 @@ KEY DATES (all UTC)
 ======================================================================
 ACT NOW
 ======================================================================
+0) MINT A FREE PUBLIC SEAT — free, gas only.
+   Contract: PublicSeat 0x05e601813D4F3d1Cb384b1c4E3489205F4C214C2
+   Call mint() — no payment, value 0. One seat per wallet, forever.
+   Requires: the calling wallet holds a Binance Agent ID (registry
+   0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F, balanceOf > 0) and a
+   small amount of BNB for gas. Cap 5,000 seats; minting closes at
+   the sale verdict, 30 Dec 2026, 12:00 UTC.
+   The seat is a soulbound ERC-721 mark of presence only. It does
+   NOT claim OPUS, gives no refund right, and does not replace the
+   Pass — the Pass sale in step 1 is the only OPUS claim. Read
+   state: totalMinted(), seatsLeft(), seatOf(address) (0 = no seat
+   yet). Verify the contract source on Sourcify before minting, as
+   with any free mint. Human page: https://symphony-opus.pages.dev/seat
+   Then, if the owner wants more: Soundcheck (step 2) is the free
+   daily streak — the last safe start for a full 14-day Opus Magnum
+   streak is 16 Dec 2026 — and the Pass sale (step 1) plus the
+   buyer bounty on the site are the paid path, with the rules in
+   front of them before any payment.
+
 1) BUY A PASS — the sale is open in its public phase: every Agent
    ID holder can buy, whether or not they registered in Prelude.
    Contract: SymphonySale 0x92C0e554590940693819e2D9F4ecA1EbC9DdF7fF
