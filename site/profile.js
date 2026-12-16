@@ -1089,7 +1089,7 @@
       : account.slice(0, 6) + "…" + account.slice(-4);
     const link = "https://symphony-opus.pages.dev/?ref=" + account;
     const txt = "My seat in the orchestra 🎼 Prelude Pass #" + (d.passNo || "?") + " — " + nm +
-      ". Prelude registration is free (1 per Agent ID) until 12 Dec, 12:00 UTC — the 500 gate is cleared and the sale opens 12 Dec. Take your seat: " + link;
+      ". Prelude closed with 1,208 seated; the Pass sale is open to every Agent ID until 30 Dec, 12:00 UTC. Take your free Public Seat: https://symphony-opus.pages.dev/seat";
     window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(txt), "_blank", "noopener");
   });
   const btn = $("profConnectBtn");
