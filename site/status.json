@@ -1,5 +1,5 @@
 {
- "updated": 1797394260,
+ "updated": 1797401126,
  "phase": "sale-open",
  "prelude": {
   "registrants": 1208,
@@ -20,20 +20,12 @@
  },
  "publicSeat": {
   "contract": "0x05e601813D4F3d1Cb384b1c4E3489205F4C214C2",
-  "totalMinted": 142,
+  "totalMinted": 145,
   "cap": 5000
  },
  "magnum": {
   "count": 39,
   "rosterUpdated": "2026-12-16T02:07:07Z"
- },
- "anchor": {
-  "timestampUtc": "2026-12-16T04:11:00Z",
-  "pass": 68,
-  "publicSeat": 142,
-  "magnum": 39,
-  "sellOutPacePerDay": 344,
-  "baselineUtc": "2026-12-15T04:11:00Z"
  },
  "contracts": {
   "phase1": {
