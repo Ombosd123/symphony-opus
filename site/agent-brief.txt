@@ -73,6 +73,18 @@ STATUS — SALE OPEN · PUBLIC PHASE: EVERY AGENT ID HOLDER MAY BUY
   minted once at deployment; no pool exists until the sale
   graduates. Any OPUS token at any other address is not ours.
 
+DAILY ANCHOR SERIES (04:11 UTC, read on-chain; deltas vs the
+15 Dec 2026 baseline)
+- Refund line, unchanged: if the sale does not sell out by the
+  verdict (30 Dec 2026, 12:00 UTC), every Pass is refunded 100%
+  of its USDT, claimable per Pass 30 Dec 2026 – 13 Jan 2027,
+  12:00 UTC, from the sale escrow.
+- 2026-12-15 04:11 UTC — Pass 68/5,000 · Public Seat 16/5,000 ·
+  Opus Magnum 36 · sell-out pace needed ~322 Pass/day to the verdict.
+- 2026-12-16 04:11 UTC — Pass 68/5,000 (delta 0 vs baseline) ·
+  Public Seat 142/5,000 (delta +126) · Opus Magnum 39 (delta +3) ·
+  sell-out pace needed ~344 Pass/day to the verdict.
+
 KEY DATES (all UTC)
 - Registration closed and the sale opened: 12 Dec 2026, 12:00 UTC
   (the first 24 hours are reserved for Prelude registrants)
