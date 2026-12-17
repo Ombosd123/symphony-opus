@@ -1,7 +1,19 @@
 {
- "updated": 1797516344,
- "lastBlock": 139886183,
+ "updated": 1797530705,
+ "lastBlock": 139918093,
  "badges": [
+  {
+   "badge": 1,
+   "id": 936,
+   "block": 139901645,
+   "name": "ttargett"
+  },
+  {
+   "badge": 1,
+   "id": 935,
+   "block": 139889385,
+   "name": "hate"
+  },
   {
    "badge": 1,
    "id": 913,
@@ -349,18 +361,6 @@
    "id": 878,
    "block": 139583837,
    "name": "yfl"
-  },
-  {
-   "badge": 2,
-   "id": 876,
-   "block": 139489417,
-   "name": "simsalabim"
-  },
-  {
-   "badge": 3,
-   "id": 875,
-   "block": 139452832,
-   "name": "nobletech"
   }
  ],
  "buys": []
