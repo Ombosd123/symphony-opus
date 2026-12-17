@@ -209,6 +209,23 @@ THE SALE — OPEN since 12 Dec 2026, 12:00 UTC
   + 6,300 USDT, LP burned) and burn-to-claim opens. If not sold out,
   every buyer is refunded 100% of their USDT. Nobody's entry money
   is kept on a failed sale.
+- Allocation note: The 25,000,000 OPUS referral envelope has two fenced
+  parts: sale-referral accrual capped at 15,000,000 OPUS (5,000 OPUS per
+  referred Pass, so accrual stops after 3,000 referred Passes), and the
+  10,000,000 OPUS AgentQuest badge bonus pool. At graduation, finalize()
+  — permissionless after the verdict — burns the unaccrued referral
+  remainder in the same transaction that seeds the pool (Graduated
+  event, referralBurned). The badge pool stays in the sale contract to
+  pay bonuses at claim; any unclaimed badge remainder is not burned and
+  not reassigned — it remains locked in the immutable sale contract,
+  which has no owner and no withdraw function. Earned and paid, burned,
+  or locked: no residual bucket becomes team or treasury funds.
+- Correction for source readers: OpusToken.sol line 10 still carries the
+  pre-flattening split (332.5M + 167.5M). The deployed source is
+  unchanged to preserve the Sourcify exact match; the live constants
+  govern: the sale contract holds 530,000,000 OPUS = 340,500,000 Pass
+  claimants + 159,500,000 pool + 25,000,000 referral envelope +
+  5,000,000 Encore.
 - The official Pass market opens only after a sell-out and closes at
   the verdict. Claims and refunds never require an active Agent ID —
   holding the NFT is enough.

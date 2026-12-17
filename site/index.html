@@ -100,10 +100,12 @@
       <tr><td data-i18n="sup_participants">Sale participants</td><td>340,500,000</td></tr>
       <tr><td data-i18n="sup_pool">Liquidity pool</td><td>159,500,000</td></tr>
       <tr><td data-i18n="sup_community">Community (Soundcheck 30M + Prelude 15M + Prelude referral 5M)</td><td>50,000,000</td></tr>
-      <tr><td data-i18n="sup_referral">Referral</td><td>25,000,000</td></tr>
+      <tr><td data-i18n="sup_referral">Referral (15M accrual cap + 10M AgentQuest badge pool)</td><td>25,000,000</td></tr>
       <tr><td data-i18n="sup_encore">Encore pool</td><td>5,000,000</td></tr>
       <tr><td data-i18n="sup_team">Team (15M vesting + 5M presale)</td><td>20,000,000</td></tr>
     </table>
+    <p class="small muted" data-i18n="sup_alloc_note">The 25,000,000 OPUS referral envelope has two fenced parts: sale-referral accrual capped at 15,000,000 OPUS (5,000 OPUS per referred Pass, so accrual stops after 3,000 referred Passes), and the 10,000,000 OPUS AgentQuest badge bonus pool. At graduation, finalize() — permissionless after the verdict — burns the unaccrued referral remainder in the same transaction that seeds the pool (Graduated event, referralBurned). The badge pool stays in the sale contract to pay bonuses at claim; any unclaimed badge remainder is not burned and not reassigned — it remains locked in the immutable sale contract, which has no owner and no withdraw function. Earned and paid, burned, or locked: no residual bucket becomes team or treasury funds.</p>
+    <p class="small muted" data-i18n="sup_alloc_correction">Correction for source readers: OpusToken.sol line 10 still carries the pre-flattening split (332.5M + 167.5M). The deployed source is unchanged to preserve the Sourcify exact match; the live constants govern: the sale contract holds 530,000,000 OPUS = 340,500,000 Pass claimants + 159,500,000 pool + 25,000,000 referral envelope + 5,000,000 Encore.</p>
     <p class="small muted" data-i18n="os_note">OPUS is a plain ERC-20: no transfer tax, no re-minting, no hidden admin keys.</p>
   </section>
 
