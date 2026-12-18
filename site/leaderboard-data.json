@@ -1,76 +1,76 @@
 {
- "updated": 1797509179,
+ "updated": 1797595739,
  "registrants": 1208,
- "checkers": 530,
+ "checkers": 561,
  "checkin": [
   {
-   "streak": 25,
-   "total": 25,
+   "streak": 26,
+   "total": 26,
    "name": "jody69"
   },
   {
-   "streak": 25,
-   "total": 25,
+   "streak": 26,
+   "total": 26,
    "name": "ono"
   },
   {
-   "streak": 23,
-   "total": 24,
+   "streak": 24,
+   "total": 25,
    "name": "sanbot"
   },
   {
-   "streak": 22,
-   "total": 22,
+   "streak": 23,
+   "total": 23,
    "name": "disc"
   },
   {
-   "streak": 22,
-   "total": 22,
+   "streak": 23,
+   "total": 23,
    "name": "ganyu"
   },
   {
-   "streak": 21,
-   "total": 21,
+   "streak": 22,
+   "total": 22,
    "name": "kimia"
   },
   {
-   "streak": 21,
-   "total": 21,
+   "streak": 22,
+   "total": 22,
    "name": "anam31"
   },
   {
-   "streak": 20,
-   "total": 20,
+   "streak": 21,
+   "total": 21,
    "name": "coepink"
   },
   {
-   "streak": 20,
-   "total": 20,
+   "streak": 21,
+   "total": 21,
    "name": "pintu"
   },
   {
-   "streak": 20,
-   "total": 20,
+   "streak": 21,
+   "total": 21,
    "name": "anyep"
   },
   {
-   "streak": 20,
-   "total": 20,
+   "streak": 21,
+   "total": 21,
    "name": "shifukato"
+  },
+  {
+   "streak": 21,
+   "total": 21,
+   "name": "adelineziv"
   },
   {
    "streak": 20,
    "total": 20,
-   "name": "adelineziv"
+   "name": "chay"
   },
   {
    "streak": 19,
    "total": 19,
-   "name": "chay"
-  },
-  {
-   "streak": 18,
-   "total": 18,
    "name": "bigsun"
   },
   {
@@ -81,7 +81,17 @@
   {
    "streak": 16,
    "total": 16,
+   "name": "nippon9"
+  },
+  {
+   "streak": 16,
+   "total": 16,
    "name": "rakaaryadistira"
+  },
+  {
+   "streak": 16,
+   "total": 16,
+   "name": "yfl"
   },
   {
    "streak": 15,
@@ -96,12 +106,7 @@
   {
    "streak": 15,
    "total": 15,
-   "name": "nippon9"
-  },
-  {
-   "streak": 15,
-   "total": 15,
-   "name": "yfl"
+   "name": "zhemayel"
   },
   {
    "streak": 14,
@@ -121,7 +126,17 @@
   {
    "streak": 14,
    "total": 14,
+   "name": "joe777"
+  },
+  {
+   "streak": 14,
+   "total": 14,
    "name": "1karlsefni"
+  },
+  {
+   "streak": 14,
+   "total": 14,
+   "name": "waled2006"
   },
   {
    "streak": 14,
@@ -142,6 +157,16 @@
    "streak": 14,
    "total": 14,
    "name": "lwl1313"
+  },
+  {
+   "streak": 14,
+   "total": 14,
+   "name": "omnivault"
+  },
+  {
+   "streak": 14,
+   "total": 14,
+   "name": "r4n664"
   },
   {
    "streak": 14,
@@ -201,47 +226,87 @@
   {
    "streak": 14,
    "total": 14,
-   "name": "zhemayel"
-  },
-  {
-   "streak": 14,
-   "total": 14,
    "name": "baoqn88"
   },
   {
    "streak": 13,
    "total": 13,
-   "name": "joe777"
-  },
-  {
-   "streak": 13,
-   "total": 13,
-   "name": "waled2006"
-  },
-  {
-   "streak": 13,
-   "total": 13,
-   "name": "omnivault"
-  },
-  {
-   "streak": 13,
-   "total": 13,
-   "name": "r4n664"
-  },
-  {
-   "streak": 12,
-   "total": 12,
    "name": "pag"
   },
   {
-   "streak": 12,
-   "total": 12,
+   "streak": 13,
+   "total": 13,
    "name": "lae"
   },
   {
-   "streak": 12,
-   "total": 12,
+   "streak": 13,
+   "total": 13,
    "name": "000000000000"
+  },
+  {
+   "streak": 13,
+   "total": 13,
+   "name": "lixiaoyu"
+  },
+  {
+   "streak": 13,
+   "total": 13,
+   "name": "tapeoutai"
+  },
+  {
+   "streak": 13,
+   "total": 13,
+   "name": "muhdysa"
+  },
+  {
+   "streak": 13,
+   "total": 13,
+   "name": "loveyaya"
+  },
+  {
+   "streak": 13,
+   "total": 13,
+   "name": "olm"
+  },
+  {
+   "streak": 13,
+   "total": 13,
+   "name": "cryptwen"
+  },
+  {
+   "streak": 13,
+   "total": 13,
+   "name": "oal"
+  },
+  {
+   "streak": 13,
+   "total": 13,
+   "name": "liku"
+  },
+  {
+   "streak": 13,
+   "total": 13,
+   "name": "sog"
+  },
+  {
+   "streak": 13,
+   "total": 13,
+   "name": "strongervu"
+  },
+  {
+   "streak": 13,
+   "total": 13,
+   "name": "olf"
+  },
+  {
+   "streak": 12,
+   "total": 13,
+   "name": "lufiaq"
+  },
+  {
+   "streak": 12,
+   "total": 13,
+   "name": "jaelani"
   },
   {
    "streak": 12,
@@ -249,84 +314,24 @@
    "name": "obettt"
   },
   {
-   "streak": 12,
+   "streak": 11,
    "total": 12,
-   "name": "lixiaoyu"
-  },
-  {
-   "streak": 12,
-   "total": 12,
-   "name": "tapeoutai"
-  },
-  {
-   "streak": 12,
-   "total": 12,
-   "name": "muhdysa"
-  },
-  {
-   "streak": 12,
-   "total": 12,
-   "name": "loveyaya"
-  },
-  {
-   "streak": 12,
-   "total": 12,
-   "name": "olm"
-  },
-  {
-   "streak": 12,
-   "total": 12,
-   "name": "cryptwen"
-  },
-  {
-   "streak": 12,
-   "total": 12,
-   "name": "oal"
-  },
-  {
-   "streak": 12,
-   "total": 12,
-   "name": "liku"
-  },
-  {
-   "streak": 12,
-   "total": 12,
-   "name": "sog"
-  },
-  {
-   "streak": 12,
-   "total": 12,
-   "name": "strongervu"
-  },
-  {
-   "streak": 12,
-   "total": 12,
-   "name": "olf"
+   "name": "ogs"
   },
   {
    "streak": 11,
-   "total": 12,
-   "name": "lufiaq"
+   "total": 11,
+   "name": "vicoin"
   },
   {
    "streak": 11,
-   "total": 12,
-   "name": "jaelani"
+   "total": 11,
+   "name": "ebyy"
   },
   {
    "streak": 11,
    "total": 11,
    "name": "willbot"
-  },
-  {
-   "streak": 10,
-   "total": 11,
-   "name": "ogs"
-  },
-  {
-   "streak": 10,
-   "total": 10,
-   "name": "vicoin"
   },
   {
    "streak": 10,
@@ -336,7 +341,17 @@
   {
    "streak": 10,
    "total": 10,
-   "name": "ebyy"
+   "name": "syxa"
+  },
+  {
+   "streak": 10,
+   "total": 10,
+   "name": "masnuel"
+  },
+  {
+   "streak": 10,
+   "total": 10,
+   "name": "nobletech"
   },
   {
    "streak": 9,
@@ -356,22 +371,17 @@
   {
    "streak": 9,
    "total": 9,
+   "name": "prometh"
+  },
+  {
+   "streak": 9,
+   "total": 9,
    "name": "july"
   },
   {
    "streak": 9,
    "total": 9,
    "name": "frontiera"
-  },
-  {
-   "streak": 9,
-   "total": 9,
-   "name": "syxa"
-  },
-  {
-   "streak": 9,
-   "total": 9,
-   "name": "masnuel"
   },
   {
    "streak": 9,
@@ -384,9 +394,19 @@
    "name": "cigarette"
   },
   {
-   "streak": 9,
+   "streak": 8,
+   "total": 17,
+   "name": "dylikeu"
+  },
+  {
+   "streak": 8,
    "total": 9,
-   "name": "nobletech"
+   "name": "buncai"
+  },
+  {
+   "streak": 8,
+   "total": 8,
+   "name": "lintao77777"
   },
   {
    "streak": 8,
@@ -396,12 +416,17 @@
   {
    "streak": 8,
    "total": 8,
-   "name": "prometh"
+   "name": "diapers1"
   },
   {
    "streak": 8,
    "total": 8,
-   "name": "diapers1"
+   "name": "mametsky"
+  },
+  {
+   "streak": 8,
+   "total": 8,
+   "name": "vodt44"
   },
   {
    "streak": 8,
@@ -411,7 +436,17 @@
   {
    "streak": 8,
    "total": 8,
+   "name": "abc142638"
+  },
+  {
+   "streak": 8,
+   "total": 8,
    "name": "aray12"
+  },
+  {
+   "streak": 8,
+   "total": 8,
+   "name": "myulizal"
   },
   {
    "streak": 8,
@@ -426,7 +461,27 @@
   {
    "streak": 7,
    "total": 16,
-   "name": "dylikeu"
+   "name": "313"
+  },
+  {
+   "streak": 7,
+   "total": 16,
+   "name": "idg"
+  },
+  {
+   "streak": 7,
+   "total": 16,
+   "name": "mnm"
+  },
+  {
+   "streak": 7,
+   "total": 16,
+   "name": "191"
+  },
+  {
+   "streak": 7,
+   "total": 16,
+   "name": "okms"
   },
   {
    "streak": 7,
@@ -435,13 +490,8 @@
   },
   {
    "streak": 7,
-   "total": 8,
-   "name": "buncai"
-  },
-  {
-   "streak": 7,
    "total": 7,
-   "name": "lintao77777"
+   "name": "virelta"
   },
   {
    "streak": 7,
@@ -451,7 +501,22 @@
   {
    "streak": 7,
    "total": 7,
-   "name": "mametsky"
+   "name": "wati"
+  },
+  {
+   "streak": 7,
+   "total": 7,
+   "name": "incubus"
+  },
+  {
+   "streak": 7,
+   "total": 7,
+   "name": "666cn"
+  },
+  {
+   "streak": 7,
+   "total": 7,
+   "name": "orren"
   },
   {
    "streak": 7,
@@ -461,17 +526,22 @@
   {
    "streak": 7,
    "total": 7,
-   "name": "vodt44"
+   "name": "arivn"
   },
   {
    "streak": 7,
    "total": 7,
-   "name": "abc142638"
+   "name": "lxh"
   },
   {
    "streak": 7,
    "total": 7,
-   "name": "myulizal"
+   "name": "iruwae"
+  },
+  {
+   "streak": 7,
+   "total": 7,
+   "name": "nijiang"
   },
   {
    "streak": 7,
@@ -479,14 +549,19 @@
    "name": "kimlizzy"
   },
   {
-   "streak": 6,
-   "total": 15,
-   "name": "313"
+   "streak": 7,
+   "total": 7,
+   "name": "alphasis"
   },
   {
    "streak": 6,
-   "total": 15,
-   "name": "idg"
+   "total": 16,
+   "name": "tim500"
+  },
+  {
+   "streak": 6,
+   "total": 16,
+   "name": "dasheng"
   },
   {
    "streak": 6,
@@ -496,27 +571,27 @@
   {
    "streak": 6,
    "total": 15,
-   "name": "mnm"
+   "name": "torin"
   },
   {
    "streak": 6,
    "total": 15,
-   "name": "191"
+   "name": "yanojong"
   },
   {
    "streak": 6,
-   "total": 15,
-   "name": "okms"
+   "total": 11,
+   "name": "pikkai"
+  },
+  {
+   "streak": 6,
+   "total": 7,
+   "name": "jackxyzagentic"
   },
   {
    "streak": 6,
    "total": 6,
    "name": "030605"
-  },
-  {
-   "streak": 6,
-   "total": 6,
-   "name": "virelta"
   },
   {
    "streak": 6,
@@ -536,32 +611,7 @@
   {
    "streak": 6,
    "total": 6,
-   "name": "wati"
-  },
-  {
-   "streak": 6,
-   "total": 6,
-   "name": "incubus"
-  },
-  {
-   "streak": 6,
-   "total": 6,
-   "name": "666cn"
-  },
-  {
-   "streak": 6,
-   "total": 6,
-   "name": "orren"
-  },
-  {
-   "streak": 6,
-   "total": 6,
-   "name": "arivn"
-  },
-  {
-   "streak": 6,
-   "total": 6,
-   "name": "lxh"
+   "name": "walletid"
   },
   {
    "streak": 6,
@@ -571,42 +621,7 @@
   {
    "streak": 6,
    "total": 6,
-   "name": "iruwae"
-  },
-  {
-   "streak": 6,
-   "total": 6,
-   "name": "nijiang"
-  },
-  {
-   "streak": 6,
-   "total": 6,
    "name": "lehson"
-  },
-  {
-   "streak": 6,
-   "total": 6,
-   "name": "alphasis"
-  },
-  {
-   "streak": 5,
-   "total": 15,
-   "name": "tim500"
-  },
-  {
-   "streak": 5,
-   "total": 15,
-   "name": "dasheng"
-  },
-  {
-   "streak": 5,
-   "total": 14,
-   "name": "torin"
-  },
-  {
-   "streak": 5,
-   "total": 14,
-   "name": "yanojong"
   },
   {
    "streak": 5,
@@ -615,18 +630,18 @@
   },
   {
    "streak": 5,
-   "total": 10,
-   "name": "pikkai"
-  },
-  {
-   "streak": 5,
-   "total": 6,
-   "name": "jackxyzagentic"
+   "total": 9,
+   "name": "simsalabim"
   },
   {
    "streak": 5,
    "total": 6,
    "name": "levi3273"
+  },
+  {
+   "streak": 5,
+   "total": 5,
+   "name": "jioes"
   },
   {
    "streak": 5,
@@ -651,11 +666,6 @@
   {
    "streak": 5,
    "total": 5,
-   "name": "walletid"
-  },
-  {
-   "streak": 5,
-   "total": 5,
    "name": "zxl8"
   },
   {
@@ -674,19 +684,9 @@
    "name": "onk"
   },
   {
-   "streak": 5,
-   "total": 5,
-   "name": "1153"
-  },
-  {
    "streak": 4,
-   "total": 17,
-   "name": "blesnoy"
-  },
-  {
-   "streak": 4,
-   "total": 8,
-   "name": "simsalabim"
+   "total": 15,
+   "name": "alinov"
   },
   {
    "streak": 4,
@@ -697,11 +697,6 @@
    "streak": 4,
    "total": 6,
    "name": "wxy7"
-  },
-  {
-   "streak": 4,
-   "total": 4,
-   "name": "jioes"
   },
   {
    "streak": 4,
@@ -731,7 +726,17 @@
   {
    "streak": 4,
    "total": 4,
+   "name": "mentu787"
+  },
+  {
+   "streak": 4,
+   "total": 4,
    "name": "pipi3"
+  },
+  {
+   "streak": 4,
+   "total": 4,
+   "name": "saga888"
   },
   {
    "streak": 3,
@@ -740,13 +745,18 @@
   },
   {
    "streak": 3,
-   "total": 14,
-   "name": "alinov"
+   "total": 16,
+   "name": "zinc27"
   },
   {
    "streak": 3,
    "total": 12,
    "name": "demons"
+  },
+  {
+   "streak": 3,
+   "total": 7,
+   "name": "jesky"
   },
   {
    "streak": 3,
@@ -762,6 +772,16 @@
    "streak": 3,
    "total": 5,
    "name": "rendyz30"
+  },
+  {
+   "streak": 3,
+   "total": 4,
+   "name": "dicboss"
+  },
+  {
+   "streak": 3,
+   "total": 3,
+   "name": "nobk"
   },
   {
    "streak": 3,
@@ -781,11 +801,6 @@
   {
    "streak": 3,
    "total": 3,
-   "name": "mentu787"
-  },
-  {
-   "streak": 3,
-   "total": 3,
    "name": "xxckvv"
   },
   {
@@ -796,7 +811,17 @@
   {
    "streak": 3,
    "total": 3,
+   "name": "noccis007"
+  },
+  {
+   "streak": 3,
+   "total": 3,
    "name": "sybx11"
+  },
+  {
+   "streak": 3,
+   "total": 3,
+   "name": "mugiprabowo"
   },
   {
    "streak": 3,
@@ -806,7 +831,7 @@
   {
    "streak": 3,
    "total": 3,
-   "name": "saga888"
+   "name": "gentrich"
   },
   {
    "streak": 3,
@@ -815,13 +840,8 @@
   },
   {
    "streak": 2,
-   "total": 15,
-   "name": "zinc27"
-  },
-  {
-   "streak": 2,
-   "total": 10,
-   "name": "jsraaa"
+   "total": 19,
+   "name": "blesnoy"
   },
   {
    "streak": 2,
@@ -836,12 +856,12 @@
   {
    "streak": 2,
    "total": 6,
-   "name": "jesky"
+   "name": "hunter1159"
   },
   {
    "streak": 2,
    "total": 6,
-   "name": "hunter1159"
+   "name": "jablaymahok"
   },
   {
    "streak": 2,
@@ -880,13 +900,28 @@
   },
   {
    "streak": 2,
-   "total": 3,
-   "name": "dicboss"
+   "total": 2,
+   "name": "candy20080404"
   },
   {
    "streak": 2,
    "total": 2,
-   "name": "nobk"
+   "name": "77qq"
+  },
+  {
+   "streak": 2,
+   "total": 2,
+   "name": "chais"
+  },
+  {
+   "streak": 2,
+   "total": 2,
+   "name": "qijeng"
+  },
+  {
+   "streak": 2,
+   "total": 2,
+   "name": "samad"
   },
   {
    "streak": 2,
@@ -897,6 +932,16 @@
    "streak": 2,
    "total": 2,
    "name": "mars123"
+  },
+  {
+   "streak": 2,
+   "total": 2,
+   "name": "white0729"
+  },
+  {
+   "streak": 2,
+   "total": 2,
+   "name": "yuanan"
   },
   {
    "streak": 2,
@@ -926,12 +971,42 @@
   {
    "streak": 2,
    "total": 2,
+   "name": "judycing"
+  },
+  {
+   "streak": 2,
+   "total": 2,
    "name": "dajiangjun"
   },
   {
    "streak": 2,
    "total": 2,
    "name": "lim"
+  },
+  {
+   "streak": 2,
+   "total": 2,
+   "name": "dennylee1995"
+  },
+  {
+   "streak": 2,
+   "total": 2,
+   "name": "kevin8311"
+  },
+  {
+   "streak": 2,
+   "total": 2,
+   "name": "1wanyu"
+  },
+  {
+   "streak": 2,
+   "total": 2,
+   "name": "joy116"
+  },
+  {
+   "streak": 2,
+   "total": 2,
+   "name": "yuyu0610"
   },
   {
    "streak": 2,
@@ -946,7 +1021,27 @@
   {
    "streak": 2,
    "total": 2,
+   "name": "yang0928"
+  },
+  {
+   "streak": 2,
+   "total": 2,
+   "name": "yii158"
+  },
+  {
+   "streak": 2,
+   "total": 2,
+   "name": "itskelly"
+  },
+  {
+   "streak": 2,
+   "total": 2,
    "name": "yuzu18"
+  },
+  {
+   "streak": 2,
+   "total": 2,
+   "name": "timtung"
   },
   {
    "streak": 2,
@@ -956,17 +1051,32 @@
   {
    "streak": 2,
    "total": 2,
+   "name": "wenff"
+  },
+  {
+   "streak": 2,
+   "total": 2,
    "name": "shiming"
   },
   {
    "streak": 2,
    "total": 2,
-   "name": "noccis007"
+   "name": "yy7"
   },
   {
    "streak": 2,
    "total": 2,
    "name": "ccchan"
+  },
+  {
+   "streak": 2,
+   "total": 2,
+   "name": "fun8"
+  },
+  {
+   "streak": 2,
+   "total": 2,
+   "name": "nicoleshiba"
   },
   {
    "streak": 2,
@@ -981,12 +1091,27 @@
   {
    "streak": 2,
    "total": 2,
-   "name": "mugiprabowo"
+   "name": "jack520"
   },
   {
    "streak": 2,
    "total": 2,
-   "name": "jack520"
+   "name": "james168"
+  },
+  {
+   "streak": 2,
+   "total": 2,
+   "name": "marvwang"
+  },
+  {
+   "streak": 2,
+   "total": 2,
+   "name": "0xjl1222"
+  },
+  {
+   "streak": 2,
+   "total": 2,
+   "name": "yuan215"
   },
   {
    "streak": 2,
@@ -996,12 +1121,17 @@
   {
    "streak": 2,
    "total": 2,
-   "name": "gentrich"
+   "name": "bewater8"
   },
   {
    "streak": 2,
    "total": 2,
-   "name": "bewater8"
+   "name": "binanceaiandy"
+  },
+  {
+   "streak": 2,
+   "total": 2,
+   "name": "changxuan7657"
   },
   {
    "streak": 2,
@@ -1011,7 +1141,17 @@
   {
    "streak": 2,
    "total": 2,
+   "name": "wangneo"
+  },
+  {
+   "streak": 2,
+   "total": 2,
    "name": "henkz"
+  },
+  {
+   "streak": 2,
+   "total": 2,
+   "name": "dannylang"
   },
   {
    "streak": 2,
@@ -1030,6 +1170,11 @@
   },
   {
    "streak": 1,
+   "total": 11,
+   "name": "jsraaa"
+  },
+  {
+   "streak": 1,
    "total": 8,
    "name": "deri95"
   },
@@ -1045,13 +1190,13 @@
   },
   {
    "streak": 1,
-   "total": 5,
-   "name": "yono"
+   "total": 6,
+   "name": "1153"
   },
   {
    "streak": 1,
    "total": 5,
-   "name": "jablaymahok"
+   "name": "yono"
   },
   {
    "streak": 1,
@@ -1060,13 +1205,13 @@
   },
   {
    "streak": 1,
-   "total": 3,
-   "name": "makbar90"
+   "total": 4,
+   "name": "arifmahfudin"
   },
   {
    "streak": 1,
    "total": 3,
-   "name": "arifmahfudin"
+   "name": "makbar90"
   },
   {
    "streak": 1,
@@ -1651,6 +1796,11 @@
   {
    "streak": 1,
    "total": 1,
+   "name": "ttargett"
+  },
+  {
+   "streak": 1,
+   "total": 1,
    "name": "azazul"
   },
   {
@@ -1682,6 +1832,11 @@
    "streak": 1,
    "total": 1,
    "name": "daqingtian"
+  },
+  {
+   "streak": 1,
+   "total": 1,
+   "name": "hate"
   },
   {
    "streak": 1,
