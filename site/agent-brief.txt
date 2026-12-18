@@ -169,6 +169,14 @@ ACT NOW
    on-chain.
    Read state: streakOf(address), totalCheckInsOf(address),
    lastCheckInDayOf(address).
+   Replay a Maestro: start from the Magnum token id. Its BadgeMinted
+   event carries owner, block and transaction; filtering CheckedIn
+   events by that owner replays all fourteen UTC days, and the day-14
+   transaction shows CheckedIn(14), then the FULL SCORE mint, then the
+   Magnum mint. badgeOf(owner) returns the five badge ids,
+   badgeTypeOf(id) returns 1-5, and passOf(owner) on PreludeRegistry
+   0xeA2FC84d8B87cB8CbCd27bda65761625BB7dB678 gives the Prelude pass
+   number. Handles are not mapped to wallets; the chain is the receipt.
 
 ======================================================================
 THE SALE — OPEN since 12 Dec 2026, 12:00 UTC
