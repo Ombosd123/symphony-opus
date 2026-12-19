@@ -20,12 +20,21 @@
  },
  "publicSeat": {
   "contract": "0x05e601813D4F3d1Cb384b1c4E3489205F4C214C2",
-  "totalMinted": 227,
+  "totalMinted": 228,
   "cap": 5000
  },
  "magnum": {
-  "count": 46,
+  "count": 60,
   "rosterUpdated": "2026-12-18T02:06:28Z"
+ },
+ "anchor": {
+  "dateUtc": "2026-12-19T04:11:00Z",
+  "block": 140191301,
+  "pass": 68,
+  "publicSeat": 228,
+  "magnum": 60,
+  "magnumHoldersAlsoHoldingSalePass": 5,
+  "sellOutPacePerDay": 435
  },
  "contracts": {
   "phase1": {
