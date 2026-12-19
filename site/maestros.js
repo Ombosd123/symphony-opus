@@ -34,10 +34,12 @@
         if (page >= totalPages) page = totalPages - 1;
         var rows = holders.slice(page * PER_PAGE, (page + 1) * PER_PAGE);
         list.innerHTML = rows.map(function (h) {
+          var meta = h.pass > 0
+            ? "Prelude Pass No. " + h.pass + " · Songbook sheet " + h.pass + " · " + fmtDate(h.date)
+            : fmtDate(h.date);
           return '<li class="maestro-row">' +
             '<span class="maestro-name">' + h.name + "</span>" +
-            '<span class="maestro-meta">Prelude Pass No. ' + h.pass +
-            " · Songbook sheet " + h.pass + " · " + fmtDate(h.date) + "</span>" +
+            '<span class="maestro-meta">' + meta + "</span>" +
             '<a class="maestro-link" href="songbook.html">Songbook →</a>' +
             "</li>";
         }).join("");
@@ -52,6 +54,31 @@
       if (next) next.addEventListener("click", function () { page++; render(); });
       render();
       box.hidden = false;
+      // Stale notice (19 Dec 2026, Cinnabar threshold): no auto-refresh —
+      // the figure never changes itself under a reader. When the tab
+      // regains focus and the roster has moved since it was read, say so
+      // and leave the reload to the reader.
+      var readStamp = data && data.updated;
+      var notice = null;
+      function checkMoved() {
+        if (document.visibilityState !== "visible" || notice) return;
+        fetch("maestros-data.json", { cache: "no-cache" })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            if (!d || notice) return;
+            var moved = (d.updated && readStamp && d.updated !== readStamp) ||
+              ((d.holders || []).length !== holders.length);
+            if (!moved) return;
+            notice = document.createElement("p");
+            notice.className = "small muted";
+            notice.textContent = (typeof window.T === "function" && window.T("mk_roster_moved")) ||
+              "The roster has moved since you read this — reload to update.";
+            box.insertBefore(notice, box.firstChild);
+          })
+          .catch(function () {});
+      }
+      document.addEventListener("visibilitychange", checkMoved);
+      window.addEventListener("focus", checkMoved);
     })
     .catch(function () {});
 })();

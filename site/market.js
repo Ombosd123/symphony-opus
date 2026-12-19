@@ -237,6 +237,7 @@
           const t = new Date(d.updated);
           if (!isNaN(t.getTime())) {
             state.magnumCount = d.holders.length;
+            state.magnumStampRaw = d.updated;
             state.magnumUpdated = fmtRosterTime(t);
             state.magnumReadAt = fmtRosterTime(new Date());
             if (state.open) render();
@@ -246,12 +247,32 @@
       .catch(() => { /* count stays unknown; the label renders without it */ });
   }
 
+  // Stale notice (19 Dec 2026, Cinnabar threshold): no auto-refresh.
+  // On tab refocus, if the roster moved since this page read it, flag
+  // it beside the figure and leave the reload to the reader.
+  let rosterMoved = false;
+  function checkRosterMoved() {
+    if (document.visibilityState !== "visible" || rosterMoved || !state.magnumStampRaw) return;
+    fetch("maestros-data.json", { cache: "no-cache" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d && d.updated && d.updated !== state.magnumStampRaw) {
+          rosterMoved = true;
+          if (state.open) render();
+        }
+      })
+      .catch(() => {});
+  }
+  document.addEventListener("visibilitychange", checkRosterMoved);
+  window.addEventListener("focus", checkRosterMoved);
+
   function magnumShareEl() {
     const el = document.createElement("div");
     el.className = "mk-share";
-    el.textContent = state.magnumCount && state.magnumUpdated && state.magnumReadAt
+    el.textContent = (state.magnumCount && state.magnumUpdated && state.magnumReadAt
       ? T("mk_magnum_share", { count: state.magnumCount, stamp: state.magnumUpdated, read: state.magnumReadAt })
-      : T("mk_magnum_share_nc");
+      : T("mk_magnum_share_nc")) +
+      (rosterMoved ? " " + T("mk_roster_moved") : "");
     return el;
   }
 
