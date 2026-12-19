@@ -1,5 +1,5 @@
 {
- "updated": 1797645897,
+ "updated": 1797660310,
  "phase": "sale-open",
  "prelude": {
   "registrants": 1208,
@@ -24,17 +24,8 @@
   "cap": 5000
  },
  "magnum": {
-  "count": 60,
-  "rosterUpdated": "2026-12-18T02:06:28Z"
- },
- "anchor": {
-  "dateUtc": "2026-12-19T04:11:00Z",
-  "block": 140191301,
-  "pass": 68,
-  "publicSeat": 228,
-  "magnum": 60,
-  "magnumHoldersAlsoHoldingSalePass": 5,
-  "sellOutPacePerDay": 435
+  "count": 59,
+  "rosterUpdated": "2026-12-19T02:09:05Z"
  },
  "contracts": {
   "phase1": {
