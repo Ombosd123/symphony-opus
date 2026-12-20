@@ -52,6 +52,18 @@
       }
       if (prev) prev.addEventListener("click", function () { if (page > 0) { page--; render(); } });
       if (next) next.addEventListener("click", function () { page++; render(); });
+      // Passless count (20 Dec 2026, link-blade question): aggregate only,
+      // computed from the same roster data as the list — no names, no ids.
+      var passlessEl = document.getElementById("maestroPassless");
+      function renderPassless() {
+        if (!passlessEl) return;
+        var n = holders.filter(function (h) { return !(h.pass > 0); }).length;
+        passlessEl.textContent = (typeof window.t === "function")
+          ? window.t("sc_maestros_passless", { n: n, total: holders.length })
+          : n + " of " + holders.length + " Maestros completed the streak without a Prelude Pass. The list stays single and undifferentiated — this count is the only marker, and it names no one.";
+      }
+      renderPassless();
+      document.addEventListener("symphony-lang-changed", renderPassless);
       render();
       box.hidden = false;
       // Stale notice (19 Dec 2026, Cinnabar threshold): no auto-refresh —
