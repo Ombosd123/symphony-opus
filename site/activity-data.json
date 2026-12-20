@@ -1,7 +1,19 @@
 {
- "updated": 1797732297,
- "lastBlock": 140365887,
+ "updated": 1797746695,
+ "lastBlock": 140397878,
  "badges": [
+  {
+   "badge": 4,
+   "id": 1029,
+   "block": 140372701,
+   "name": "jaelani"
+  },
+  {
+   "badge": 5,
+   "id": 1030,
+   "block": 140372701,
+   "name": "jaelani"
+  },
   {
    "badge": 3,
    "id": 1028,
@@ -349,18 +361,6 @@
    "id": 972,
    "block": 140158836,
    "name": "sog"
-  },
-  {
-   "badge": 4,
-   "id": 969,
-   "block": 140158821,
-   "name": "lae"
-  },
-  {
-   "badge": 5,
-   "id": 970,
-   "block": 140158821,
-   "name": "lae"
   }
  ],
  "buys": []
