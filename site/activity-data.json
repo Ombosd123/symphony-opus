@@ -1,7 +1,13 @@
 {
- "updated": 1797775507,
- "lastBlock": 140461853,
+ "updated": 1797789897,
+ "lastBlock": 140493826,
  "badges": [
+  {
+   "badge": 1,
+   "id": 1031,
+   "block": 140488334,
+   "name": "hoopa"
+  },
   {
    "badge": 4,
    "id": 1029,
@@ -353,12 +359,6 @@
   {
    "badge": 4,
    "id": 971,
-   "block": 140158836,
-   "name": "sog"
-  },
-  {
-   "badge": 5,
-   "id": 972,
    "block": 140158836,
    "name": "sog"
   }
