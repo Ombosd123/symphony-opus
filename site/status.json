@@ -1,5 +1,5 @@
 {
- "updated": 1797789897,
+ "updated": 1797804298,
  "phase": "sale-open",
  "prelude": {
   "registrants": 1208,
@@ -20,7 +20,7 @@
  },
  "publicSeat": {
   "contract": "0x05e601813D4F3d1Cb384b1c4E3489205F4C214C2",
-  "totalMinted": 238,
+  "totalMinted": 240,
   "cap": 5000
  },
  "magnum": {
