@@ -1,5 +1,5 @@
 {
- "updated": 1797847492,
+ "updated": 1797861953,
  "phase": "sale-open",
  "prelude": {
   "registrants": 1208,
@@ -8,7 +8,7 @@
   "registrationClosesUtc": 1797076800
  },
  "soundcheck": {
-  "totalCheckIns": 2617,
+  "totalCheckIns": 2720,
   "uniqueCheckers": 564
  },
  "sale": {
@@ -20,12 +20,12 @@
  },
  "publicSeat": {
   "contract": "0x05e601813D4F3d1Cb384b1c4E3489205F4C214C2",
-  "totalMinted": 246,
+  "totalMinted": 249,
   "cap": 5000
  },
  "magnum": {
-  "count": 63,
-  "rosterUpdated": "2026-12-21T02:07:16Z"
+  "count": 64,
+  "rosterUpdated": "2026-12-21T10:06:40Z"
  },
  "contracts": {
   "phase1": {
