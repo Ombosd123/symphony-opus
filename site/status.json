@@ -1,5 +1,5 @@
 {
- "updated": 1797818697,
+ "updated": 1797827515,
  "phase": "sale-open",
  "prelude": {
   "registrants": 1208,
@@ -24,7 +24,7 @@
   "cap": 5000
  },
  "magnum": {
-  "count": 62,
+  "count": 63,
   "rosterUpdated": "2026-12-20T06:07:35Z"
  },
  "contracts": {
@@ -42,5 +42,17 @@
    "symphonyMarket": "0x17b8A2D49B11A7E7e2130C24e7A12725cb3Dd4E1",
    "publicSeat": "0x05e601813D4F3d1Cb384b1c4E3489205F4C214C2"
   }
+ },
+ "anchor": {
+  "dateUtc": "2026-12-21T04:11:00Z",
+  "block": 140575550,
+  "pass": 69,
+  "seat": 244,
+  "magnum": 63,
+  "overlap": 6,
+  "overlapPassFirst": 3,
+  "overlapMagnumFirst": 3,
+  "sellOutPacePerDay": 529,
+  "timestamp": 1797826260
  }
 }

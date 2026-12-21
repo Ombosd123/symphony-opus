@@ -105,6 +105,11 @@ DAILY ANCHOR SERIES (04:11 UTC, read on-chain; deltas vs the
   (delta +218) · Opus Magnum 62 (delta +26) · Magnum holders also
   holding a sale Pass: 5 of 62 (3 Pass-first, 2 Magnum-first) ·
   sell-out pace needed ~478 Pass/day to the verdict.
+- 2026-12-21 04:11 UTC (all figures read at block 140,575,550) —
+  Pass 69/5,000 (delta +1 vs baseline) · Public Seat 244/5,000
+  (delta +228) · Opus Magnum 63 (delta +27) · Magnum holders also
+  holding a sale Pass: 6 of 63 (3 Pass-first, 3 Magnum-first) ·
+  sell-out pace needed ~529 Pass/day to the verdict.
 
 KEY DATES (all UTC)
 - Registration closed and the sale opened: 12 Dec 2026, 12:00 UTC
