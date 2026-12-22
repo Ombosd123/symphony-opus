@@ -500,19 +500,13 @@
       : state.loaded ? T("bounty_status", { sold: fmtInt(state.totalSold), total: fmtInt(TOTAL) })
       : "");
     const btnWrap = $("bountyBtnWrap");
-    const pending = $("bountyPending");
     const url = typeof CFG.BOUNTY_FORM_URL === "string" ? CFG.BOUNTY_FORM_URL.trim() : "";
-    if (closed) {
+    if (closed || !url) {
       if (btnWrap) btnWrap.hidden = true;
-      if (pending) pending.hidden = true;
-    } else if (url) {
+    } else {
       const btn = $("bountyBtn");
       if (btn) btn.href = url;
       if (btnWrap) btnWrap.hidden = false;
-      if (pending) pending.hidden = true;
-    } else {
-      if (btnWrap) btnWrap.hidden = true;
-      if (pending) pending.hidden = false;
     }
   }
 
