@@ -192,6 +192,17 @@
     }
     if (!state.loaded) return; // first read still in flight — page stays as published
     const phase = salePhase();
+    if (phase === "open") {
+      const lt = tierOfPosition(state.totalSold + 1);
+      const lEnd = lt === 1 ? T1_END : lt === 2 ? T2_END : TOTAL;
+      setStatus("slLiveLine", T("sale_live", {
+        sold: fmtInt(state.totalSold), tier: lt,
+        price: fmtWei(priceWeiOfTier(lt)),
+        left: fmtInt(lEnd - state.totalSold),
+      }));
+    } else {
+      setStatus("slLiveLine", "");
+    }
     if (phase !== "open") {
       for (let n = 1; n <= 3; n++) { const st = $("tierStrip" + n); if (st) st.hidden = true; }
     }
