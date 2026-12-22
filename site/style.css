@@ -788,3 +788,11 @@ main section { animation: symphonyRise 0.7s ease both; }
 .tier-strip-line { margin: 0 0 8px; font-weight: 700; }
 .tier-strip .bar { height: 10px; }
 .tier-strip p.small { margin: 8px 0 0; }
+
+/* /melody card + /wall buyers' wall (23 Dec 2026) */
+.melc-staff { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; margin: 12px 0; }
+.melc-notes { color: var(--gold2); font-size: 17px; letter-spacing: 1px; }
+.wall-seats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 16px 0; }
+.wall-seat { background: var(--card); border: 1px solid var(--gold); border-radius: 12px; padding: 12px 14px; text-align: center; }
+.wall-seat-no { display: block; color: var(--muted); font-size: 13px; }
+.wall-seat-n { display: block; color: var(--gold2); font-weight: 700; font-size: 17px; margin-top: 2px; }

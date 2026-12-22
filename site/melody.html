@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Melody — SYMPHONY ($OPUS)</title>
+<meta name="description" content="Every wallet address carries its own eight-note melody in SYMPHONY ($OPUS), derived by a public recipe anyone can recompute. Paste any BNB Chain address and hear it.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Your Melody — SYMPHONY ($OPUS)">
+<meta property="og:description" content="Every address carries its own eight-note melody. Paste yours and hear it — computed in your browser, nothing stored.">
+<meta property="og:image" content="https://symphony-opus.pages.dev/assets/intro-poster.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">SYMPHONY</a>
+  <div class="spacer"></div>
+  <select id="langSelect" aria-label="Language">
+    <option value="en">English</option>
+    <option value="zh-Hans">简体中文</option>
+    <option value="ja">日本語</option>
+    <option value="id">Bahasa Indonesia</option>
+    <option value="vi">Tiếng Việt</option>
+  </select>
+  <button id="soundToggleBtn" type="button" class="hdr-iconbtn" aria-label="Sound"></button>
+  <div class="nt-wrap">
+    <button id="ntBellBtn" type="button" class="hdr-iconbtn" aria-label="Notifications"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><span id="ntDot" class="nt-dot" hidden></span></button>
+    <div id="ntPanel" class="nt-panel" hidden></div>
+  </div>
+  <a id="hdrAvatar" class="hdr-avatar" href="profile.html" aria-label="My Profile"></a>
+  <button id="hdrBurger" type="button" class="hdr-iconbtn" aria-label="Menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <button id="connectBtn" data-i18n="btn_connect">Connect wallet</button>
+</header>
+<main>
+  <p class="status" id="walletStatus"></p>
+  <section id="melodyCardPage">
+    <h2 data-i18n="melc_title">Your Melody — the eight notes inside your address</h2>
+    <p data-i18n="melc_intro">Every wallet address carries its own eight-note melody, derived by a public recipe anyone can recompute: keccak-256 of the address bytes; notes from bytes 0–7 on the scale C4 D4 E4 G4 A4 C5 D5 E5 G5 A5; rhythm from bytes 8–15, odd = 1 beat, even = 0.5 beat, at 1 beat = 0.45 seconds. Paste any BNB Chain address — yours, a friend's, anyone's — and hear it. Nothing is stored, nothing is sent anywhere: the melody is computed in your browser.</p>
+    <label><span data-i18n="melc_addr_ph">Wallet address (0x…)</span>
+      <input id="melcAddr" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="0x…">
+    </label>
+    <button id="melcShowBtn" data-i18n="melc_show">Show my melody</button>
+    <p class="status" id="melcStatus"></p>
+    <div id="melcResult" hidden>
+      <h3 id="melcYours"></h3>
+      <div id="melcStaff" class="melc-staff"></div>
+      <p class="melc-notes" id="melcNotes"></p>
+      <p>
+        <button id="melcPlayBtn" data-i18n="melc_play">▶ Play my melody</button>
+        <a id="melcShareX" class="bounty-btn" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener" data-i18n="melc_share_x">Share on X</a>
+        <button id="melcCopyBtn" class="ghost" data-i18n="melc_copy">Copy link</button>
+      </p>
+      <p class="small muted" id="melcCopyStatus"></p>
+    </div>
+    <p data-i18n="melc_sale_line">The Pass sale is open until the verdict on 30 Dec 2026, 12:00 UTC — Tier 1 at 1 USDT, every Pass claims the same 68,100 OPUS if all 5,000 sell out, and a 100% refund if they do not:</p>
+    <p><a href="https://symphony-opus.pages.dev/sale">https://symphony-opus.pages.dev/sale</a></p>
+    <p data-i18n="melc_wall_line">See who has already taken a seat:</p>
+    <p><a href="https://symphony-opus.pages.dev/wall">https://symphony-opus.pages.dev/wall</a></p>
+  </section>
+</main>
+<footer>
+  <div class="inner">
+    <h3 data-i18n="ft_title">Terms, in plain language</h3>
+    <p data-i18n="ft_1">SYMPHONY is not affiliated with Binance or BNB Chain. Participation requires a Binance Agent ID and a wallet on BNB Smart Chain; you need a small amount of BNB for gas and USDT (BSC) for purchases.</p>
+    <p data-i18n="ft_2">Nothing on this site is a promise of profit or return. The OPUS price is set by a public liquidity pool and by the market; it can fall, including below the opening price, and a Pass or OPUS can lose value.</p>
+    <p data-i18n="ft_3">★ Claiming works by burning NFTs, one by one. Burning is permanent and irreversible. Bonus claim windows (Soundcheck, Prelude bonus, Encore choice) last 30 days from graduation; unclaimed bonus shares are burned.</p>
+    <p data-i18n="ft_4">If the sale does not sell out, buyers are refunded 100% of USDT during the 14-day refund window (claiming a refund burns the Pass). Amounts not claimed within their windows stay locked in the contracts.</p>
+    <p data-i18n="ft_5">All SYMPHONY contracts are immutable and open-source, verified on Sourcify. The English version of this site is the authoritative text.</p>
+    <p>SYMPHONY ($OPUS) — Rhapsody No. 1 · BNB Chain</p>
+    <p><a class="xlink" href="https://x.com/symphonyopus" target="_blank" rel="noopener" data-i18n-aria="ft_x_aria" aria-label="SYMPHONY on X — @symphonyopus (opens in a new tab)"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>@symphonyopus</a></p>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script src="config.js"></script>
+<script src="abi.js"></script>
+<script src="i18n.js"></script>
+<script src="melody.js"></script>
+<script src="header.js"></script>
+<script src="melody-card.js"></script>
+</body>
+</html>

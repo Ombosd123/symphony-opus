@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Buyers' Wall — SYMPHONY ($OPUS)</title>
+<meta name="description" content="The SYMPHONY ($OPUS) Pass sale as a hall: every filled seat is one wallet holding Passes, read live from the contracts. Counts are public, the mapping is not.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Buyers' Wall — SYMPHONY ($OPUS)">
+<meta property="og:description" content="Who has already taken a seat in Rhapsody No. 1 — read live from the contracts, no addresses shown.">
+<meta property="og:image" content="https://symphony-opus.pages.dev/assets/intro-poster.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">SYMPHONY</a>
+  <div class="spacer"></div>
+  <select id="langSelect" aria-label="Language">
+    <option value="en">English</option>
+    <option value="zh-Hans">简体中文</option>
+    <option value="ja">日本語</option>
+    <option value="id">Bahasa Indonesia</option>
+    <option value="vi">Tiếng Việt</option>
+  </select>
+  <button id="soundToggleBtn" type="button" class="hdr-iconbtn" aria-label="Sound"></button>
+  <div class="nt-wrap">
+    <button id="ntBellBtn" type="button" class="hdr-iconbtn" aria-label="Notifications"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><span id="ntDot" class="nt-dot" hidden></span></button>
+    <div id="ntPanel" class="nt-panel" hidden></div>
+  </div>
+  <a id="hdrAvatar" class="hdr-avatar" href="profile.html" aria-label="My Profile"></a>
+  <button id="hdrBurger" type="button" class="hdr-iconbtn" aria-label="Menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <button id="connectBtn" data-i18n="btn_connect">Connect wallet</button>
+</header>
+<main>
+  <p class="status" id="walletStatus"></p>
+  <section id="wall">
+    <h2 data-i18n="wall_title">The Buyers' Wall — who has already taken a seat</h2>
+    <p data-i18n="wall_intro">The Pass sale, rendered as a hall. Every filled seat below is one wallet that holds Passes today, read live from the contracts when this page loads. No addresses, no names, no handles — counts are public, the mapping is not.</p>
+    <p class="status" id="wallLive" data-i18n="wall_snapshot">Snapshot at block 140,840,887 (22 Dec 2026): 69 of 5,000 Passes held by 22 wallets. Loading the live read…</p>
+    <div class="bar"><div id="wallBar"></div></div>
+    <div id="wallSeats" class="wall-seats">
+      <div class="wall-seat"><span class="wall-seat-no">Seat holder #1</span><span class="wall-seat-n">10 Passes</span></div>
+      <div class="wall-seat"><span class="wall-seat-no">Seat holder #2</span><span class="wall-seat-n">10 Passes</span></div>
+      <div class="wall-seat"><span class="wall-seat-no">Seat holder #3</span><span class="wall-seat-n">10 Passes</span></div>
+      <div class="wall-seat"><span class="wall-seat-no">Seat holder #4</span><span class="wall-seat-n">10 Passes</span></div>
+      <div class="wall-seat"><span class="wall-seat-no">Seat holder #5</span><span class="wall-seat-n">10 Passes</span></div>
+      <div class="wall-seat"><span class="wall-seat-no">Seat holder #6</span><span class="wall-seat-n">3 Passes</span></div>
+      <div class="wall-seat"><span class="wall-seat-no">Seat holder #7</span><span class="wall-seat-n">1 Pass</span></div>
+      <div class="wall-seat"><span class="wall-seat-no">Seat holder #8</span><span class="wall-seat-n">1 Pass</span></div>
+      <div class="wall-seat"><span class="wall-seat-no">Seat holder #9</span><span class="wall-seat-n">1 Pass</span></div>
+      <div class="wall-seat"><span class="wall-seat-no">Seat holder #10</span><span class="wall-seat-n">1 Pass</span></div>
+      <div class="wall-seat"><span class="wall-seat-no">Seat holder #11</span><span class="wall-seat-n">1 Pass</span></div>
+      <div class="wall-seat"><span class="wall-seat-no">Seat holder #12</span><span class="wall-seat-n">1 Pass</span></div>
+      <div class="wall-seat"><span class="wall-seat-no">Seat holder #13</span><span class="wall-seat-n">1 Pass</span></div>
+      <div class="wall-seat"><span class="wall-seat-no">Seat holder #14</span><span class="wall-seat-n">1 Pass</span></div>
+      <div class="wall-seat"><span class="wall-seat-no">Seat holder #15</span><span class="wall-seat-n">1 Pass</span></div>
+      <div class="wall-seat"><span class="wall-seat-no">Seat holder #16</span><span class="wall-seat-n">1 Pass</span></div>
+      <div class="wall-seat"><span class="wall-seat-no">Seat holder #17</span><span class="wall-seat-n">1 Pass</span></div>
+      <div class="wall-seat"><span class="wall-seat-no">Seat holder #18</span><span class="wall-seat-n">1 Pass</span></div>
+      <div class="wall-seat"><span class="wall-seat-no">Seat holder #19</span><span class="wall-seat-n">1 Pass</span></div>
+      <div class="wall-seat"><span class="wall-seat-no">Seat holder #20</span><span class="wall-seat-n">1 Pass</span></div>
+      <div class="wall-seat"><span class="wall-seat-no">Seat holder #21</span><span class="wall-seat-n">1 Pass</span></div>
+      <div class="wall-seat"><span class="wall-seat-no">Seat holder #22</span><span class="wall-seat-n">1 Pass</span></div>
+    </div>
+    <p id="wallHonest">22 buyer wallets out of 1,208 Prelude registrants — and every one of them registered in the free Prelude first. So far the buyers are the free layer converting, not strangers arriving. Your seat is still empty.</p>
+    <p data-i18n="wall_sale_line">Take a seat — Tier 1 is 1 USDT, every Pass claims the same 68,100 OPUS if all 5,000 sell out by the verdict on 30 Dec 2026, 12:00 UTC, and a 100% refund if they do not:</p>
+    <p><a href="https://symphony-opus.pages.dev/sale">https://symphony-opus.pages.dev/sale</a></p>
+    <p data-i18n="wall_melody_line">Hear the eight notes inside your own address:</p>
+    <p><a href="https://symphony-opus.pages.dev/melody">https://symphony-opus.pages.dev/melody</a></p>
+  </section>
+</main>
+<footer>
+  <div class="inner">
+    <h3 data-i18n="ft_title">Terms, in plain language</h3>
+    <p data-i18n="ft_1">SYMPHONY is not affiliated with Binance or BNB Chain. Participation requires a Binance Agent ID and a wallet on BNB Smart Chain; you need a small amount of BNB for gas and USDT (BSC) for purchases.</p>
+    <p data-i18n="ft_2">Nothing on this site is a promise of profit or return. The OPUS price is set by a public liquidity pool and by the market; it can fall, including below the opening price, and a Pass or OPUS can lose value.</p>
+    <p data-i18n="ft_3">★ Claiming works by burning NFTs, one by one. Burning is permanent and irreversible. Bonus claim windows (Soundcheck, Prelude bonus, Encore choice) last 30 days from graduation; unclaimed bonus shares are burned.</p>
+    <p data-i18n="ft_4">If the sale does not sell out, buyers are refunded 100% of USDT during the 14-day refund window (claiming a refund burns the Pass). Amounts not claimed within their windows stay locked in the contracts.</p>
+    <p data-i18n="ft_5">All SYMPHONY contracts are immutable and open-source, verified on Sourcify. The English version of this site is the authoritative text.</p>
+    <p>SYMPHONY ($OPUS) — Rhapsody No. 1 · BNB Chain</p>
+    <p><a class="xlink" href="https://x.com/symphonyopus" target="_blank" rel="noopener" data-i18n-aria="ft_x_aria" aria-label="SYMPHONY on X — @symphonyopus (opens in a new tab)"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>@symphonyopus</a></p>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script src="config.js"></script>
+<script src="abi.js"></script>
+<script src="i18n.js"></script>
+<script src="melody.js"></script>
+<script src="header.js"></script>
+<script src="wall.js"></script>
+</body>
+</html>
