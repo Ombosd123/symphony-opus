@@ -1,5 +1,5 @@
 {
- "updated": 1797991496,
+ "updated": 1797999060,
  "phase": "sale-open",
  "prelude": {
   "registrants": 1208,
@@ -20,12 +20,23 @@
  },
  "publicSeat": {
   "contract": "0x05e601813D4F3d1Cb384b1c4E3489205F4C214C2",
-  "totalMinted": 254,
+  "totalMinted": 255,
   "cap": 5000
  },
  "magnum": {
   "count": 66,
   "rosterUpdated": "2026-12-22T02:15:22Z"
+ },
+ "anchor": {
+  "timestampUtc": "2026-12-23T04:11:00Z",
+  "block": 140958644,
+  "pass": 69,
+  "publicSeat": 255,
+  "magnum": 66,
+  "magnumPassOverlap": 8,
+  "overlapOrder": null,
+  "overlapOrderNote": "mint order not readable this run \u2014 log endpoint rate-limited",
+  "sellOutPacePerDay": 673
  },
  "contracts": {
   "phase1": {
