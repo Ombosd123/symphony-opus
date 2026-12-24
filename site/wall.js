@@ -10,7 +10,7 @@
 //   PreludeRegistry.passOf(wallet) per unique holder.
 // All reads go through window.SymphonyRead (config.js failover
 // pool). The static snapshot baked into wall.html (block
-// 140,840,887, 22 Dec 2026) stays visible for text-only readers
+// 141,138,386, 24 Dec 2026) stays visible for text-only readers
 // and until the live read lands; if every endpoint fails, the
 // snapshot stands and the page says so.
 (function () {
