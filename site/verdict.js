@@ -250,6 +250,206 @@
     renderFeed();
   }
 
+  // ---------- refunds (the failed ending) ----------
+  // Contract truth (SymphonySale / SymphonyPass): outcome
+  // 0=Undecided, 1=Graduated, 2=Failed. finalize() is
+  // permissionless from the verdict moment; refund(tokenId)
+  // burns one Pass and returns its paidOf in USDT, only while
+  // outcome==Failed and before refundEnd() (verdict + 14 days),
+  // holder only, no Agent ID required. The Pass contract has
+  // no enumerable extension, so a wallet's Passes are found by
+  // scanning ownerOf over 1..totalMinted (69 today, 5,000 max).
+  const REFUND_SALE_ABI = [
+    "function outcome() view returns (uint8)",
+    "function refundEnd() view returns (uint256)",
+    "function finalize() external",
+    "function refund(uint256) external",
+  ];
+  const REFUND_PASS_ABI = [
+    "function balanceOf(address) view returns (uint256)",
+    "function totalMinted() view returns (uint256)",
+    "function ownerOf(uint256) view returns (address)",
+    "function paidOf(uint256) view returns (uint256)",
+    "function tierOf(uint256) view returns (uint8)",
+  ];
+  let refundState = null; // { outcome:Number, refundEnd:Number }
+  let refundAccount = null;
+  let refundPasses = null; // [{ id, paidWei, tier }]
+  let refundBusy = false;
+
+  function setRefundStatus(txt) { const el = $("vrRefundStatus"); if (el) el.textContent = txt || ""; }
+  function refundOpen() {
+    return refundState && refundState.outcome === 2 &&
+      Math.floor(Date.now() / 1000) <= refundState.refundEnd;
+  }
+  function fmtDateUtc(ts) {
+    return new Date(ts * 1000).toISOString().replace("T", " ").slice(0, 16) + " UTC";
+  }
+
+  function renderRefund() {
+    const stateEl = $("vrRefundState");
+    const finBtn = $("vrFinalizeBtn");
+    const connBtn = $("vrRefundConnect");
+    if (!stateEl) return;
+    const now = Math.floor(Date.now() / 1000);
+    if (refundState) {
+      if (refundState.outcome === 1) stateEl.textContent = T("vr_refund_graduated");
+      else if (refundState.outcome === 2 && now <= refundState.refundEnd)
+        stateEl.textContent = T("vr_refund_open", { date: fmtDateUtc(refundState.refundEnd) });
+      else if (refundState.outcome === 2)
+        stateEl.textContent = T("vr_refund_closed", { date: fmtDateUtc(refundState.refundEnd) });
+      else if (now >= CFG.SALE_END_TS) stateEl.textContent = T("vr_refund_undecided");
+      else stateEl.textContent = T("vr_refund_before");
+      // finalize is offered only in the one state where the
+      // contract accepts it: past the verdict, still undecided.
+      if (finBtn) finBtn.hidden = !(refundState.outcome === 0 && now >= CFG.SALE_END_TS);
+    }
+    if (connBtn) connBtn.textContent = refundAccount
+      ? T("vr_refund_connected", { addr: refundAccount.slice(0, 6) + "…" + refundAccount.slice(-4) })
+      : T("btn_connect");
+    const list = $("vrRefundList");
+    if (!list) return;
+    if (!refundAccount) { list.innerHTML = ""; return; }
+    if (refundPasses === null) { list.innerHTML = '<p class="muted">' + T("vr_refund_loading") + "</p>"; return; }
+    if (!refundPasses.length) { list.innerHTML = '<p class="muted">' + T("vr_refund_none") + "</p>"; return; }
+    const open = refundOpen();
+    list.innerHTML = refundPasses.map((p) =>
+      '<div class="vr-refund-row"><span>' +
+      T("vr_refund_pass", { id: p.id, tier: p.tier }) +
+      ' · <span class="amt">' + fmtUsdt(p.paidWei) + " USDT</span></span>" +
+      '<button type="button" data-refund-id="' + p.id + '"' +
+      (open && !refundBusy ? "" : " disabled") + ">" +
+      T(open ? "vr_refund_btn" : "vr_refund_btn_locked") + "</button></div>"
+    ).join("");
+    list.querySelectorAll("[data-refund-id]").forEach((b) => {
+      b.addEventListener("click", () => doRefund(Number(b.getAttribute("data-refund-id"))));
+    });
+  }
+
+  async function loadRefundState() {
+    const ok = await window.SymphonyRead.attempt(async (p) => {
+      const sale = new ethers.Contract(CFG.SALE_ADDRESS, REFUND_SALE_ABI, p);
+      const [outcome, end] = await Promise.all([sale.outcome(), sale.refundEnd()]);
+      refundState = { outcome: Number(outcome), refundEnd: Number(end) };
+    });
+    if (!ok && !refundState) setRefundStatus(T("vr_error"));
+    renderRefund();
+  }
+
+  async function loadRefundPasses() {
+    if (!refundAccount) return;
+    refundPasses = null;
+    renderRefund();
+    const acct = refundAccount.toLowerCase();
+    const found = [];
+    const ok = await window.SymphonyRead.attempt(async (p) => {
+      const pass = new ethers.Contract(CFG.PASS_ADDRESS, REFUND_PASS_ABI, p);
+      const [bal, minted] = await Promise.all([pass.balanceOf(refundAccount), pass.totalMinted()]);
+      if (Number(bal) === 0) { refundPasses = []; return; }
+      const total = Number(minted);
+      const ids = [];
+      for (let start = 1; start <= total; start += 100) {
+        const batch = [];
+        for (let id = start; id < Math.min(start + 100, total + 1); id++) {
+          batch.push(pass.ownerOf(id).then((o) => ({ id, o })).catch(() => null));
+        }
+        for (const r of await Promise.all(batch)) {
+          if (r && r.o.toLowerCase() === acct) ids.push(r.id);
+        }
+        if (ids.length >= Number(bal)) break;
+      }
+      for (const id of ids) {
+        const [paid, tier] = await Promise.all([pass.paidOf(id), pass.tierOf(id)]);
+        found.push({ id, paidWei: paid, tier: Number(tier) });
+      }
+      refundPasses = found;
+    });
+    if (!ok) { refundPasses = []; setRefundStatus(T("vr_error")); }
+    renderRefund();
+  }
+
+  function showWalletLinks() {
+    // No injected wallet (a plain phone browser): tappable deep
+    // links into wallet apps, never a QR the same phone cannot scan.
+    const wrap = $("vrWalletLinks");
+    if (!wrap) return;
+    const here = location.href;
+    const hostPath = location.host + location.pathname;
+    $("vrLinkBinance").href = "https://app.binance.com/en/download";
+    $("vrLinkMetamask").href = "https://metamask.app.link/dapp/" + hostPath;
+    $("vrLinkTrust").href = "https://link.trustwallet.com/open_url?coin_id=20000714&url=" + encodeURIComponent(here);
+    wrap.hidden = false;
+  }
+
+  async function signerOrReport() {
+    const w = await window.SymphonyWallet.provider();
+    if (w.error === "no_wallet") { setRefundStatus(T("w_no_wallet")); showWalletLinks(); return null; }
+    if (w.error === "switch") { setRefundStatus(T("w_switch_chain")); return null; }
+    const signer = await w.provider.getSigner();
+    return { signer, account: await signer.getAddress() };
+  }
+
+  async function connectRefund() {
+    try {
+      const s = await signerOrReport();
+      if (!s) return;
+      refundAccount = s.account;
+      setRefundStatus("");
+      renderRefund();
+      await loadRefundPasses();
+    } catch (e) {
+      setRefundStatus(T("w_error", { msg: String((e && (e.shortMessage || e.message)) || e).slice(0, 220) }));
+    }
+  }
+
+  async function doFinalize() {
+    if (refundBusy) return;
+    refundBusy = true;
+    try {
+      const s = await signerOrReport();
+      if (!s) return;
+      const sale = new ethers.Contract(CFG.SALE_ADDRESS, REFUND_SALE_ABI, s.signer);
+      setRefundStatus(T("vr_finalize_sending"));
+      const tx = await sale.finalize();
+      setRefundStatus(T("vr_tx_waiting", { hash: tx.hash.slice(0, 10) + "…" }));
+      await tx.wait();
+      setRefundStatus(T("vr_finalize_done"));
+      await loadRefundState();
+      if (refundAccount) await loadRefundPasses();
+    } catch (e) {
+      setRefundStatus(T("w_error", { msg: String((e && (e.shortMessage || e.message)) || e).slice(0, 220) }));
+    } finally { refundBusy = false; renderRefund(); }
+  }
+
+  async function doRefund(id) {
+    if (refundBusy || !refundOpen()) return;
+    const p = (refundPasses || []).find((x) => x.id === id);
+    if (!p) return;
+    // The amount and the burn are stated before anything is signed.
+    if (!window.confirm(T("vr_refund_confirm", { id, amt: fmtUsdt(p.paidWei) }))) return;
+    refundBusy = true;
+    renderRefund();
+    try {
+      const s = await signerOrReport();
+      if (!s) return;
+      if (s.account.toLowerCase() !== refundAccount.toLowerCase()) {
+        refundAccount = s.account;
+        await loadRefundPasses();
+        setRefundStatus(T("vr_refund_account_changed"));
+        return;
+      }
+      const sale = new ethers.Contract(CFG.SALE_ADDRESS, REFUND_SALE_ABI, s.signer);
+      setRefundStatus(T("vr_refund_sending", { id }));
+      const tx = await sale.refund(id);
+      setRefundStatus(T("vr_tx_waiting", { hash: tx.hash.slice(0, 10) + "…" }));
+      await tx.wait();
+      setRefundStatus(T("vr_refund_done", { id, amt: fmtUsdt(p.paidWei) }));
+      await loadRefundPasses();
+    } catch (e) {
+      setRefundStatus(T("w_error", { msg: String((e && (e.shortMessage || e.message)) || e).slice(0, 220) }));
+    } finally { refundBusy = false; renderRefund(); }
+  }
+
   // ---------- boot ----------
   if (!deployed(CFG.SALE_ADDRESS)) {
     // Pre-deploy: the dormant state. No reads, no invented numbers —
@@ -263,10 +463,16 @@
   setInterval(tick, 1000);
   loadLive();
   loadFeed();
-  setInterval(() => { loadLive(); loadFeed(); }, 60000);
+  loadRefundState();
+  const connBtn = $("vrRefundConnect");
+  if (connBtn) connBtn.addEventListener("click", connectRefund);
+  const finBtn = $("vrFinalizeBtn");
+  if (finBtn) finBtn.addEventListener("click", doFinalize);
+  setInterval(() => { loadLive(); loadFeed(); loadRefundState(); }, 60000);
   document.addEventListener("symphony-lang-changed", () => {
     tick();
     renderLive();
     renderFeed();
+    renderRefund();
   });
 })();

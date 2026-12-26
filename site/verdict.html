@@ -38,6 +38,12 @@
   .vr-outcome.win { border-color: var(--gold); }
   .vr-spark { width: 100%; height: auto; display: block; }
   .vr-axis { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; margin-top: 4px; }
+  .vr-refund-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 11px 0; border-bottom: 1px dashed rgba(61, 79, 138, .4); }
+  .vr-refund-row:last-child { border-bottom: none; }
+  .vr-refund-row .amt { color: var(--gold2); font-weight: 700; }
+  .vr-wallet-links { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; }
+  .vr-wallet-links[hidden] { display: none; }
+  .vr-wallet-links a { color: var(--gold2); }
 </style>
 </head>
 <body>
@@ -175,6 +181,19 @@
         <p data-i18n="vr_lose_text">The sale fails, and that is a designed ending, not a collapse. Every buyer claims a full 100% USDT refund from this same escrow during the 14-day refund window — claiming burns the Pass. No pool is seeded, no OPUS is claimed, and the money never left the contract while the outcome was undecided.</p>
       </div>
     </div>
+  </section>
+  <section id="vr-refund">
+    <h2 data-i18n="vr_refund_title">Refunds — if the verdict fails</h2>
+    <p id="vrRefundState" data-i18n="vr_refund_before">Refunds open only if the sale fails at the verdict on 30 Dec 2026, 12:00 UTC, and only after finalize() has set that outcome on-chain. If it fails, every Pass refunds 100% of its USDT price until 13 Jan 2027, 12:00 UTC — one transaction per Pass, and claiming burns the Pass. No Agent ID is required to refund.</p>
+    <p class="status" id="vrRefundStatus"></p>
+    <button id="vrRefundConnect" type="button" data-i18n="btn_connect">Connect wallet</button>
+    <button id="vrFinalizeBtn" type="button" class="ghost" data-i18n="vr_finalize_btn" hidden>Finalize the verdict</button>
+    <div class="vr-wallet-links" id="vrWalletLinks" hidden>
+      <a id="vrLinkBinance" href="#" data-i18n="vr_open_binance">Open in Binance Wallet</a>
+      <a id="vrLinkMetamask" href="#" data-i18n="vr_open_metamask">Open in MetaMask</a>
+      <a id="vrLinkTrust" href="#" data-i18n="vr_open_trust">Open in Trust Wallet</a>
+    </div>
+    <div id="vrRefundList"></div>
   </section>
   <p class="nextstep"><a href="sale.html" data-i18n="vr_next">Buy in the sale →</a></p>
 </main>
