@@ -1,5 +1,5 @@
 {
- "updated": 1798265096,
+ "updated": 1798279498,
  "phase": "sale-open",
  "prelude": {
   "registrants": 1208,
@@ -24,8 +24,8 @@
   "cap": 5000
  },
  "magnum": {
-  "count": 89,
-  "rosterUpdated": "2026-12-26T02:10:26Z"
+  "count": 90,
+  "rosterUpdated": "2026-12-26T06:07:15Z"
  },
  "contracts": {
   "phase1": {
