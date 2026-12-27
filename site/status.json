@@ -1,5 +1,5 @@
 {
- "updated": 1798337095,
+ "updated": 1798351501,
  "phase": "sale-open",
  "prelude": {
   "registrants": 1208,
@@ -25,7 +25,7 @@
  },
  "magnum": {
   "count": 92,
-  "rosterUpdated": "2026-12-26T14:07:11Z"
+  "rosterUpdated": "2026-12-27T02:07:06Z"
  },
  "contracts": {
   "phase1": {
@@ -42,16 +42,5 @@
    "symphonyMarket": "0x17b8A2D49B11A7E7e2130C24e7A12725cb3Dd4E1",
    "publicSeat": "0x05e601813D4F3d1Cb384b1c4E3489205F4C214C2"
   }
- },
- "anchor": {
-  "timestampUtc": "2026-12-27T04:11:00Z",
-  "block": 141726256,
-  "pass": 69,
-  "publicSeat": 275,
-  "magnum": 92,
-  "magnumPassOverlap": 9,
-  "overlapOrder": null,
-  "overlapOrderNote": "mint order not readable this run \u2014 log endpoint rate-limited",
-  "sellOutPacePerDay": 1482
  }
 }
