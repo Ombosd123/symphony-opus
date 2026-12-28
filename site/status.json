@@ -24,8 +24,20 @@
   "cap": 5000
  },
  "magnum": {
-  "count": 92,
-  "rosterUpdated": "2026-12-27T02:07:06Z"
+  "count": 95,
+  "rosterUpdated": "2026-12-28T02:12:45Z"
+ },
+ "anchor": {
+  "timestampUtc": "2026-12-28T04:11:00Z",
+  "block": 141918059,
+  "pass": 69,
+  "publicSeat": 281,
+  "magnum": 95,
+  "overlapMagnumPass": 9,
+  "overlapOfMagnum": 95,
+  "overlapOrder": null,
+  "overlapOrderNote": "mint order not readable this run - log endpoint rate-limited",
+  "sellOutPacePerDay": 2120
  },
  "contracts": {
   "phase1": {
