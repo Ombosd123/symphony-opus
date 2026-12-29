@@ -1,5 +1,5 @@
 {
- "updated": 1798553096,
+ "updated": 1798567496,
  "phase": "sale-open",
  "prelude": {
   "registrants": 1208,
@@ -20,12 +20,12 @@
  },
  "publicSeat": {
   "contract": "0x05e601813D4F3d1Cb384b1c4E3489205F4C214C2",
-  "totalMinted": 290,
+  "totalMinted": 295,
   "cap": 5000
  },
  "magnum": {
-  "count": 97,
-  "rosterUpdated": "2026-12-29T06:07:44Z"
+  "count": 98,
+  "rosterUpdated": "2026-12-29T14:06:56Z"
  },
  "contracts": {
   "phase1": {
