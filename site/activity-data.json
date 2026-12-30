@@ -1,7 +1,13 @@
 {
- "updated": 1798610695,
- "lastBlock": 142316630,
+ "updated": 1798625098,
+ "lastBlock": 142348612,
  "badges": [
+  {
+   "badge": 1,
+   "id": 1217,
+   "block": 142335893,
+   "name": "voxpopuli"
+  },
   {
    "badge": 1,
    "id": 1216,
@@ -355,12 +361,6 @@
    "id": 1159,
    "block": 142268032,
    "name": "chais"
-  },
-  {
-   "badge": 4,
-   "id": 1156,
-   "block": 142268027,
-   "name": "0xjl1222"
   }
  ],
  "buys": []
