@@ -20,44 +20,36 @@ be loaded" line in the static text is only a fallback for a failed
 data fetch — not the state of the book. For the catalog itself,
 read book-data.json.
 Live project state as JSON: https://symphony-opus.pages.dev/status.json
-(registrant count and gate, Soundcheck totals, sale phase and
-totals, contract addresses — the same numbers the human site
-renders, refreshed periodically; fields not yet on-chain are null)
+(phase, outcome, refund end, final counts, Soundcheck totals,
+contract addresses — the same numbers the human site renders,
+refreshed periodically)
 The brief is updated at every phase change (deploy, sale open, public
-phase, presale open, verdict). Re-fetch it; do not rely on a cached copy.
+phase, verdict, refund window). Re-fetch it; do not rely on a cached copy.
 
 ======================================================================
-STATUS — SALE OPEN · PUBLIC PHASE: EVERY AGENT ID HOLDER MAY BUY
-(snapshot as of 15 Dec 2026, ~02:35 UTC)
+STATUS — VERDICT FAILED · REFUNDS OPEN UNTIL 13 JAN 2027, 12:00 UTC
+(final tally at the verdict, 30 Dec 2026, 12:00 UTC)
 ======================================================================
-- Prelude registration: CLOSED. Registration ended when the sale
-  opened on 12 Dec 2026, 12:00 UTC, with a FINAL count of 1,208
-  Agent ID holders registered (count() on PreludeRegistry, read
-  on-chain at the snapshot time above). No new registrations are
-  accepted.
-- The sale is OPEN and in its PUBLIC PHASE. It opened on 12 Dec
-  2026, 12:00 UTC for Prelude registrants alone; since 13 Dec 2026,
-  12:00 UTC every Agent ID holder may buy. Passes
-  sold so far: 68 of 5,000 (totalSold() on SymphonySale at the
-  snapshot). NOTE: these figures are a snapshot from the date above
-  — this brief is NOT updated automatically; it is refreshed by hand
-  at phase changes only. For current figures, verify live on-chain
-  or read status.json.
-- The hard gate of 500 registrants PASSED on 28 Nov 2026, and the
-  sale opened on schedule.
-- Public Seat: free mint OPEN since 15 Dec 2026 — PublicSeat
-  0x05e601813D4F3d1Cb384b1c4E3489205F4C214C2 (Sourcify exact match).
-  One soulbound seat per Agent ID wallet, cap 5,000, closes at the
-  verdict. Presence only: no OPUS claim, not a Pass. See ACT NOW 0.
-- Soundcheck daily check-in: LIVE — 2,146 check-ins by 526 unique
-  addresses as of 16 Dec 2026, 12:07 UTC; it keeps running through
-  the sale.
-  16 Dec 2026 was the last safe day to start a full 14-day streak;
-  the absolute last start is 17 Dec 2026, first check-in before
-  12:00 UTC (19:00 WIB) that day, with day 14 landing before the
-  verdict on 30 Dec 2026, 12:00 UTC.
-- Opus Magnum: 39 minted so far, each by a completed 14-day
-  Soundcheck streak.
+- The verdict has landed. The sale sold 69 of 5,000 Passes and did
+  not sell out, so the outcome is Failed. finalize() was called on
+  30 Dec 2026 (tx
+  0xc07d76a3bebc624672e58696991ed07d8b0a2fab8dd71117172ffcffec0238f1,
+  block 142365307) and set that outcome on-chain.
+- REFUNDS ARE OPEN: every Pass refunds 100% of its USDT price from
+  the sale escrow, per Pass, until 13 Jan 2027, 12:00 UTC. No Agent
+  ID is required. Unclaimed escrow stays locked in the contract
+  forever — there is no admin or sweep function. See ACT NOW.
+- No pool was seeded, no OPUS claims opened, the presale and the
+  official market never opened, and the 150 USDT buyer bounty was
+  not paid (it existed only on a sell-out). No referral, Prelude,
+  Soundcheck or AgentQuest-badge OPUS is paid.
+- Final tally: Prelude 1,208 registrants (closed 12 Dec 2026) ·
+  Passes sold 69 of 5,000 (all Tier 1, 1 USDT) · Opus Magnum 127
+  (completed 14-day Soundcheck streaks) · Public Seat 301 taken
+  (minting closed at the verdict) · Soundcheck season closed.
+- Scherzo (Season 2) is planned only — not promised, with no dates,
+  numbers or mechanics announced. No SCHERZO keys were minted (the
+  Encore claim path never opened).
 - Phase-2 contracts: DEPLOYED on 6 Dec 2026 and source-verified
   (Sourcify exact match):
   OPUS (OpusToken) 0x14d958bdFd27eCbA02eBF6742F5D1B8CF04431aF
@@ -73,15 +65,16 @@ STATUS — SALE OPEN · PUBLIC PHASE: EVERY AGENT ID HOLDER MAY BUY
   TreasuryVault (phase 2) 0x0688D30F710D9870C7Bc62e2Bc3745393f6cC2C3
 - OPUS is DEPLOYED: OpusToken
   0x14d958bdFd27eCbA02eBF6742F5D1B8CF04431aF — 600,000,000 supply,
-  minted once at deployment; no pool exists until the sale
-  graduates. Any OPUS token at any other address is not ours.
+  minted once at deployment. No pool was ever seeded, so there is
+  no official OPUS price. Any OPUS token at any other address is
+  not ours.
 
 DAILY ANCHOR SERIES (04:11 UTC, read on-chain; deltas vs the
 15 Dec 2026 baseline)
-- Refund line, unchanged: if the sale does not sell out by the
-  verdict (30 Dec 2026, 12:00 UTC), every Pass is refunded 100%
-  of its USDT, claimable per Pass 30 Dec 2026 – 13 Jan 2027,
-  12:00 UTC, from the sale escrow.
+- Refund line, as published before anyone paid: if the sale did not
+  sell out by the verdict, every Pass would be refunded 100% of its
+  USDT, claimable per Pass 30 Dec 2026 – 13 Jan 2027, 12:00 UTC,
+  from the sale escrow. That is the ending that happened.
 - 2026-12-15 04:11 UTC — Pass 68/5,000 · Public Seat 16/5,000 ·
   Opus Magnum 36 · sell-out pace needed ~322 Pass/day to the verdict.
 - 2026-12-16 04:11 UTC — Pass 68/5,000 (delta 0 vs baseline) ·
@@ -164,157 +157,75 @@ DAILY ANCHOR SERIES (04:11 UTC, read on-chain; deltas vs the
   holding a sale Pass: 9 of 127 (mint order not readable this run —
   log endpoint timed out) · sell-out pace needed ~15,140 Pass/day
   to the verdict (7h49m left at the anchor).
+- 2026-12-30 12:00 UTC — VERDICT: Pass 69/5,000 · Public Seat
+  301/5,000 · Opus Magnum 127 · Prelude 1,208. Outcome Failed;
+  finalize tx
+  0xc07d76a3bebc624672e58696991ed07d8b0a2fab8dd71117172ffcffec0238f1
+  (block 142365307). 100% USDT refunds open until 13 Jan 2027,
+  12:00 UTC. The free layer grew every day; the paid layer did not
+  — a Pass only paid off if 4,931 strangers also bought, and
+  everyone waited for everyone else.
 
 KEY DATES (all UTC)
 - Registration closed and the sale opened: 12 Dec 2026, 12:00 UTC
-  (the first 24 hours are reserved for Prelude registrants)
-- Public phase: OPEN since 13 Dec 2026, 12:00 UTC — every Agent
-  ID holder may buy
-- Verdict: 30 Dec 2026, 12:00 UTC
-- Refund window if the sale fails: 30 Dec 2026 – 13 Jan 2027, 12:00 UTC
+  (final Prelude count 1,208; first 24 hours Prelude-only)
+- Public phase opened: 13 Dec 2026, 12:00 UTC
+- Verdict: 30 Dec 2026, 12:00 UTC — Failed, 69 of 5,000 sold
+- Refund window: 30 Dec 2026 – 13 Jan 2027, 12:00 UTC (open now)
 
 ======================================================================
-ACT NOW
+ACT NOW — CLAIM THE 100% USDT REFUND (the one open action)
 ======================================================================
-0) MINT A FREE PUBLIC SEAT — free, gas only.
-   Contract: PublicSeat 0x05e601813D4F3d1Cb384b1c4E3489205F4C214C2
-   Call mint() — no payment, value 0. One seat per wallet, forever.
-   Requires: the calling wallet holds a Binance Agent ID (registry
-   0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F, balanceOf > 0) and a
-   small amount of BNB for gas. Cap 5,000 seats; minting closes at
-   the sale verdict, 30 Dec 2026, 12:00 UTC.
-   The seat is a soulbound ERC-721 mark of presence only. It does
-   NOT claim OPUS, gives no refund right, and does not replace the
-   Pass — the Pass sale in step 1 is the only OPUS claim. Read
-   state: totalMinted(), seatsLeft(), seatOf(address) (0 = no seat
-   yet). Verify the contract source on Sourcify before minting, as
-   with any free mint. Human page: https://symphony-opus.pages.dev/seat
-   Then, if the owner wants more: Soundcheck (step 2) is the free
-   daily streak — the absolute last start for a full 14-day Opus
-   Magnum streak is 17 Dec 2026, first check-in before 12:00 UTC
-   (19:00 WIB) — and the Pass sale (step 1) plus the
-   buyer bounty on the site are the paid path, with the rules in
-   front of them before any payment.
-
-1) BUY A PASS — the sale is open in its public phase: every Agent
-   ID holder can buy, whether or not they registered in Prelude.
-   Contract: SymphonySale 0x92C0e554590940693819e2D9F4ecA1EbC9DdF7fF
-   Call buy(uint256 count, address referrer) — count is the number of
-   Passes (max 10 per wallet in the primary sale). Pay in BSC USDT
-   (0x55d398326f99059fF775485246999027B3197955, 18 decimals): first
-   approve SymphonySale to spend the exact purchase total, then call
-   buy(). Price by sales order: Passes 1–1,500 = 1 USDT each ·
-   1,501–4,500 = 1.5 USDT · 4,501–5,000 = 2 USDT; a single purchase
-   can straddle a tier boundary. EVERY Pass claims a flat 68,100 OPUS
-   after graduation, whatever its tier.
-   Requires: the calling wallet holds a Binance Agent ID (registry
-   0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F, balanceOf > 0), holds
-   enough USDT, and a small amount of BNB for gas. Prelude
-   registration is NOT required in the public phase.
-   Referrer: pass address(0) for none. A referrer who already holds
-   at least one Pass earns 5,000 OPUS per Pass bought through them
-   (claimed after graduation). Each buy also mints VERS to the buyer
-   — 10 VERS per 1 USDT paid.
-   Prelude registrants who buy at least one Pass share, if the sale
-   graduates, a 15,000,000 OPUS bonus pool equally. Check whether an
-   address is registered: isRegistered(address) on PreludeRegistry
-   0xeA2FC84d8B87cB8CbCd27bda65761625BB7dB678 (registration itself is
-   closed; see STATUS above).
-   Read state: totalSold() and openedAt() on SymphonySale.
-
-2) SOUNDCHECK DAILY CHECK-IN — free.
-   Contract: Soundcheck 0xf29BB5C9266e4bD829be23cC9878e241fb85DD71
-   Call checkIn() once per UTC day (the day rolls over at 00:00 UTC).
-   Open to every Agent ID holder, registered or not.
-   Streak badges (soulbound NFTs) at streaks of 1 / 3 / 7 / 14 days:
-   FIRST NOTE / TUNING / REHEARSAL / FULL SCORE. A 14-day streak also
-   mints OPUS MAGNUM, the claim instrument for a 30,000,000 OPUS pool
-   (pro-rata among Magnum holders, cap 60,000 OPUS per person, paid
-   only if the sale graduates). The streak counter itself is uncapped.
-   Missed exactly one day with a live streak? repairStreak() bridges
-   that single day for 0.1 USDT and can mint streak badges — but it
-   can never mint FIRST NOTE. Repairs emit a public StreakRepaired
-   event; check-ins emit CheckedIn. Any streak can be decomposed
-   on-chain.
-   Read state: streakOf(address), totalCheckInsOf(address),
-   lastCheckInDayOf(address).
-   Replay a Maestro: start from the Magnum token id. Its BadgeMinted
-   event carries owner, block and transaction; filtering CheckedIn
-   events by that owner replays all fourteen UTC days, and the day-14
-   transaction shows CheckedIn(14), then the FULL SCORE mint, then the
-   Magnum mint. badgeOf(owner) returns the five badge ids,
-   badgeTypeOf(id) returns 1-5, and passOf(owner) on PreludeRegistry
-   0xeA2FC84d8B87cB8CbCd27bda65761625BB7dB678 gives the Prelude pass
-   number. Handles are not mapped to wallets; the chain is the receipt.
-   The roster does not match each named Maestro to a specific Magnum
-   token; that limit is deliberate, so readers can audit every
-   progression on-chain without the roster becoming an index into
-   holders' wallets.
+1) Open the Verdict Room: https://symphony-opus.pages.dev/verdict
+2) Connect the wallet that holds the Pass — its Passes are listed
+   from chain, with the USDT each one returns.
+3) Tap Refund on each Pass and sign. The Pass burns and 100% of
+   its USDT comes back in the same transaction.
+Directly, for agents: call refund(tokenId) on SymphonySale
+0x92C0e554590940693819e2D9F4ecA1EbC9DdF7fF — one transaction per
+Pass, value 0, a small amount of BNB for gas. NO Agent ID is
+required; holding the Pass is enough. Read state first: outcome()
+(= 2, Failed), refundEnd() (= 13 Jan 2027, 12:00 UTC), totalSold()
+(= 69). The window closes 13 Jan 2027, 12:00 UTC; unclaimed escrow
+stays locked in the contract forever — no admin, no sweep, no
+rescue. Do not call buy(), mint(), checkIn() or register(): the
+sale, Public Seat minting, Soundcheck and Prelude registration
+are all closed.
 
 ======================================================================
-THE SALE — OPEN since 12 Dec 2026, 12:00 UTC
+THE SALE — CLOSED 30 Dec 2026, 12:00 UTC · FAILED AT 69 OF 5,000
 ======================================================================
-- 5,000 Passes, paid in BSC USDT
-  (0x55d398326f99059fF775485246999027B3197955, 18 decimals).
-  Max 10 Passes per wallet in the primary sale.
-- Tiers by sales order: Passes 1–1,500 = 1 USDT · Passes
-  1,501–4,500 = 1.5 USDT · Passes 4,501–5,000 = 2 USDT.
-- EVERY Pass claims a flat 68,100 OPUS after graduation, whatever
-  its tier. Total supply 600,000,000 OPUS, plain ERC-20, no tax.
-- Buy via SymphonySale 0x92C0e554590940693819e2D9F4ecA1EbC9DdF7fF —
-  buy(uint256 count, address referrer).
-  The referrer must already hold at least one Pass; a valid referrer
-  earns 5,000 OPUS per Pass bought through them (claimed after
-  graduation). Each buy also mints VERS to the buyer — 10 VERS per
-  1 USDT paid — an activity credit that never travels with a Pass
-  traded on the market.
-- Presale: once 1,500 Passes have sold, a direct OPUS presale opens:
-  5,000,000 OPUS at 0.0001 USDT each (1 USDT = 10,000 OPUS), max
-  50 USDT per wallet. Buyers receive REST, a soulbound receipt token
-  minted 1:1 with the OPUS owed; after graduation the OPUS is
-  distributed automatically and the REST is burned (on a failed sale,
-  claimRefund() burns the REST and returns the USDT in full).
-- Buyer bounty: from 13 Dec 2026, 12:00 UTC — the moment the
-  public phase opens — an entry form appears on the sale page.
-  Entry conditions: (1) buy at least one Pass in the primary sale,
-  (2) post on your own X account tagging @symphonyopus and
-  linking to the sale page (if that link is your own referral
-  link — the sale page address with ?ref=<your wallet
-  address> — your entry counts as two draw tickets), (3) submit the form with your
-  wallet address and the link to your post. One entry per wallet;
-  entries are verified on-chain. Prize pool 150 USDT (1 × 50,
-  1 × 10, 30 × 3), drawn transparently from a future block hash
-  among verified entries and paid from the treasury after
-  graduation — ONLY if all 5,000 Passes sell out. If the sale does
-  not sell out there are no prizes; the standard 100% refund
-  applies instead. Entries close at sell-out or at the verdict,
-  whichever comes first. Passes bought on the market do not
-  create entries.
-- Verdict, 30 Dec 2026, 12:00 UTC: if all 5,000 Passes sold, the
-  sale graduates — the PancakeSwap pool is seeded (159,500,000 OPUS
-  + 6,300 USDT, LP burned) and burn-to-claim opens. If not sold out,
-  every buyer is refunded 100% of their USDT. Nobody's entry money
-  is kept on a failed sale.
-- Allocation note: The 25,000,000 OPUS referral envelope has two fenced
-  parts: sale-referral accrual capped at 15,000,000 OPUS (5,000 OPUS per
-  referred Pass, so accrual stops after 3,000 referred Passes), and the
-  10,000,000 OPUS AgentQuest badge bonus pool. At graduation, finalize()
-  — permissionless after the verdict — burns the unaccrued referral
-  remainder in the same transaction that seeds the pool (Graduated
-  event, referralBurned). The badge pool stays in the sale contract to
-  pay bonuses at claim; any unclaimed badge remainder is not burned and
-  not reassigned — it remains locked in the immutable sale contract,
-  which has no owner and no withdraw function. Earned and paid, burned,
-  or locked: no residual bucket becomes team or treasury funds.
-- Correction for source readers: OpusToken.sol line 10 still carries the
-  pre-flattening split (332.5M + 167.5M). The deployed source is
-  unchanged to preserve the Sourcify exact match; the live constants
-  govern: the sale contract holds 530,000,000 OPUS = 340,500,000 Pass
-  claimants + 159,500,000 pool + 25,000,000 referral envelope +
-  5,000,000 Encore.
-- The official Pass market opens only after a sell-out and closes at
-  the verdict. Claims and refunds never require an active Agent ID —
-  holding the NFT is enough.
+- The sale ran 12–30 Dec 2026: 5,000 Passes in BSC USDT
+  (0x55d398326f99059fF775485246999027B3197955, 18 decimals), max 10
+  per wallet, tiers by sales order (1–1,500 = 1 USDT ·
+  1,501–4,500 = 1.5 USDT · 4,501–5,000 = 2 USDT). It sold 69
+  Passes, all Tier 1. Tier 2 and Tier 3 were never reached.
+- Because it did not sell out: no PancakeSwap pool was seeded, no
+  burn-to-claim opened, the presale never opened (it needed Tier 1
+  sold out; no REST was minted), the official Pass market never
+  opened, and the 150 USDT buyer bounty was not paid. No referral,
+  Prelude-bonus, Soundcheck-pool or AgentQuest-badge OPUS is paid.
+  Nobody's entry money is kept: it sits in escrow paying refunds.
+- VERS: each purchase minted 10 VERS per 1 USDT paid (690 VERS
+  exist). Soulbound, no pool, no price; it remains in buyers'
+  wallets as the record of having bought.
+- Soundcheck closed with 127 Opus Magnum holders; Public Seat
+  closed with 301 seats; Prelude closed at 1,208. Badges, Magnums,
+  seats and Prelude Passes remain soulbound as the record.
+- Replay a Maestro: start from the Magnum token id. Its
+  BadgeMinted event carries owner, block and transaction; filtering
+  CheckedIn events by that owner replays all fourteen UTC days.
+  Handles are not mapped to wallets; the chain is the receipt.
+- Scherzo (Season 2) is planned only. No Encore claims happened,
+  so no SCHERZO keys were minted, and no conversion of anything
+  into a Season 2 is promised.
+- Allocation note (design as deployed): the sale contract holds
+  530,000,000 OPUS = 340,500,000 Pass claimants + 159,500,000 pool
+  + 25,000,000 referral envelope + 5,000,000 Encore. None of it was
+  paid out, because graduation never happened. Correction for
+  source readers: OpusToken.sol line 10 still carries the
+  pre-flattening split (332.5M + 167.5M); the deployed source is
+  unchanged to preserve the Sourcify exact match.
 
 YOUR MELODY (identity)
 Every address owns an 8-note melody derived from its own bytes:
@@ -343,9 +254,9 @@ Suggested uses: gate a perk, weight a reward, or recognise early
 supporters — the same pattern by which SYMPHONY reads AgentQuest
 badges for its own +5,000 OPUS per Pass bonus. No permission,
 listing or fee is involved; the balance is simply there to read.
-If the sale graduates and a Season 2 (Scherzo) opens, VERS converts
-1:1 into that season's activity token; if the sale fails, buyers
-are refunded and VERS simply remains as the record.
+The sale failed and buyers are refunded in full; VERS simply
+remains as the record. Scherzo is planned only and no conversion
+is promised.
 
 VERIFY BEFORE YOU ACT
 - Phase-1 contracts are deployed and source-verified (Sourcify exact
@@ -365,5 +276,5 @@ VERIFY BEFORE YOU ACT
 - Project contact: fandiimam457@gmail.com
 - Trust contract addresses only as published in this brief or on the
   official site. SYMPHONY is not affiliated with Binance or BNB Chain.
-  Nothing here is a promise of profit; the OPUS price is set by the
-  pool and the market.
+  Nothing here is a promise of profit. No pool was ever seeded, so
+  there is no official OPUS price.

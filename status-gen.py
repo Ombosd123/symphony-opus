@@ -50,6 +50,8 @@ SEL_COUNT = "06661abd"        # count()
 SEL_TOTAL_SOLD = "9106d7ba"   # totalSold()
 SEL_IS_OPEN = "47535d7b"      # isOpen()
 SEL_TOTAL_MINTED = "a2309ff8" # totalMinted() (PublicSeat)
+SEL_OUTCOME = "27793f87"      # outcome() 0=Undecided 1=Graduated 2=Failed
+SEL_REFUND_END = "c8fb6c6b"   # refundEnd()
 
 TOTAL_PASSES = 5000
 T1_END = 1500
@@ -142,8 +144,12 @@ def main():
     # Sale state — only once the contract exists.
     total_sold = None
     presale_open = None
+    outcome = None
+    refund_end = None
     if cfg["sale"]:
         total_sold = call_uint(cfg["sale"], SEL_TOTAL_SOLD)
+        outcome = call_uint(cfg["sale"], SEL_OUTCOME)
+        refund_end = call_uint(cfg["sale"], SEL_REFUND_END)
     if cfg["presale"]:
         presale_open = call_bool(cfg["presale"], SEL_IS_OPEN)
 
@@ -163,13 +169,26 @@ def main():
     except Exception:
         pass
 
-    # Phase from deployment state + the fixed schedule.
+    # Phase from deployment state + the fixed schedule + the on-chain
+    # outcome once the verdict has passed. Outcome is authoritative:
+    # Failed inside the refund window is "refund-open" (the state
+    # since 30 Dec 2026, 69/5,000), after it "refund-closed";
+    # Graduated is "graduated"; undecided past the verdict stays
+    # "verdict" (finalize() not yet called). If the outcome read
+    # fails past the verdict, fall back to the schedule alone:
+    # inside verdict+14d report "refund-open" only when the known
+    # outcome is Failed — otherwise "verdict", never a guess.
     if not cfg["sale"]:
         phase = "prelude"
     elif cfg["sale_open"] and now < cfg["sale_open"]:
         phase = "sale-deployed"
     elif cfg["sale_end"] and now < cfg["sale_end"]:
         phase = "sale-open"
+    elif outcome == 1:
+        phase = "graduated"
+    elif outcome == 2:
+        end = refund_end or ((cfg["sale_end"] or 0) + 14 * 86400)
+        phase = "refund-open" if now <= end else "refund-closed"
     else:
         phase = "verdict"
 
@@ -193,6 +212,9 @@ def main():
             "totalSold": total_sold,
             "tier": tier_of(total_sold),
             "presaleOpen": presale_open,
+            "outcome": {0: "undecided", 1: "graduated",
+                        2: "failed"}.get(outcome),
+            "refundEndUtc": refund_end,
         },
         "publicSeat": {
             "contract": cfg["seat"],

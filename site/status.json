@@ -1,6 +1,6 @@
 {
- "updated": 1798625098,
- "phase": "sale-open",
+ "updated": 1798633122,
+ "phase": "refund-open",
  "prelude": {
   "registrants": 1208,
   "gate": 500,
@@ -8,15 +8,17 @@
   "registrationClosesUtc": 1797076800
  },
  "soundcheck": {
-  "totalCheckIns": 3434,
-  "uniqueCheckers": 574
+  "totalCheckIns": 3507,
+  "uniqueCheckers": 579
  },
  "sale": {
   "opensUtc": 1797076800,
   "verdictUtc": 1798632000,
   "totalSold": 69,
   "tier": 1,
-  "presaleOpen": false
+  "presaleOpen": false,
+  "outcome": "failed",
+  "refundEndUtc": 1799841600
  },
  "publicSeat": {
   "contract": "0x05e601813D4F3d1Cb384b1c4E3489205F4C214C2",

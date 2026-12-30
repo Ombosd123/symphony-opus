@@ -47,12 +47,15 @@ function updateRefNote(registered) {
   el.textContent = REF_PARAM && !registered ? T("ref_arrive") : "";
 }
 
-// ---------- countdown to sale open (numbers & date always UTC) ----------
+// ---------- verdict line + refund countdown (numbers & date always UTC) ----------
+// The verdict landed 30 Dec 2026: Failed, 69/5,000. Until the refund
+// window closes this counts down to REFUND_END_TS; after that it
+// states the closed window. dyn_countdown_open is the closed text.
 function tickCountdown() {
   const el = $("countdown");
   if (!el) return;
   const now = Math.floor(Date.now() / 1000);
-  const diff = CFG.SALE_OPEN_TS - now;
+  const diff = (CFG.REFUND_END_TS || CFG.SALE_END_TS) - now;
   if (diff <= 0) {
     el.textContent = T("dyn_countdown_open");
     return;
@@ -220,27 +223,18 @@ async function refreshPublic() {
 setInterval(refreshPublic, 60000);
 
 // ---------- homepage sale strip ----------
-// A slim live line directly under the hero, present ONLY while the
-// sale is actually running: the sale address published (6 Dec),
-// now inside [SALE_OPEN_TS, SALE_END_TS), and a totalSold read that
-// actually succeeded through the read pool. Any doubt — no address,
-// outside the window, every endpoint dead — and the strip simply
-// does not exist: the homepage never shows a wrong number.
+// A slim line directly under the hero. Post-verdict it is the refund
+// strip: present only inside the refund window [SALE_END_TS,
+// REFUND_END_TS), with the final tally (69/5,000) baked into the
+// i18n text — no chain read, so it can never show a wrong number.
 async function refreshStrip() {
   const strip = $("saleStrip");
   if (!strip) return;
-  if (!deployed(CFG.SALE_ADDRESS) || typeof ethers === "undefined") { strip.hidden = true; return; }
   const now = Math.floor(Date.now() / 1000);
-  if (now < CFG.SALE_OPEN_TS || now >= CFG.SALE_END_TS) { strip.hidden = true; return; }
-  let sold = null;
-  await window.SymphonyRead.attempt(async (rpc) => {
-    const sale = new ethers.Contract(CFG.SALE_ADDRESS, ["function totalSold() view returns (uint256)"], rpc);
-    sold = Number(await sale.totalSold());
-  });
-  if (sold === null) { strip.hidden = true; return; }
-  const diff = CFG.SALE_END_TS - Math.floor(Date.now() / 1000);
+  const end = CFG.REFUND_END_TS || CFG.SALE_END_TS;
+  if (now < CFG.SALE_END_TS || now >= end) { strip.hidden = true; return; }
+  const diff = end - now;
   setText("saleStripText", T("strip_text", {
-    n: String(sold).replace(/\B(?=(\d{3})+(?!\d))/g, ","),
     d: Math.floor(diff / 86400),
     h: Math.floor((diff % 86400) / 3600),
   }));

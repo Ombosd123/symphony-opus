@@ -1,26 +1,36 @@
 # SYMPHONY ($OPUS)
 
-> An on-chain musical identity and collaborative composition ecosystem powered by Binance Agent ID, on BNB Smart Chain. A community fair mint at its core: a daily check-in streak (Soundcheck), soulbound credentials, and a 5,000-Pass sale with a single verdict day — sell out and the pool is seeded, or every buyer is refunded in full. Prelude registration closed final at 1,208 registrants on 12 Dec 2026.
+> An on-chain musical identity and collaborative composition ecosystem powered by Binance Agent ID, on BNB Smart Chain. Rhapsody No. 1 has reached its verdict: the 5,000-Pass sale sold 69 Passes and did not sell out, so the outcome is Failed — no pool was seeded, and every Pass refunds 100% of its USDT from escrow until 13 Jan 2027, 12:00 UTC. Final tally: Prelude 1,208 registrants · Opus Magnum 127 (14-day Soundcheck streak) · Public Seat 301. Scherzo (Season 2) is planned only, not announced.
 
-SYMPHONY is a live application on BNB Smart Chain (chainId 56). Participation is gated in-contract by Binance Agent ID ownership. Every address owns an 8-note melody derived from itself (keccak-256, published recipe). All contracts are deployed and source-verified (Sourcify exact match): OPUS (OpusToken) 0x14d958bdFd27eCbA02eBF6742F5D1B8CF04431aF · SymphonySale 0x92C0e554590940693819e2D9F4ecA1EbC9DdF7fF · SymphonyPass 0xD3222179b1E05F98A5964bebaB2f381DF1E3c085 · SymphonyMarket 0x17b8A2D49B11A7E7e2130C24e7A12725cb3Dd4E1 · OpusPresale 0x15B96Ae4663Be95d841aC1096CC402B36dCbc3E5 · VersToken (VERS) 0x1BFf1AcaFFdaFFb713Eb72b857180C326f595cc9 · RestToken (REST) 0xC33850Ddf7606C21c20e90531e39D56939d82077 · ScherzoKey 0xb8ce7E8C2D2b159e927AF93720e1C4d2196a2434 · OpusDistributor 0x7c4203A5dF380663A177681D01C8BD31FFEfa894 · TeamVesting 0xf4aCc507EBa4cfE19e67De27b5C07b2a8865e340 · TreasuryVault 0x0688D30F710D9870C7Bc62e2Bc3745393f6cC2C3 · PreludeRegistry 0xeA2FC84d8B87cB8CbCd27bda65761625BB7dB678 · Soundcheck 0xf29BB5C9266e4bD829be23cC9878e241fb85DD71 · PublicSeat 0x05e601813D4F3d1Cb384b1c4E3489205F4C214C2. The Pass sale opened 12 Dec 2026 12:00 UTC; the verdict is 30 Dec 2026 12:00 UTC. OPUS exists only at the OpusToken address above; any OPUS at another address is not ours.
+SYMPHONY is a live application on BNB Smart Chain (chainId 56). Season 1 participation was gated in-contract by Binance Agent ID ownership; refunds are not — holding the Pass is enough. Every address owns an 8-note melody derived from itself (keccak-256, published recipe). All contracts are deployed and source-verified (Sourcify exact match): OPUS (OpusToken) 0x14d958bdFd27eCbA02eBF6742F5D1B8CF04431aF · SymphonySale 0x92C0e554590940693819e2D9F4ecA1EbC9DdF7fF · SymphonyPass 0xD3222179b1E05F98A5964bebaB2f381DF1E3c085 · SymphonyMarket 0x17b8A2D49B11A7E7e2130C24e7A12725cb3Dd4E1 · OpusPresale 0x15B96Ae4663Be95d841aC1096CC402B36dCbc3E5 · VersToken (VERS) 0x1BFf1AcaFFdaFFb713Eb72b857180C326f595cc9 · RestToken (REST) 0xC33850Ddf7606C21c20e90531e39D56939d82077 · ScherzoKey 0xb8ce7E8C2D2b159e927AF93720e1C4d2196a2434 · OpusDistributor 0x7c4203A5dF380663A177681D01C8BD31FFEfa894 · TeamVesting 0xf4aCc507EBa4cfE19e67De27b5C07b2a8865e340 · TreasuryVault 0x0688D30F710D9870C7Bc62e2Bc3745393f6cC2C3 · PreludeRegistry 0xeA2FC84d8B87cB8CbCd27bda65761625BB7dB678 · Soundcheck 0xf29BB5C9266e4bD829be23cC9878e241fb85DD71 · PublicSeat 0x05e601813D4F3d1Cb384b1c4E3489205F4C214C2. The Pass sale ran 12–30 Dec 2026; the verdict landed 30 Dec 2026 12:00 UTC (Failed, 69 of 5,000; finalize tx 0xc07d76a3bebc624672e58696991ed07d8b0a2fab8dd71117172ffcffec0238f1). OPUS exists only at the OpusToken address above; any OPUS at another address is not ours. No liquidity pool was ever seeded, so there is no official OPUS price.
 
 ## Agent brief
 
-- [Agent brief (plain text)](https://symphony-opus.pages.dev/agent-brief.txt): The machine-readable summary of the project — status, key dates, how to participate, the sale, and the melody recipe. Refreshed daily with a block-stamped anchor.
+- [Agent brief (plain text)](https://symphony-opus.pages.dev/agent-brief.txt): The machine-readable summary of the project — final status, the refund steps, and the melody recipe. Includes the daily anchor series through the verdict.
 - [Agent brief (page)](https://symphony-opus.pages.dev/brief): The same brief as a human-readable page.
-- [Live project state (JSON)](https://symphony-opus.pages.dev/status.json): Registrant count, Soundcheck totals, sale phase and totals, contract addresses — the same numbers the site renders.
+- [Live project state (JSON)](https://symphony-opus.pages.dev/status.json): Phase (refund-open), outcome, refund end, final counts and contract addresses — the same numbers the site renders.
 - [The Songbook (JSON)](https://symphony-opus.pages.dev/book-data.json): Every registrant's melody sheet — sheet number, composer name, notes and beats. No wallet addresses are published.
 
-## Participate
+## Claim a refund (the one open action)
 
-- [Pass sale](https://symphony-opus.pages.dev/sale): Buy a Pass — 5,000 Passes, max 10 per wallet, priced by sales order: Tier 1 (first 1,500) 1 USDT, Tier 2 (next 3,000) 1.5 USDT, Tier 3 (final 500) 2 USDT. Every Pass claims the same flat 68,100 OPUS, paid only if all 5,000 sell out by the verdict on 30 Dec 2026 12:00 UTC; if they do not, buyers are refunded 100% of USDT from escrow. A Binance Agent ID is required in-contract to buy. Call buy() on SymphonySale 0x92C0e554590940693819e2D9F4ecA1EbC9DdF7fF after approving USDT (BSC) 0x55d398326f99059fF775485246999027B3197955.
-- [Public Seat](https://symphony-opus.pages.dev/seat): Free, soulbound presence mark for Agent ID holders — call mint() on PublicSeat 0x05e601813D4F3d1Cb384b1c4E3489205F4C214C2, one per wallet, closes 30 Dec 2026 12:00 UTC. No OPUS claim, no refund right; it does not replace a Pass.
-- [Soundcheck](https://symphony-opus.pages.dev/soundcheck): Free daily check-in — call checkIn() on Soundcheck 0xf29BB5C9266e4bD829be23cC9878e241fb85DD71 once per UTC day until the season closes 30 Dec 2026 12:00 UTC. Streak badges at 1 / 3 / 7 / 14 days; a 14-day streak also mints OPUS MAGNUM, the claim instrument for a 30,000,000 OPUS pool capped at 60,000 OPUS per holder and paid only if the sale graduates.
-- Prelude registration is CLOSED — final count 1,208 registrants on 12 Dec 2026. Do not call register(); public buyers buy a Pass directly at the sale page above.
+1. Open the Verdict Room: https://symphony-opus.pages.dev/verdict
+2. Connect the wallet that holds your Pass — your Passes are listed from chain, with the USDT each one returns.
+3. Tap Refund on each Pass and sign. The Pass burns and 100% of its USDT comes back in the same transaction. (Directly: call refund(tokenId) on SymphonySale 0x92C0e554590940693819e2D9F4ecA1EbC9DdF7fF, one transaction per Pass.)
+
+No Agent ID is required to refund. The window closes 13 Jan 2027, 12:00 UTC; unclaimed escrow stays locked in the contract forever — there is no admin button to rescue it.
+
+## Closed — final state
+
+- [Pass sale](https://symphony-opus.pages.dev/sale): Closed. 69 of 5,000 Passes sold (all Tier 1, 1 USDT); the presale, the official market and the buyer bounty never opened/were not paid, because the sale did not sell out. Do not call buy().
+- [Public Seat](https://symphony-opus.pages.dev/seat): Minting closed at the verdict with 301 seats taken. Do not call mint().
+- [Soundcheck](https://symphony-opus.pages.dev/soundcheck): Season closed at the verdict. 127 Opus Magnum holders completed the 14-day streak; the Soundcheck OPUS pool was not paid. Do not call checkIn().
+- Prelude registration is CLOSED — final count 1,208 registrants on 12 Dec 2026. Do not call register().
 
 ## Verify
 
+- [Verdict Room](https://symphony-opus.pages.dev/verdict): The outcome and the refund claim, read from the sale contract.
 - [Verify page](https://symphony-opus.pages.dev/verify): Read any address and every contract yourself.
+- [Proof Wall](https://symphony-opus.pages.dev/proof): The escrow balance against the exact refund obligation, read live.
 - [Buyers' Wall](https://symphony-opus.pages.dev/wall): Pass holders as ordinal seats, read live from the contracts — counts are public, no names or addresses shown.
 - [Melody card](https://symphony-opus.pages.dev/melody): The eight notes inside any BSC address, derived by the published recipe and playable in the browser.
 - [Source code](https://github.com/Ombosd123/symphony-opus): The full open-source repository — contracts, site, and tests.

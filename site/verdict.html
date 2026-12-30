@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Verdict Room — SYMPHONY ($OPUS)</title>
-<meta name="description" content="The SYMPHONY Verdict Room: the sale rendered as one live event — progress, pace, buyers, referrers and the road to the 30 Dec verdict, read from the sale contract and its own event feed.">
+<meta name="description" content="The SYMPHONY Verdict Room: verdict Failed at 69 of 5,000 Passes — claim 100% USDT refunds per Pass here until 13 Jan 2027, 12:00 UTC, no Agent ID required.">
 <link rel="icon" type="image/png" href="assets/logo.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Verdict Room — SYMPHONY ($OPUS)">
-<meta property="og:description" content="The sale, live: every Pass sold, every tier, every buyer — all the way to the single verdict on 30 Dec 2026.">
+<meta property="og:description" content="The SYMPHONY Verdict Room: verdict Failed at 69 of 5,000 Passes — claim 100% USDT refunds per Pass here until 13 Jan 2027, 12:00 UTC, no Agent ID required.">
 <meta property="og:image" content="https://symphony-opus.pages.dev/assets/intro-poster.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
@@ -68,10 +68,10 @@
 <main>
   <section id="verdict">
     <h2 data-i18n="vr_title">The Verdict Room</h2>
-    <p data-i18n="vr_intro">The sale, rendered as one live event. Progress, pace, buyers and referrers — read from the sale contract and its own event feed — all the way to the single verdict on 30 Dec 2026, 12:00 UTC.</p>
+    <p data-i18n="vr_intro">The verdict is final. The sale sold 69 of 5,000 Passes and failed by its own rules at 30 Dec 2026, 12:00 UTC — read from the sale contract and its own event feed. Refunds are open below until 13 Jan 2027, 12:00 UTC.</p>
 
     <div id="vrDormant" hidden>
-      <p data-i18n="vr_opens">The sale opens on Sat 12 Dec 2026, 12:00 UTC. From that moment this room reads the sale contract live — every Pass sold, every tier, every buyer — until the verdict. Until then there is nothing to count, and this room will not pretend otherwise.</p>
+      <p data-i18n="vr_opens">The sale ran 12–30 Dec 2026 and closed at the verdict with 69 of 5,000 Passes sold. This room keeps reading the sale contract live — the final count, the tiers as they closed, and the refund state — until the refund window ends on 13 Jan 2027, 12:00 UTC.</p>
     </div>
 
     <div id="vrDash" hidden>
@@ -82,16 +82,16 @@
         </div>
         <div style="text-align:right">
           <div class="vr-count" id="vrCount">—</div>
-          <div class="vr-count-label" data-i18n="vr_count_label">to the verdict — Wed 30 Dec 2026, 12:00 UTC</div>
+          <div class="vr-count-label" data-i18n="vr_count_label">refund window closes — 13 Jan 2027, 12:00 UTC</div>
         </div>
       </div>
       <div class="bar" style="margin-top:18px"><div id="vrBar"></div></div>
       <p class="status" id="vrStatus"></p>
       <div class="profgrid">
         <div class="profcard"><div class="vr-stat-num" id="vrStatBuyers">—</div><div class="vr-stat-lab" data-i18n="vr_stat_buyers">Unique buyers</div></div>
-        <div class="profcard"><div class="vr-stat-num" id="vrStat24h">—</div><div class="vr-stat-lab" data-i18n="vr_stat_24h">Passes sold in the last 24h</div></div>
-        <div class="profcard"><div class="vr-stat-num" id="vrStatEscrow">—</div><div class="vr-stat-lab" data-i18n="vr_stat_escrow">Raised so far — held in the sale escrow</div></div>
-        <div class="profcard"><div class="vr-stat-num" id="vrStatLeft">—</div><div class="vr-stat-lab" data-i18n="vr_stat_left">Passes remaining</div></div>
+        <div class="profcard"><div class="vr-stat-num" id="vrStat24h">—</div><div class="vr-stat-lab" data-i18n="vr_stat_24h">Passes sold in the final 24h</div></div>
+        <div class="profcard"><div class="vr-stat-num" id="vrStatEscrow">—</div><div class="vr-stat-lab" data-i18n="vr_stat_escrow">Raised in total — held in the sale escrow for refunds</div></div>
+        <div class="profcard"><div class="vr-stat-num" id="vrStatLeft">—</div><div class="vr-stat-lab" data-i18n="vr_stat_left">Passes unsold at the verdict</div></div>
       </div>
       <p class="muted" id="vrWarmStats" data-i18n="vr_warming" hidden>The event feed is warming up — this appears as the sale's buys are indexed.</p>
     </div>
@@ -99,7 +99,7 @@
 
   <div id="vrDashMore" hidden>
   <section id="vr-tiers">
-    <h2 data-i18n="vr_tiers_title">The tiers, as they stand</h2>
+    <h2 data-i18n="vr_tiers_title">The tiers, as they closed</h2>
     <div class="vr-tier" id="vrTier1">
       <img src="assets/pass-tier1-overture.webp" alt="Overture Pass">
       <div class="vr-tier-main">
@@ -127,7 +127,7 @@
   </section>
 
   <section id="vr-pace">
-    <h2 data-i18n="vr_pace_title">The pace — last 24 hours, hour by hour</h2>
+    <h2 data-i18n="vr_pace_title">The pace — final 24 hours, hour by hour</h2>
     <div id="vrPaceWrap">
       <svg class="vr-spark" id="vrSpark" viewBox="0 0 720 118" role="img" aria-label="Passes sold per hour over the last 24 hours">
         <defs>
@@ -155,12 +155,12 @@
             <thead><tr><th>#</th><th data-i18n="vr_ref_col_ref">Referrer</th><th data-i18n="vr_ref_col_passes">Passes referred</th><th data-i18n="vr_ref_col_opus">OPUS accrued</th></tr></thead>
             <tbody id="vrRefBody"></tbody>
           </table>
-          <p class="small muted" data-i18n="vr_ref_note">Referral OPUS (5,000 per Pass referred) is claimed after graduation, and only if the sale graduates.</p>
+          <p class="small muted" data-i18n="vr_ref_note">Referral OPUS (5,000 per Pass referred) was payable only on graduation. The sale failed, so no referral OPUS is paid; every Pass is refunded 100% instead.</p>
         </div>
         <p class="muted" id="vrWarmRef" data-i18n="vr_warming" hidden>The event feed is warming up — this appears as the sale's buys are indexed.</p>
       </div>
       <div>
-        <h3 data-i18n="vr_buyers_title">Latest buyers</h3>
+        <h3 data-i18n="vr_buyers_title">The buyers — final</h3>
         <div id="vrBuyersList"></div>
         <p class="muted" id="vrWarmBuyers" data-i18n="vr_warming" hidden>The event feed is warming up — this appears as the sale's buys are indexed.</p>
         <p class="small muted" data-i18n="vr_buyers_note">Buyers only — this room never lists sellers.</p>
@@ -170,21 +170,21 @@
   </div>
 
   <section id="vr-outcomes">
-    <h2 data-i18n="vr_outcomes_title">Two endings — the contract already knows both</h2>
+    <h2 data-i18n="vr_outcomes_title">Two endings were written — this is the one that happened</h2>
     <div class="partner-cards">
       <div class="partner-card vr-outcome win">
-        <h3 data-i18n="vr_win_title">If all 5,000 sell → GRADUATION</h3>
-        <p data-i18n="vr_win_text">At the verdict the sale finalizes as graduated. The pool is seeded — 159,500,000 OPUS + 6,300 USDT on PancakeSwap V2, LP burned — and burn-to-claim opens: Premiere (100% at once) or Encore (50% now, 50% over 60 days, plus the key). The official Pass market opens. Referral and badge bonuses become claimable.</p>
+        <h3 data-i18n="vr_win_title">Graduation — did not happen</h3>
+        <p data-i18n="vr_win_text">Graduation needed all 5,000 Passes sold. 69 sold, so no pool was seeded, no burn-to-claim opened, the official Pass market never opened, and no referral or badge bonus is paid.</p>
       </div>
       <div class="partner-card vr-outcome">
-        <h3 data-i18n="vr_lose_title">If even one Pass is left → 100% REFUNDS</h3>
-        <p data-i18n="vr_lose_text">The sale fails, and that is a designed ending, not a collapse. Every buyer claims a full 100% USDT refund from this same escrow during the 14-day refund window — claiming burns the Pass. No pool is seeded, no OPUS is claimed, and the money never left the contract while the outcome was undecided.</p>
+        <h3 data-i18n="vr_lose_title">69 of 5,000 sold → 100% REFUNDS</h3>
+        <p data-i18n="vr_lose_text">The sale failed, and that is a designed ending, not a collapse. Every buyer claims a full 100% USDT refund from this same escrow until 13 Jan 2027, 12:00 UTC — claiming burns the Pass, one transaction per Pass, and no Agent ID is required. No pool was seeded, no OPUS is claimed, and the money never left the contract while the outcome was undecided. Amounts not claimed by the deadline stay locked in the contract forever.</p>
       </div>
     </div>
   </section>
   <section id="vr-refund">
-    <h2 data-i18n="vr_refund_title">Refunds — if the verdict fails</h2>
-    <p id="vrRefundState" data-i18n="vr_refund_before">Refunds open only if the sale fails at the verdict on 30 Dec 2026, 12:00 UTC, and only after finalize() has set that outcome on-chain. If it fails, every Pass refunds 100% of its USDT price until 13 Jan 2027, 12:00 UTC — one transaction per Pass, and claiming burns the Pass. No Agent ID is required to refund.</p>
+    <h2 data-i18n="vr_refund_title">Refunds — open until 13 Jan 2027, 12:00 UTC</h2>
+    <p id="vrRefundState" data-i18n="vr_refund_before">Refunds are open. The sale failed at the verdict on 30 Dec 2026, 12:00 UTC (69 of 5,000 Passes sold), and finalize() has set that outcome on-chain. Every Pass refunds 100% of its USDT price until 13 Jan 2027, 12:00 UTC — one transaction per Pass, and claiming burns the Pass. No Agent ID is required to refund. Connect your wallet to see your Passes and claim below.</p>
     <p class="status" id="vrRefundStatus"></p>
     <button id="vrRefundConnect" type="button" data-i18n="btn_connect">Connect wallet</button>
     <button id="vrFinalizeBtn" type="button" class="ghost" data-i18n="vr_finalize_btn" hidden>Finalize the verdict</button>
@@ -195,15 +195,15 @@
     </div>
     <div id="vrRefundList"></div>
   </section>
-  <p class="nextstep"><a href="sale.html" data-i18n="vr_next">Buy in the sale →</a></p>
+  <p class="nextstep"><a href="#vr-refund" data-i18n="vr_next">Claim your refund above ↑</a></p>
 </main>
 <footer>
   <div class="inner">
     <h3 data-i18n="ft_title">Terms, in plain language</h3>
-    <p data-i18n="ft_1">SYMPHONY is not affiliated with Binance or BNB Chain. Participation requires a Binance Agent ID and a wallet on BNB Smart Chain; you need a small amount of BNB for gas and USDT (BSC) for purchases.</p>
-    <p data-i18n="ft_2">Nothing on this site is a promise of profit or return. The OPUS price is set by a public liquidity pool and by the market; it can fall, including below the opening price, and a Pass or OPUS can lose value.</p>
-    <p data-i18n="ft_3">★ Claiming works by burning NFTs, one by one. Burning is permanent and irreversible. Bonus claim windows (Soundcheck, Prelude bonus, Encore choice) last 30 days from graduation; unclaimed bonus shares are burned.</p>
-    <p data-i18n="ft_4">If the sale does not sell out, buyers are refunded 100% of USDT during the 14-day refund window (claiming a refund burns the Pass). Amounts not claimed within their windows stay locked in the contracts.</p>
+    <p data-i18n="ft_1">SYMPHONY is not affiliated with Binance or BNB Chain. The sale, registration and check-in stages are closed; claiming a refund needs only the wallet holding the Pass and a small amount of BNB for gas — no Agent ID is required.</p>
+    <p data-i18n="ft_2">Nothing on this site is a promise of profit or return. No liquidity pool was seeded and there is no OPUS claim: the sale sold 69 of 5,000 Passes and failed by its own rules, so buyers are refunded 100% of their USDT instead.</p>
+    <p data-i18n="ft_3">★ Claiming a refund burns the Pass, one by one. Burning is permanent and irreversible. There is no OPUS claim and no bonus claim window: the sale did not graduate.</p>
+    <p data-i18n="ft_4">The sale did not sell out, so buyers are refunded 100% of USDT during the refund window until 13 Jan 2027, 12:00 UTC (claiming a refund burns the Pass). Amounts not claimed by then stay locked in the contract forever — there is no admin and no sweep.</p>
     <p data-i18n="ft_5">All SYMPHONY contracts are immutable and open-source, verified on Sourcify. The English version of this site is the authoritative text.</p>
     <p>SYMPHONY ($OPUS) — Rhapsody No. 1 · BNB Chain</p>
     <p><a class="xlink" href="https://x.com/symphonyopus" target="_blank" rel="noopener" data-i18n-aria="ft_x_aria" aria-label="SYMPHONY on X — @symphonyopus (opens in a new tab)"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>@symphonyopus</a></p>

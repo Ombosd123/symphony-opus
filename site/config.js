@@ -78,6 +78,7 @@ window.SYMPHONY_CONFIG = {
   // --- Fixed schedule (UTC) ---
   SALE_OPEN_TS: 1797076800, // Sat 12 Dec 2026, 12:00 UTC
   SALE_END_TS: 1798632000, // Wed 30 Dec 2026, 12:00 UTC — the verdict: minting closes, outcome is decided
+  REFUND_END_TS: 1799841600, // Wed 13 Jan 2027, 12:00 UTC — refund window closes (verdict + 14 days); outcome was Failed (69/5,000)
   // Buyer bounty entry form (Google Form) — the sale-page panel
   // appears by itself at SALE_OPEN_TS + 24h (13 Dec, 12:00 UTC)
   // and closes at sell-out or SALE_END_TS. Fill the form URL as

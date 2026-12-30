@@ -20,8 +20,9 @@
       const seat = new ethers.Contract(CFG.SEAT_ADDRESS, SEAT_ABI, provider);
       const sale = new ethers.Contract(CFG.SALE_ADDRESS, ["function totalSold() view returns (uint256)"], provider);
       const [minted, left, sold] = await Promise.all([seat.totalMinted(), seat.seatsLeft(), sale.totalSold()]);
-      document.getElementById("passCount").textContent = `Passes sold: ${sold} / 5,000 — verdict 30 Dec 2026, 12:00 UTC. All-or-nothing: sellout opens the pool, otherwise 100% refunds claimed from the sale contract escrow within 14 days.`;
+      document.getElementById("passCount").textContent = `Passes sold: ${sold} / 5,000 — verdict 30 Dec 2026: Failed. Seat minting is closed; Pass holders claim 100% USDT refunds in the Verdict Room until 13 Jan 2027, 12:00 UTC.`;
       $("seatCount").textContent = T("seat_count", { n: minted.toString(), left: left.toString() });
+      if (Math.floor(Date.now() / 1000) >= (CFG.SALE_END_TS || Infinity)) { const b = $("mintSeatBtn"); if (b) b.disabled = true; }
       done = true;
     });
     if (!done) $("seatCount").textContent = "—";
