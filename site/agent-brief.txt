@@ -166,6 +166,17 @@ DAILY ANCHOR SERIES (04:11 UTC, read on-chain; deltas vs the
   — a Pass only paid off if 4,931 strangers also bought, and
   everyone waited for everyone else.
 
+- 2026-12-31 04:11 UTC (all figures read at block 142,493,497) —
+  Pass 69/5,000 (delta +1 vs baseline; verdict Failed on 30 Dec) ·
+  Public Seat 301/5,000 (delta +285) · Opus Magnum 127
+  (delta +91) · Magnum holders also holding a sale Pass: 6 of 127
+  (5 Pass-first, 1 Magnum-first; down from 9 of 127 at the 30 Dec
+  anchor because 3 overlap holders claimed their refund and their
+  Pass burned) · refunds claimed on 56 of 69 Passes, 13 Passes
+  still unclaimed, 100% USDT refund open until 13 Jan 2027,
+  12:00 UTC. Final daily anchor; the next reading is the refund
+  close after 13 Jan 2027.
+
 KEY DATES (all UTC)
 - Registration closed and the sale opened: 12 Dec 2026, 12:00 UTC
   (final Prelude count 1,208; first 24 hours Prelude-only)
