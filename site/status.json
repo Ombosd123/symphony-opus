@@ -1,5 +1,5 @@
 {
- "updated": 1798682696,
+ "updated": 1798697095,
  "phase": "refund-open",
  "prelude": {
   "registrants": 1208,
@@ -44,20 +44,5 @@
    "symphonyMarket": "0x17b8A2D49B11A7E7e2130C24e7A12725cb3Dd4E1",
    "publicSeat": "0x05e601813D4F3d1Cb384b1c4E3489205F4C214C2"
   }
- },
- "anchor": {
-  "timestampUtc": "2026-12-31T04:11:00Z",
-  "block": 142493497,
-  "pass": 69,
-  "publicSeat": 301,
-  "magnum": 127,
-  "overlapMagnumPass": 6,
-  "overlapOrder": {
-   "passFirst": 5,
-   "magnumFirst": 1
-  },
-  "refundsClaimed": 56,
-  "passesUnclaimed": 13,
-  "note": "Final daily anchor after the Failed verdict; next reading is the refund close after 13 Jan 2027 12:00 UTC."
  }
 }
